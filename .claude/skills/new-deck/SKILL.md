@@ -1,26 +1,67 @@
 ---
 name: new-deck
-description: Scaffold a chapter deck (`<course>-ch<number>-<topic>`) or a service-course deck for the service course 生物信息学.
+description: Package a finished lecture deck from the BIOINFO_Programming lectures folder as a deployable bioinfo-programming workspace package. Also scaffolds service-course decks.
 disable-model-invocation: true
 ---
 
-# New Deck Scaffolding
+# New Deck
 
-Create a new slide deck package in this Slidev monorepo.
+Two paths:
+
+- A finished deck markdown exists in the lectures folder → follow **Package a mature deck**. This is the normal path for `bioinfo-programming-ch<N>-<topic>` decks.
+- No source markdown exists and the deck is for the service course 生物信息学 → follow **Service-course deck**.
+
+The lectures folder is
+`~/Documents/AcademicWorkplace/01_TEACHING_PORTFOLIO/Course_Development/BIOINFO_Programming/lectures/`.
+Call it `$LECTURES` below.
 
 ## Inputs
 
-- `$ARGUMENTS` — deck name (required).
+- `$ARGUMENTS` — the package name (`bioinfo-programming-ch12-seaborn-statistical-plotting`) or the source file name (`ch12_seaborn_statistical_plotting.md`). Derive the missing side of the pair. The course group is `bioinfo-programming`; the slug is `ch<N>-<topic>`.
 
-## Steps
+## Package a mature deck
 
-1. Parse `$ARGUMENTS` as the deck name. A name shaped `<course>-ch<number>-<topic>` (for example `bioinfo-ch11-proteomics`) is a chapter deck: follow the chapter-deck steps. A deck for the service course 生物信息学 is a service-course deck: keep the package name the user gave and follow the service-course steps. If the name matches neither, ask which it is.
+Run the steps in order. Each step ends in its stated check.
+
+1. Copy `$LECTURES/ch<N>_<topic>.md` to `packages/<deck-name>/slides.md`. Copy unchanged — never edit lecture content while packaging.
+2. Create `packages/<deck-name>/package.json` in exactly this shape (replace `<course>` and the slug in `build-base`):
+
+```json
+{
+  "name": "<deck-name>",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "build-base": "slidev build --out ../../dist/<course>/<slug> --base /<course>/<slug>/",
+    "export": "slidev export --with-clicks --per-slide"
+  },
+  "dependencies": {
+    "slidev-theme-hebmu": "git+https://github.com/Lilong-Dong-Lab/slidev-theme-hebmu.git"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.52.0"
+  }
+}
+```
+
+3. Copy `vite.config.ts` verbatim from the newest packaged deck (see `packages/bioinfo-programming-ch11-matplotlib-basics/vite.config.ts`). A deck without it misses theme images at build.
+4. Images: run `rg -o 'src="/[a-z-]+/' packages/<deck-name>/slides.md`. No match → no image step. Matches name one subdir (for example `/matplotlib/`): copy `$LECTURES/public/<subdir>/` to `packages/<deck-name>/public/<subdir>/`.
+5. Fill `packages/<deck-name>/public/downloads/` with three files:
+   - copy `$LECTURES/lecture<N>_demo.ipynb`
+   - copy the shared `bioinfo-programming-demo-data.zip` from any existing programming deck's `public/downloads/`
+   - render the html: `uvx --from nbconvert jupyter-nbconvert --to html public/downloads/lecture<N>_demo.ipynb --output lecture<N>-demo.html --output-dir public/downloads` (the notebooks ship with stored outputs; never execute them here)
+6. From the repo root, run `npm install`.
+7. Repair the theme pin: npm rewrites the `slidev-theme-hebmu` `resolved` value in `package-lock.json` to `git+ssh://git@github.com/…`. Edit it back to `git+https://github.com/Lilong-Dong-Lab/slidev-theme-hebmu.git#<same-commit-hash>`, then run `npm run check:lockfile` — it must pass.
+8. Build: `npm run build-base -w <deck-name>`. Check `dist/<course>/<deck-name>/`: `index.html` exists, the image subdir (if any) holds every file, `downloads/` holds the three files, and `index.html` asset URLs start with `/<course>/<deck-name>/`.
+9. Render check: serve the repo `dist/` root (for example `npx serve dist -l 4180`), open `http://localhost:4180/<course>/<deck-name>/`, screenshot the cover, one dense content slide, and the last slide. Direct `/N` URLs 404 without SPA fallback; jump in-app instead: `history.pushState({}, '', '/<course>/<deck-name>/<N>'); dispatchEvent(new PopStateEvent('popstate'))`. Get the slide count from `document.querySelectorAll('.slidev-page').length`. Confirm the theme cover renders, the content slide renders (with an image if the deck has one), and the end slide renders.
 
 ## Service-course deck
 
-2. Create `packages/<deck-name>/`.
+1. Create `packages/<deck-name>/`.
 
-3. Create `packages/<deck-name>/package.json`:
+2. Create `packages/<deck-name>/package.json`:
 
 ```json
 {
@@ -40,7 +81,7 @@ Create a new slide deck package in this Slidev monorepo.
 
 Omit `build-base` until the deck is published.
 
-4. Create `packages/<deck-name>/slides.md`:
+3. Create `packages/<deck-name>/slides.md`:
 
 ```markdown
 ---
@@ -51,81 +92,10 @@ title: <Title>
 # <Title>
 ```
 
-5. Create `packages/<deck-name>/public/assets/`.
+4. Create `packages/<deck-name>/public/assets/`.
 
-6. From the repo root, run `npm install`.
+5. From the repo root, run `npm install`.
 
-7. Start `npm run dev -w <deck-name>` briefly, then stop it, and confirm it boots.
+6. Start `npm run dev -w <deck-name>` briefly, then stop it, and confirm it boots.
 
-8. Print what was created and the dev command. Stop here.
-
-## Chapter deck
-
-2. Create the package directory: `packages/<deck-name>/`
-
-3. Create `packages/<deck-name>/package.json` using this template (replace placeholders):
-
-```json
-{
-  "name": "<deck-name>",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "slidev --open",
-    "build": "slidev build",
-    "build-base": "slidev build --out ../../dist/<course>/<deck-name> --base /<course>/<deck-name>/",
-    "export": "slidev export --with-clicks --per-slide"
-  },
-  "dependencies": {
-    "@slidev/cli": "latest",
-    "@slidev/theme-default": "latest"
-  },
-  "devDependencies": {
-    "@slidev/types": "latest"
-  }
-}
-```
-
-Adjust `build-base` paths based on the course prefix from the deck name. Use the existing deck (`bioinfo-ch10-network-analysis`) as a reference for the exact path pattern.
-
-4. Create `packages/<deck-name>/slides.md` with a minimal Slidev starter:
-
-```markdown
----
-theme: hebmu
-title: <Title>
-info: |
-  ## <Course> - Chapter <N>: <Topic>
-class: text-center
-drawings:
-  persist: false
-transition: slide-left
-mdc: true
----
-
-# <Title>
-
-<Course> - Chapter <N>: <Topic>
-
-<div class="pt-12">
-  <span @click="$slidev.nav.next" class="px-2 py-1 rounded cursor-pointer" hover="bg-white bg-opacity-10">
-    Press space for next page <carbon:arrow-right class="inline"/>
-  </span>
-</div>
-
----
-layout: intro
----
-
-# Introduction
-
-Content goes here
-```
-
-5. Create `packages/<deck-name>/public/assets/` directory (empty, for images).
-
-6. Install dependencies: run `npm install` from the repo root.
-
-7. Verify the dev server starts: `npm run dev -w <deck-name>` (start it briefly, then kill — just confirm no errors).
-
-8. Print a summary of what was created and how to start developing.
+7. Print what was created and the dev command. Stop here.
