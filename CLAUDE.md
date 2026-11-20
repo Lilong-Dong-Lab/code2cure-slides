@@ -29,7 +29,7 @@ npm run export -w bioinfo-ch10-network-analysis         # Export to PDF
 - npm workspaces: each `packages/<name>/` is an independent Slidev project
 - npm 11.19 lockfile bug: `npm install` may write version-less marker entries (e.g. `{"dev": true}` under `packages/*/node_modules/<pkg>`) that crash `npm ci` with `Invalid Version:`. `npm run check:lockfile` rejects those entries and a `git+ssh://` pin for `slidev-theme-hebmu`. Delete a marker entry; it carries no data. Keep the theme `resolved` value on `git+https://`
 - New decks go in `packages/<name>/` with their own `package.json` and `slides.md`
-- A chapter deck's build output uses `dist/bioinfo/<deck-name>/`
+- A chapter deck's build output uses `dist/bioinfo/<deck-name>/` or `dist/bioinfo-programming/<deck-name>/`
 - A chapter deck's `build-base` script sets `--base` for asset paths on Cloudflare Pages
 - A service-course deck's build output uses `dist/medbio/<deck-name>/`
 - A service-course deck deploys when its `build-base` script exists; before that, the build loop skips it
