@@ -590,17 +590,17 @@ sns.violinplot(data=lung, x='stage', y='egfr_expr',
 
 </div>
 
-<div class="flex flex-col items-center">
+<div class="flex flex-col items-center justify-center">
 
-<img src="/seaborn/box_violin_egfr_stage_stacked.png" alt="各分期 EGFR 箱线图与小提琴图对照（与左侧代码一致）" class="w-full h-[26rem] object-contain rounded shadow" />
+<img src="/seaborn/box_violin_egfr_stage_stacked.png" alt="各分期 EGFR 箱线图与小提琴图对照（与左侧代码一致）" class="w-full h-[34rem] max-h-full flex-shrink-0 object-contain rounded shadow" />
 
-<div class="hebmu-callout hebmu-callout-warning mt-3" v-click>
+</div>
+
+</div>
+
+<div class="hebmu-callout hebmu-callout-warning mt-2" v-click>
 
 诚实画图：n=30 画小提琴，"形状"是估计出来的：要么叠原始点，要么退回箱线
-
-</div>
-
-</div>
 
 </div>
 
@@ -876,7 +876,7 @@ sns.clustermap(z, cmap='vlag', center=0,
 
 </v-clicks>
 
-<div class="hebmu-callout hebmu-callout-procedure mt-3">
+<div class="hebmu-callout hebmu-callout-procedure mt-3" v-click>
 
 下一讲（第13讲）专攻：聚类参数选择、注释色条、与 R `pheatmap` 的逐项对照：今天只需先行了解
 
@@ -1027,38 +1027,6 @@ flowchart TB
   Fig --> Ax
 ```
 
-<div class="hebmu-columns mt-2">
-
-<div>
-
-<v-clicks>
-
-- seaborn **建在** matplotlib 之上：最终画到的仍是 `Figure` / `Axes`
-- **axes 级**：像 matplotlib 的可替换件；返回 `Axes`，可用 `ax=` 拼进复杂图
-- **figure 级**：自己创建并**拥有**整张图；返回 Grid，不能直接画进已有 `Axes`
-
-</v-clicks>
-
-</div>
-
-<div>
-
-<div class="hebmu-callout hebmu-callout-key" v-click>
-
-**兼容点**：Grid ≠ `Axes`，但 `g.figure` / `g.ax` / `g.axes` **就是** matplotlib 对象：精修与 `savefig` 通道不断
-
-</div>
-
-<div class="hebmu-callout hebmu-callout-procedure mt-3" v-click>
-
-口诀：**axes 级交 `Axes`；figure 级交 Grid；Grid 里仍是 matplotlib**
-
-</div>
-
-</div>
-
-</div>
-
 <!-- notes: 依据 seaborn 官方 tutorial/function_overview 与 FAQ：axes-level 画到单个 Axes 并返回；figure-level 经 FacetGrid 等管理 Figure；figure-level 包装 axes-level（kind=）；jointplot/pairplot 分别用 JointGrid/PairGrid。组合复杂图时官方建议 matplotlib 建版面 + axes 级填格。-->
 
 ---
@@ -1076,9 +1044,9 @@ layout: default
 
 <v-clicks>
 
-1. 热身题（书ch5）：`x = 5`，`print(x > 5)` 与 `print(x <= 5)` 各输出什么？
+1. 热身题（Think Python ch5）：`x = 5`，`print(x > 5)` 与 `print(x <= 5)` 各输出什么？
 
-2. 热身题（书ch7）：`has_a(word)` 的 for 循环里 if/else 两分支都写 `return`：错在哪？
+2. 热身题（Think Python ch7）：`has_a(word)` 的 for 循环里 if/else 两分支都写 `return`：错在哪？
 
 3. `sns.scatterplot(..., hue='stage')` 一行替代了上一讲的哪三件事？
 
@@ -1135,7 +1103,7 @@ layout: default
 
 </v-clicks>
 
-<div class="mt-4">
+<div class="mt-4" v-click>
 
 下一讲：**clustermap 聚类热图**：今天那页 4×4 相关矩阵，将长成整张表达矩阵的聚类图谱
 
