@@ -108,6 +108,27 @@ function themeStaticPlugin(): Plugin {
   };
 }
 
+/**
+ * Slidev/Vite rebases root-absolute <img src="/…"> under --base, but leaves
+ * <iframe src="/plotly/…"> untouched. Those iframes 404 on Pages under
+ * /bioinfo-programming/ch14-plotly-interactive/. Rewrite them to the build base.
+ */
+function rewritePlotlyIframeBase(): Plugin {
+  let base = "/";
+  return {
+    name: "rewrite-plotly-iframe-base",
+    configResolved(config) {
+      base = config.base;
+    },
+    transform(code, id) {
+      if (!id.includes(".md")) return null;
+      if (!code.includes('src="/plotly/')) return null;
+      const next = code.replaceAll('src="/plotly/', `src="${base}plotly/`);
+      return next === code ? null : next;
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [themeStaticPlugin()],
+  plugins: [themeStaticPlugin(), rewritePlotlyIframeBase()],
 });
