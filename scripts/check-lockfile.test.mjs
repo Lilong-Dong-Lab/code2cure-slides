@@ -25,7 +25,7 @@ test("the theme pin stays on git+https and a node_modules entry has a version", 
   assert.deepEqual(errors, []);
 });
 
-test("a git+ssh theme pin is rejected", () => {
+test("a git+ssh theme pin is rejected, with the fix in the message", () => {
   const errors = checkLockfile({
     packages: {
       "node_modules/slidev-theme-hebmu": {
@@ -38,9 +38,10 @@ test("a git+ssh theme pin is rejected", () => {
 
   assert.equal(errors.length, 1);
   assert.match(errors[0], /git\+ssh/);
+  assert.match(errors[0], /same-commit-hash/);
 });
 
-test("a node_modules entry with no version is rejected", () => {
+test("a node_modules entry with no version is rejected, with the fix in the message", () => {
   const errors = checkLockfile({
     packages: {
       "packages/medbio-bioinfo-tools/node_modules/gsap": { dev: true },
@@ -49,4 +50,5 @@ test("a node_modules entry with no version is rejected", () => {
 
   assert.equal(errors.length, 1);
   assert.match(errors[0], /gsap/);
+  assert.match(errors[0], /delete this entry/);
 });

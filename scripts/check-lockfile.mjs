@@ -13,7 +13,8 @@ export function checkLockfile(lock) {
       const resolved = entry?.resolved ?? "";
       if (resolved.startsWith("git+ssh://") || !resolved.startsWith(httpsPin)) {
         errors.push(
-          `${name} resolved must start with ${httpsPin} (found ${resolved || "nothing"})`,
+          `${name} resolved must start with ${httpsPin} (found ${resolved || "nothing"}). ` +
+            `Fix: edit package-lock.json, set resolved to ${httpsPin}#<same-commit-hash>, then rerun npm run check:lockfile.`,
         );
       }
     }
@@ -23,7 +24,11 @@ export function checkLockfile(lock) {
       entry?.link !== true &&
       typeof entry?.version !== "string"
     ) {
-      errors.push(`${name} has no version`);
+      errors.push(
+        `${name} has no version. ` +
+          `This is the npm 11 marker-entry bug: the entry looks like {"dev": true} and carries no data. ` +
+          `Fix: delete this entry object from package-lock.json (keep its parent list valid), then rerun npm ci.`,
+      );
     }
   }
 

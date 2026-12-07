@@ -23,6 +23,12 @@ jobs:
         run: npm ci
       - name: Check the lockfile
         run: npm test && npm run check:lockfile
+      - name: Check deck package conventions
+        run: node scripts/check-deck.mjs
+      - name: Check the triage labels
+        run: node scripts/check-labels.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: Check the service-course deck type scale

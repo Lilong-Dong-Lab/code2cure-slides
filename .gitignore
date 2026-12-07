@@ -17,3 +17,7 @@ CLAUDE.local.md
 skills-lock.json
 .claude/skills/*
 !.claude/skills/new-deck
+
+# Agent run artifacts (audit trails, render probes)
+.audit/
+packages/*/.render-check/
