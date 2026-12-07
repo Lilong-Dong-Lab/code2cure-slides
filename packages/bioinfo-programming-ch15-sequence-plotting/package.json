@@ -1,0 +1,17 @@
+{
+  "name": "bioinfo-programming-ch15-sequence-plotting",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "build-base": "slidev build --out ../../dist/bioinfo-programming/ch15-sequence-plotting --base /bioinfo-programming/ch15-sequence-plotting/",
+    "export": "slidev export --with-clicks --per-slide"
+  },
+  "dependencies": {
+    "slidev-theme-hebmu": "git+https://github.com/Lilong-Dong-Lab/slidev-theme-hebmu.git"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.52.0"
+  }
+}
