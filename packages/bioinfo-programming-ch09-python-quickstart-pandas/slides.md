@@ -57,7 +57,7 @@ layout: default
 
 **Ability**
 - 配置 conda + Jupyter 环境，创建并运行 Notebook
-- 用 `pd.read_csv()` 读取医学数据，`head/info/describe` 探查
+- 用 `pd.read_csv()` 读取医学数据，`head/info/describe` 探索
 - 完成选择列、布尔筛选、缺失值处理
 
 **Thinking**
@@ -73,7 +73,7 @@ contentItems:
   - Python环境与Jupyter Notebook
   - Python基础语法（R对照入门）
   - Pandas入门：Series与DataFrame
-  - 医学数据读写与探查实战
+  - 医学数据读写与探索实战
   - 总结与作业
 ---
 
@@ -1034,7 +1034,7 @@ density: compact
 ---
 layout: section
 sectionNumber: 5
-sectionTitle: '医学数据读写与探查实战'
+sectionTitle: '医学数据读写与探索实战'
 sectionTitleEn: 'I/O & Hands-on'
 ---
 
@@ -1222,7 +1222,7 @@ max    78.000000  11.270000  90.000000        60.100000   1.000000
 
 </div>
 
-<!-- notes: 四件套之 describe。互动：为什么 count 有的 30 有的 29？与上一页 Non-Null 对照。字符串列（sex/smoking/stage）不会出现在表里。流程要点小结本段探查。下一页起进入选择列与行。输出与 lecture09_demo 实测一致。 -->
+<!-- notes: 四件套之 describe。互动：为什么 count 有的 30 有的 29？与上一页 Non-Null 对照。字符串列（sex/smoking/stage）不会出现在表里。流程要点小结本段探索。下一页起进入选择列与行。输出与 lecture09_demo 实测一致。 -->
 
 ---
 layout: default
@@ -1612,7 +1612,7 @@ density: compact
 | 去重 | `unique(x)` | `set(x)` |
 | 表格 | `data.frame` | `pd.DataFrame` |
 | 取列 | `df$age` | `df["age"]` |
-| 结构探查 | `str(df)` | `df.info()` |
+| 结构探索 | `str(df)` | `df.info()` |
 | 统计摘要 | `summary(df)` | `df.describe()` |
 | 筛选行 | `filter(df, age>60)` | `df[df["age"]>60]` |
 | 读CSV | `read.csv()` | `pd.read_csv()` |
@@ -1667,7 +1667,7 @@ density: compact
 1. **环境验收**（指课后自查环境可用）：装好 conda + `bioinfo` 环境，运行 `pandas.__version__` 截图提交
    - ⚠️ 12月23日实验课需**自带电脑**现场编程，环境必须提前装好
 
-2. **数据探查**：读 `lung_clinical.csv`
+2. **数据探索**：读 `lung_clinical.csv`
    - 输出形状、各列类型（`df.shape` / `df.dtypes`）；`stage=="IV"` 且 `smoking=="yes"` 的患者有几人？
    - `egfr_expr` 缺失几个值？中位数插补后均值是多少？
 

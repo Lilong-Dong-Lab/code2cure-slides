@@ -607,7 +607,7 @@ plt.show()
 
 <v-clicks>
 
-- `boxplot` 吃 **"一列一组"的数组列表**，配 `tick_labels` 标组名
+- `boxplot` 以 **"一列一组"的数组列表** 为输入，配 `tick_labels` 标组名
 - R 对照：`boxplot(egfr_expr ~ stage, data=lung)` 公式接口一步到位
 
 </v-clicks>
@@ -853,7 +853,7 @@ stage_colors = {
 }
 
 fig, ax = plt.subplots(figsize=(5.5, 4))
-for s in stage_order:                # 每组画一次，登记 label
+for s in stage_order:          # 登记 label
     sub = lung[lung['stage'] == s]
     ax.scatter(
         sub['egfr_expr'], sub['survival_months'],
@@ -871,7 +871,7 @@ plt.show()
 <v-clicks at="2">
 
 - `label=` 只是把标签**登记**给元素，`ax.legend()` 才真正画出来
-- `loc='best'` 自动避让；常用 `'upper right'` / `'upper left'`
+- `loc='best'` 自动避让，常用 `'upper right'`
 
 </v-clicks>
 
@@ -911,12 +911,12 @@ ax.scatter(
     alpha=0.7, s=42, edgecolor='white',
 )
 
-top = lung.loc[lung['egfr_expr'].idxmax()]  # EGFR最高的患者
+top = lung.loc[lung['egfr_expr'].idxmax()]
 ax.annotate(
     f"{top['patient_id']} (EGFR={top['egfr_expr']})",
-    xy=(top['egfr_expr'], top['survival_months']),  # 箭头指向
+    xy=(top['egfr_expr'], top['survival_months']),
     xytext=(top['egfr_expr'] - 1.5,
-            top['survival_months'] + 6),            # 文字位置
+            top['survival_months'] + 6),
     arrowprops=dict(arrowstyle='->', color='black'),
 )
 ax.set(
@@ -929,8 +929,8 @@ plt.show()
 
 <v-clicks at="2">
 
-- **生信日常**：火山图标关键基因、生存曲线标截尾、热图标异常样本 —— 都是 `annotate`
-- `xy` 箭头指向数据点，`xytext` 文字落点，箭头样式在 `arrowprops`
+- **生信日常**：火山图、生存曲线都用 `annotate`
+- `xy` 指向数据点，`xytext` 放文字
 
 </v-clicks>
 </div>
