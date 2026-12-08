@@ -64,7 +64,7 @@ layout: default
 - ☆ 无监督原则：聚类不承诺生物学意义，参数（method/metric/标准化）必须写进图注
 - 参数敏感：同一数据换参数树就变，"看图先看参数"
 
-<!-- notes: 前测举手调查：预习扫过 clustermap 文档参数名的举手？记得第10讲 Z-score 公式的举手？第12讲那页 4×4 相关矩阵还有印象的举手？开场呼应第12讲预告页"今天只需先行了解"。-->
+<!-- notes: 前测举手调查：预习扫过 clustermap 文档参数名的举手？记得第10讲 Z-score 公式的举手？第12讲那页 4×4 相关矩阵还有印象的举手？开场呼应第12讲铺垫页"今天只需先行了解"。-->
 
 ---
 layout: table-of-contents
@@ -72,13 +72,13 @@ contentTitle: '目录 | Contents'
 contentItems:
   - 为什么要热图：生信论文的标配图
   - 表达矩阵：从 4×4 到 28×20
-  - 标准化：Z-score 正式上线
+  - 标准化：Z-score 本讲落实
   - 层次聚类：距离、连接与树状图
   - clustermap 全参数实战
   - R 对照、总结与作业
 ---
 
-<!-- notes: 六个模块。主线一句话：上一讲 4×4 的相关矩阵热图，今天放大成 28×20 的表达矩阵，但直接画会翻车，先标准化、再聚类，才是生信论文里那张标准图。-->
+<!-- notes: 六个模块。主线一句话：上一讲 4×4 的相关矩阵热图，今天放大成 28×20 的表达矩阵，但直接画会对比失效，先标准化、再聚类，才是生信论文里那张标准图。-->
 
 ---
 layout: section
@@ -95,9 +95,9 @@ layout: default
 
 <v-clicks>
 
-- 生信数据的主角是**矩阵**：基因 × 样本，动辄几千行，表格看不过来
+- 生信核心数据是**矩阵**：基因 × 样本，动辄几千行，表格看不过来
 - 热图 (heatmap)：把每个格子里的**数值变成颜色**，n×m 个数一屏看完
-- 生信论文标配：表达谱聚类热图 = "数据长相"的第一张脸（TCGA/GEO 论文几乎必有）
+- 生信论文标配：表达谱聚类热图 = 数据概览的第一张图（TCGA/GEO 论文几乎必有）
 - 本讲数据：28 患者 × 20 基因 = **560 个数**，热图一屏看完（2 万基因的全转录组同理放大）
 
 </v-clicks>
@@ -146,7 +146,7 @@ sns.heatmap(corr, annot=True, fmt='.2f',
 
 <div class="hebmu-callout hebmu-callout-warning mt-3" v-click>
 
-⚠️ **相关矩阵**天生 −1~1 对称。表达矩阵**量级悬殊**，直接套会翻车，下一节现场演示
+⚠️ **相关矩阵**天生 −1~1 对称。表达矩阵**量级悬殊**，直接套用会对比失效，下一节现场演示
 
 </div>
 
@@ -160,7 +160,7 @@ sns.heatmap(corr, annot=True, fmt='.2f',
 
 </div>
 
-<!-- notes: 快速回顾页，2分钟。annot/fmt/vlag/center 在第12讲都讲过，这里只唤醒。抛出"455.95"这个具体数字制造悬念，下一页现场翻车。-->
+<!-- notes: 快速回顾页，2分钟。annot/fmt/vlag/center 在第12讲都讲过，这里只回顾。抛出"455.95"这个具体数字作为对照锚点，下一页现场演示出错。-->
 
 ---
 layout: section
@@ -196,7 +196,7 @@ print(expr.shape)          # (28, 20)
 
 <div class="hebmu-callout hebmu-callout-key mt-3" v-click>
 
-记住"**量级差约 41 倍**"这个数。下一页它会让热图当场翻车
+记住"**量级差约 41 倍**"这个数。下一页它会让热图当场对比失效
 
 </div>
 
@@ -228,7 +228,7 @@ hideFrame: true
 density: compact
 ---
 
-# 现场翻车：直接 heatmap 原始 TPM
+# 现场演示出错：直接 heatmap 原始 TPM
 
 <div class="hebmu-columns">
 
@@ -260,7 +260,7 @@ sns.heatmap(expr, cmap='YlGnBu')   # 什么都不调，直接画
 
 <div class="hebmu-callout hebmu-callout-key mt-3 w-full" v-click>
 
-第12讲口诀是「长表给 seaborn 画」。这张热图要不要先 `melt`？
+第12讲要点是「长表给 seaborn 画」。这张热图要不要先 `melt`？
 
 </div>
 
@@ -268,7 +268,7 @@ sns.heatmap(expr, cmap='YlGnBu')   # 什么都不调，直接画
 
 </div>
 
-<!-- notes: 先看翻车现象，再问要不要 melt。口诀来自第12讲：长表给 hue/x/y；heatmap 吃宽矩阵，格子即色块。现场跑 heatmap(expr)，让学生说"你看到了什么"，大多数人只能指出两列深（TP53、CTNNB1）。追问 vmin/vmax 的两难（保高值失对比）要停 10 秒。挫败感是标准化的动机，别急着给答案。-->
+<!-- notes: 先看对比失效现象，再问要不要 melt。要点来自第12讲：长表给 hue/x/y；heatmap 吃宽矩阵，格子即色块。现场跑 heatmap(expr)，让学生说"你看到了什么"，大多数人只能指出两列深（TP53、CTNNB1）。追问 vmin/vmax 的两难（保高值失对比）要停 10 秒。对比失效的体验是标准化的动机，别急着给答案。-->
 
 ---
 layout: section
@@ -283,14 +283,14 @@ hideFrame: true
 density: compact
 ---
 
-# Z-score 正式上线
+# Z-score：本讲落实
 
 <div class="hebmu-columns">
 
 <div>
 
 ```python
-# 第10讲的公式，第13讲的主场：按基因（列）标准化
+# 第10讲的公式，本讲正式使用：按基因（列）标准化
 z = (expr - expr.mean()) / expr.std()
 # z 有正有负 → 发散色 + center=0
 sns.heatmap(z, cmap='vlag', center=0)
@@ -299,7 +299,7 @@ sns.heatmap(z, cmap='vlag', center=0)
 <v-clicks>
 
 - **按基因标准化**：z = (x−μ)/σ：「该患者 EGFR 相对它自身均值高几个标准差」
-- 口诀：**基因各自归一，列间才能比较**，消除的是量级，保留的是模式
+- 要点：**基因各自归一，列间才能比较**，消除的是量级，保留的是模式
 - z 有正有负 → cmap 必须**发散色** + `center=0`（红 = 高于自身均值，蓝 = 低于）
 - seaborn 一行版：`clustermap(expr, z_score=1)` 直接按基因（列）标准化，不必先手算 z；`clustermap(expr, standard_scale=1)` 则是 min-max 缩放到 0–1
 
@@ -313,7 +313,7 @@ sns.heatmap(z, cmap='vlag', center=0)
 
 <div class="hebmu-callout hebmu-callout-key mt-3 w-full" v-click>
 
-回顾第12讲预告：这就是那个 z 矩阵，今天正式上线
+回顾第12讲铺垫：这就是那个 z 矩阵，本讲正式使用
 
 </div>
 
@@ -321,7 +321,7 @@ sns.heatmap(z, cmap='vlag', center=0)
 
 </div>
 
-<!-- notes: 呼应第10讲 z-score 页：同一公式第三次出现（第10讲造、第12讲预告、今天上线）。ddof 说明一句即可：pandas .std() 是 ddof=1（样本标准差），seaborn 内置 z_score 用 ddof=0，数值差约 2%，视觉无差，课程统一用第10讲公式。z 范围右偏（高表达基因有极端样本），发散色以 0 为中心依然正确。-->
+<!-- notes: 呼应第10讲 z-score 页：同一公式第三次出现（第10讲引入、第12讲铺垫、本讲落实）。ddof 说明一句即可：pandas .std() 是 ddof=1（样本标准差），seaborn 内置 z_score 用 ddof=0，数值差约 2%，视觉无差，课程统一用第10讲公式。z 范围右偏（高表达基因有极端样本），发散色以 0 为中心依然正确。-->
 
 ---
 layout: default
@@ -358,7 +358,7 @@ layout: default
 
 </div>
 
-<!-- notes: 思政呼应第3/4讲的残差图与截断y轴。热图是色板误用重灾区：论文审图人第一眼看的就是"色板配没配对数据类型"。8% 男性红绿色盲：一个30人班级平均2个多，不是小概率。R半程配色只到RColorBrewer/rainbow（第4讲）；pheatmap 的 colorRampPalette 发散色写法在 R 对照页再见（拓展）。-->
+<!-- notes: 思政呼应第3/4讲的残差图与截断y轴。热图是色板误用重灾区：论文审图人第一眼看的就是"色板配没配对数据类型"。8% 男性红绿色盲：一个30人班级平均2个多，不是小概率。前8讲配色只到RColorBrewer/rainbow（第4讲）；pheatmap 的 colorRampPalette 发散色写法在 R 对照页再见（拓展）。-->
 
 ---
 layout: section
@@ -371,12 +371,12 @@ sectionTitleEn: 'Hierarchical Clustering'
 layout: default
 ---
 
-# 层次聚类的直观理解：自底向上抱团
+# 层次聚类的直观理解：自底向上聚簇
 
 <v-clicks>
 
 - 热图的行列顺序谁决定？→ **层次聚类**（hierarchical clustering）把"相似"的排在一起
-- 回望 R 半程（第7讲）：`kmeans` 把 iris 聚成 3 类、再与 Species 对照。今天流程一样：**标准化 → 聚类 → 与已知标签对照**；算法换成层次聚类，数据换成表达矩阵
+- 回顾前8讲（第7讲）：`kmeans` 把 iris 聚成 3 类、再与 Species 对照。今天流程一样：**标准化 → 聚类 → 与已知标签对照**；算法换成层次聚类，数据换成表达矩阵
 - 层次聚类分两个方向：**凝聚式**（agglomerative，自底向上）与**分裂式**（divisive，自顶向下）
   - 凝聚式：每个点自成一簇 → 每步合并**最近**的两簇 → 直到剩一棵树（本讲只教这一种）
   - 分裂式：从所有点同在一簇开始，逐步拆分（本讲不展开）
@@ -389,7 +389,7 @@ layout: default
 
 ```python
 # R 对照：hclust(dist(x), method=) + cutree(k=)
-# dist()/cutree 同为 R 半程见过的函数；同一棵树，换了语言
+# dist()/cutree 同为前8讲见过的函数；同一棵树，换了语言
 ```
 
 </div>
@@ -400,7 +400,7 @@ layout: default
 
 </div>
 
-<!-- notes: 回顾第12讲思考题（行聚类列聚类各答什么问题），现在正式回答。回望第7讲：kmeans聚iris是学生唯一一次聚类经验，流程（标准化→聚类→对照标签）直接迁移。强调"热图+聚类"是打包动作：论文里的聚类热图=层次聚类重新排好的矩阵。凝聚式 vs 分裂式一句话带过（本课只教凝聚式；R半程第7讲教过KMeans，另一家族，不展开）。-->
+<!-- notes: 回顾第12讲思考题（行聚类列聚类各答什么问题），现在正式回答。回望第7讲：kmeans聚iris是学生唯一一次聚类经验，流程（标准化→聚类→对照标签）直接迁移。强调"热图+聚类"是配套流程：论文里的聚类热图=层次聚类重新排好的矩阵。凝聚式 vs 分裂式一句话带过（本课只教凝聚式；前8讲第7讲教过KMeans，另一家族，不展开）。-->
 
 ---
 layout: default
@@ -416,7 +416,7 @@ layout: default
 
 本讲只教**凝聚式**（自底向上）：每步合并最近的两簇，直到剩一棵树。三个参数各管一步，下面按照这个步骤顺序来。
 
-<!-- notes: 总览页，先给地图再进细节。学生看完表格要能说出：距离决定"谁先跟谁近"，连接法决定"群与群怎么比"，切树决定"最后分几组"。三个参数任何一个换，结果都可能变（后面 correlation 换邻居就是第1个旋钮）。-->
+<!-- notes: 总览页，先给总览再进细节。学生看完表格要能说出：距离决定"谁先跟谁近"，连接法决定"群与群怎么比"，切树决定"最后分几组"。三个参数任何一个换，结果都可能变（后面 correlation 换邻居就是第1个旋钮）。-->
 
 ---
 layout: default
@@ -424,7 +424,7 @@ layout: default
 
 # 距离怎么量：euclidean vs correlation
 
-- 大家在第5讲 `dist()` 里见过全家福：euclidean / manhattan / maximum / canberra / binary / minkowski；今天生信最常用的两个：
+- 大家在第5讲 `dist()` 里见过距离方法概览：euclidean / manhattan / maximum / canberra / binary / minkowski；今天生信最常用的两个：
 
 | | euclidean（欧氏） | correlation（相关） |
 |---|---|---|
@@ -465,7 +465,7 @@ layout: default
 
 </div>
 
-<!-- notes: 这张表是"报告参数"规范的理论基础。ward 的数学=合并后组内方差增量最小，只在欧氏距离下有定义；scipy 传其他 metric 不报错但结果无意义，后面 cophenet 页有实测教训。single 链式：最邻近扩张，微生物聚类常用反而合适。pheatmap（R半程未讲，对照页定位为拓展）默认 complete+欧氏，seaborn 默认 average+欧氏，两个库"标准答案"都不同，是翻译题考点。-->
+<!-- notes: 这张表是"报告参数"规范的理论基础。ward 的数学=合并后组内方差增量最小，只在欧氏距离下有定义；scipy 传其他 metric 不报错但结果无意义，后面 cophenet 页有实测教训。single 链式：最邻近扩张，微生物聚类常用反而合适。pheatmap（前8讲未讲，对照页定位为拓展）默认 complete+欧氏，seaborn 默认 average+欧氏，两个库"标准答案"都不同，是翻译题考点。-->
 
 ---
 layout: default
@@ -495,7 +495,7 @@ print(L[:5])                       # 每行 = 一次合并
 - `dendrogram(L, labels=expr.index)` 画树；`fcluster(L, 3, criterion='maxclust')` 切 k=3
 </v-clicks>
 
-<!-- notes: 行号规则：0~27=原始患者（0起），≥28=合并出的新簇（28=第1个新簇）。LC019/LC021 两例IV期最先抱团，第24页 row_colors 会再次用到这个信号。criterion='maxclust'：按"最多k个簇"切。现场跑 dendrogram 让学生指着说"哪两个人最先抱团"。-->
+<!-- notes: 行号规则：0~27=原始患者（0起），≥28=合并出的新簇（28=第1个新簇）。LC019/LC021 两例IV期最先合并，第24页 row_colors 会再次用到这个信号。criterion='maxclust'：按"最多k个簇"切。现场跑 dendrogram 让学生指着说"哪两个人最先合并"。-->
 
 ---
 layout: default
@@ -532,7 +532,7 @@ for g in [1, 2, 3]:
 
 <v-clicks>
 
-- 换 correlation 距离（见「距离怎么量」页）：ALK/BRAF/KEAP1 仍抱团，但 **NRAS/DDR2 被换进低表达组**，距离选择改变邻居
+- 换 correlation 距离（见「距离怎么量」页）：ALK/BRAF/KEAP1 仍同簇，但 **NRAS/DDR2 被换进低表达组**，距离选择改变邻居
 
 </v-clicks>
 
@@ -568,7 +568,7 @@ for g in [1, 2, 3]:
 
 </div>
 
-<!-- notes: z.T 转置是基因聚类的关键动作：scipy 永远对"行"聚类。组2 的 KEAP1 属于 KEAP1/NRF2 通路，低表达与 KEAP1 突变轴一致，但强调解读原则。NRAS/DDR2 换组是距离页预告的落实：形状聚类里它们起伏模式更像低表达组。-->
+<!-- notes: z.T 转置是基因聚类的关键动作：scipy 永远对"行"聚类。组2 的 KEAP1 属于 KEAP1/NRF2 通路，低表达与 KEAP1 突变轴一致，但强调解读原则。NRAS/DDR2 换组是距离页铺垫的落实：形状聚类里它们起伏模式更像低表达组。-->
 
 ---
 layout: default
@@ -655,7 +655,7 @@ sns.clustermap(
 
 </div>
 
-<!-- notes: 第12讲预告页的代码今天正式讲解。figure级函数第二次出场（jointplot/catplot 之后），ClusterGrid 的精修与 FacetGrid 同款逻辑：g.ax_heatmap 等属性访问。现场指着图说四块结构。-->
+<!-- notes: 第12讲铺垫页的代码本讲正式讲解。figure 级函数第二次介绍（jointplot/catplot 之后），ClusterGrid 的精修与 FacetGrid 同款逻辑：g.ax_heatmap 等属性访问。现场指着图说四块结构。-->
 
 ---
 layout: default
@@ -738,7 +738,7 @@ sns.clustermap(z, cmap='vlag', center=0,
 
 </div>
 
-<!-- notes: 本讲思政/科学态度落脚点。若色条连片=表达谱里有临床信号，才有"亚型"故事可讲（TCGA 亚型论文的图就是这样先聚后验证）。合成数据本来就没设计分期信号，诚实告诉学生。lut 配色沿用第11讲 stage_colors，颜色跨讲一致也是可视化素养。-->
+<!-- notes: 本讲思政/科学态度对应目标。若色条连片=表达谱里有临床信号，才有亚型解读可做（TCGA 亚型论文的图就是这样先聚后验证）。合成数据本来就没设计分期信号，诚实告诉学生。lut 配色沿用第11讲 stage_colors，颜色跨讲一致也是可视化素养。-->
 
 ---
 layout: default
@@ -765,7 +765,7 @@ layout: default
 
 </div>
 
-<!-- notes: 这页是地图文档"clustermap 参数实验（metric/method/standard_scale）"作业的课堂版。correlation 版的均衡 14+9+5：NRAS/DDR2 进了低表达组（19页预告的落实）。standard_scale 一句带过，选做作业再碰。-->
+<!-- notes: 这页是课程地图文档「clustermap 参数实验（metric/method/standard_scale）」作业的课堂版。correlation 版的均衡 14+9+5：NRAS/DDR2 进了低表达组（距离页铺垫的落实）。standard_scale 一句带过，选做作业再碰。-->
 
 ---
 layout: default
@@ -816,7 +816,7 @@ layout: default
 
 # pheatmap ↔ clustermap 逐项对照
 
-> pheatmap 是生信论文最常用的 R 热图包，**R 半程未讲**，本页作衔接拓展。右列每个参数今天都动手用过，左列先读个眼熟即可。入门读物里的 ggplot2 默认热图 `geom_tile()` 同理。
+> pheatmap 是生信论文最常用的 R 热图包，**前8讲未讲**，本页作衔接拓展。右列每个参数今天都动手用过，左列先对照认读即可。入门读物里的 ggplot2 默认热图 `geom_tile()` 同理。
 
 | 需求 | pheatmap (R) | clustermap (seaborn) |
 |---|---|---|
@@ -835,7 +835,7 @@ layout: default
 
 </v-clicks>
 
-<!-- notes: 这张表是作业3翻译题的评分参照，课后发 PDF。annotation 差异要讲透：pheatmap 的 annotation_col 能显示文字标签和图例，clustermap 的 row_colors 只上色，要文字得手动 g.ax_heatmap.text 补。方向差异是真实踩坑点：R 用户把 expr 直接丢给 clustermap 会发现"行错了"。-->
+<!-- notes: 这张表是作业3翻译题的评分参照，课后发 PDF。annotation 差异要讲透：pheatmap 的 annotation_col 能显示文字标签和图例，clustermap 的 row_colors 只上色，要文字得手动 g.ax_heatmap.text 补。方向差异是真实易错点：R 用户把 expr 直接丢给 clustermap 会发现"行错了"。-->
 
 ---
 layout: default
@@ -915,10 +915,10 @@ layout: default
 
 <v-clicks>
 
-1. **Z-score 上线**：基因各自归一（第10讲的公式救了热图；TPM 量级差约 41 倍、0.18~456，标准化后才看得出模式）
+1. **Z-score 落实**：基因各自归一（第10讲的公式使热图可读；TPM 量级差约 41 倍、0.18~456，标准化后才看得出模式）
 2. **聚类三要素**：距离 × 连接法 × 标准化，每个都要写进图注（cophenet 是参考，不是裁判）
 3. **clustermap 四块**：行树 / 列树 / 热图 / 色条；`row_colors` 当场检验临床信号
-4. **无监督原则**：聚类不承诺分期/亚型，实测色条花花绿绿就是证据
+4. **无监督原则**：聚类不承诺分期/亚型，实测色条颜色交错就是证据
 
 </v-clicks>
 
@@ -952,7 +952,7 @@ layout: default
 
 选做（不计分）：用 `standard_scale=1` 重做作业 1，对比 z-score 版，树变了吗？
 
-<!-- notes: 作业1落实地图文档"clustermap参数实验"；核对数字全部2026-11-03实测。作业2-A核对：{EGFR,TP53,MET,PIK3CA,STK11,MAP2K1,RIT1}/{ALK,BRAF,KEAP1}/其余10个。翻译题答案口径：最易译错的是方向（scale="row"基因在行 → 按列z）或 annotation_col→row_colors 的信息降级，两个都算对。-->
+<!-- notes: 作业1落实课程地图文档「clustermap参数实验」；核对数字全部2026-11-03实测。作业2-A核对：{EGFR,TP53,MET,PIK3CA,STK11,MAP2K1,RIT1}/{ALK,BRAF,KEAP1}/其余10个。翻译题答案口径：最易译错的是方向（scale="row"基因在行 → 按列z）或 annotation_col→row_colors 的信息降级，两个都算对。-->
 
 ---
 layout: default

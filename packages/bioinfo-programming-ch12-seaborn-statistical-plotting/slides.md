@@ -156,7 +156,7 @@ sns.scatterplot(data=lung, x='egfr_expr',
 
 <div class="hebmu-callout hebmu-callout-key mt-3" v-click>
 
-第11讲预告留下的思考题正式解答：R的 `aes(color=stage)`，Python 里对应的参数叫 **`hue`**
+回应第11讲提出的问题：R的 `aes(color=stage)`，Python 里对应的参数叫 **`hue`**
 
 </div>
 
@@ -242,7 +242,7 @@ long.shape        # (560, 3)：28样本 × 20基因
 
 <div class="hebmu-callout hebmu-callout-key mt-2" v-click>
 
-口诀：**宽表给人看，长表给 seaborn 画**。需要灵活使用数据转换操作 `melt` 和 `pivot`（第10讲讲过，这里再提醒一次）
+要点：**宽表给人看，长表给 seaborn 画**。需要灵活使用数据转换操作 `melt` 和 `pivot`（第10讲讲过，这里再提醒一次）
 
 </div>
 
@@ -321,7 +321,7 @@ sns.kdeplot(data=lung, x='egfr_expr', hue='stage',
 
 - `histplot` ≈ `ax.hist` + 自动图例；`binwidth=` 控制柱宽（也可用 `bins=` 定柱数）
 - `kdeplot` ≈ R `geom_density`；`bw_adjust=` 控制带宽：**小=贴数据、大=更平滑**（类比 `binwidth`）
-- 实测 EGFR 范围 2.14–11.27；分期晚→分布右移，KDE 曲线自己讲故事
+- 实测 EGFR 范围 2.14–11.27；分期晚→分布右移，KDE 曲线可反映分期差异
 
 </v-clicks>
 
@@ -342,7 +342,7 @@ sns.kdeplot(data=lung, x='egfr_expr', hue='stage',
 
 </div>
 
-<!-- notes: 右图上下：上=histplot(binwidth=0.6)，下=kdeplot(bw_adjust=1)。与R半程第3/4讲的density曲线完全同概念。n=30的KDE容易过拟合形状，现场可改 bw_adjust=0.5/2 对比。seaborn函数与matplotlib混用：ax=参数把图画进现有Axes：两条腿走路的第一课。-->
+<!-- notes: 右图上下：上=histplot(binwidth=0.6)，下=kdeplot(bw_adjust=1)。与前8讲第3/4讲的density曲线完全同概念。n=30的KDE容易过拟合形状，现场可改 bw_adjust=0.5/2 对比。seaborn函数与matplotlib混用：ax=参数把图画进现有Axes：两条腿走路的第一课。-->
 
 ---
 layout: default
@@ -531,7 +531,7 @@ layout: default
 
 </div>
 
-<!-- notes: 本讲灵魂页。现场ci=0对比一次，学生记忆深刻。预告：第15-16讲生存分析、第14讲交互火山图的显著性阈值线都是"不确定性可视化"家族。seaborn的CI由bootstrap估计，解释口径用"重采样"讲。-->
+<!-- notes: 本讲核心页。现场ci=0对比一次，学生记忆深刻。铺垫：第15-16讲生存分析、第14讲交互火山图的显著性阈值线都是"不确定性可视化"家族。seaborn的CI由bootstrap估计，解释口径用"重采样"讲。-->
 
 ---
 layout: section
@@ -854,7 +854,7 @@ hideFrame: true
 density: compact
 ---
 
-# clustermap：下一讲预告
+# clustermap：下一讲铺垫
 
 <div class="hebmu-columns">
 
@@ -892,7 +892,7 @@ sns.clustermap(z, cmap='vlag', center=0,
 
 </div>
 
-<!-- notes: 右图由本页代码生成。1分钟预告即可,不展开参数。呼应第10讲Z-score:"那页的z矩阵就是clustermap的输入"：前后衔接。第13讲将用expr_matrix.csv+scipy亲手拆linkage。-->
+<!-- notes: 右图由本页代码生成。1分钟介绍即可,不展开参数。呼应第10讲Z-score:"那页的z矩阵就是clustermap的输入"：前后衔接。第13讲将用expr_matrix.csv+scipy亲手拆linkage。-->
 
 ---
 layout: section
@@ -947,7 +947,7 @@ sns.relplot(data=d, x='egfr_expr',
 
 </div>
 
-<!-- notes: 右图由本页代码生成（两段代码各出一图，上下合成一格）。大纲第12讲第六节FacetGrid要点全覆盖。scales讨论呼应R半程第5讲(facet scales)：fixed便于跨组比大小,free看组内细节,优先fixed。map_dataframe知道存在即可。-->
+<!-- notes: 右图由本页代码生成（两段代码各出一图，上下合成一格）。大纲第12讲第六节FacetGrid要点全覆盖。scales讨论呼应前8讲第5讲(facet scales)：fixed便于跨组比大小,free看组内细节,优先fixed。map_dataframe知道存在即可。-->
 
 ---
 layout: default
@@ -1002,7 +1002,7 @@ fig.savefig('fig.png', dpi=300,
 
 </div>
 
-<!-- notes: 右图由本页代码生成（savefig 一行在演示时落盘，此处展示其产物）。本讲收束页：两个库的关系最终定型。figure级函数(jointplot/catplot)返回的不是Axes,精修走g.ax/g.fig：答疑高频点,提一句。-->
+<!-- notes: 右图由本页代码生成（savefig 一行在演示时保存，此处展示其产物）。本讲小结页：两个库的关系最终定型。figure级函数(jointplot/catplot)返回的不是Axes,精修走g.ax/g.fig：答疑高频点,提一句。-->
 
 ---
 layout: default
@@ -1096,7 +1096,7 @@ layout: default
 
 <v-clicks>
 
-1. **hue=**：分组配色+图例一行（第11讲预告之问的最终答案）
+1. **hue=**：分组配色+图例一行（第11讲提出的问题的最终答案）
 2. **统计图层**：regplot 的 CI、barplot 的均值估计：把不确定性画给读者
 3. **分面**：`col=/row=` 一行 facet
 4. **两条腿**：seaborn 出图 → matplotlib 精修 → savefig(dpi=300)
@@ -1129,7 +1129,7 @@ layout: default
 
 选做（不计分）：给第 2 题选 A 的同学，试着叠加 `stripplot` 原始点（提示：两个 axes 级函数共用同一 `ax`）。
 
-<!-- notes: 交作业=1-2张PNG(dpi=300)+notebook或脚本+翻译题的对照说明。作业2的B选项回顾第10讲pivot_table五步流程。翻译题素材图改为第4讲示例（R半程只有第4讲系统讲过ggplot2，第5讲无作图作业）。-->
+<!-- notes: 交作业=1-2张PNG(dpi=300)+notebook或脚本+翻译题的对照说明。作业2的B选项回顾第10讲pivot_table五步流程。翻译题素材图改为第4讲示例（前8讲只有第4讲系统讲过ggplot2，第5讲无作图作业）。-->
 
 ---
 layout: default

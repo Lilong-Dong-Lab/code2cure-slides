@@ -7948,7 +7948,7 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Slide-13-%C2%B7-%E5%88%97%E8%A1%A8%EF%BC%9A0-based-%E7%B4%A2%E5%BC%95%EF%BC%88%E7%AC%AC%E4%B8%80%E5%9D%91%EF%BC%89">Slide 13 · 列表：0-based 索引（第一坑）<a class="anchor-link" href="#Slide-13-%C2%B7-%E5%88%97%E8%A1%A8%EF%BC%9A0-based-%E7%B4%A2%E5%BC%95%EF%BC%88%E7%AC%AC%E4%B8%80%E5%9D%91%EF%BC%89">¶</a></h2>
+<h2 id="Slide-13-%C2%B7-%E5%88%97%E8%A1%A8%EF%BC%9A0-based-%E7%B4%A2%E5%BC%95%EF%BC%88%E7%AC%AC%E4%B8%80%E6%98%93%E9%94%99%E7%82%B9%EF%BC%89">Slide 13 · 列表：0-based 索引（第一易错点）<a class="anchor-link" href="#Slide-13-%C2%B7-%E5%88%97%E8%A1%A8%EF%BC%9A0-based-%E7%B4%A2%E5%BC%95%EF%BC%88%E7%AC%AC%E4%B8%80%E6%98%93%E9%94%99%E7%82%B9%EF%BC%89">¶</a></h2>
 </div>
 </div>
 </div>
@@ -7961,7 +7961,7 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── ⚡ 0-based 索引演示 ──────────────────────────────────────────────────</span>
-<span class="c1"># Slide 13 · 口诀：Python从0开始数；切片[a:b]拿a不拿b</span>
+<span class="c1"># Slide 13 · 要点：Python从0开始数；切片[a:b]拿a不拿b</span>
 <span class="n">expr</span> <span class="o">=</span> <span class="p">[</span><span class="mf">8.5</span><span class="p">,</span> <span class="mf">2.1</span><span class="p">,</span> <span class="mf">9.7</span><span class="p">,</span> <span class="mf">4.3</span><span class="p">]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"expr[0]  ="</span><span class="p">,</span> <span class="n">expr</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>    <span class="s2">"  &lt;- 第1个元素！ R: expr[1]"</span><span class="p">)</span>
@@ -8090,8 +8090,8 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── ⏸ 故意留错：R用户的三大坑 ────────────────────────────────────────────</span>
-<span class="c1"># 坑1: 忘了冒号</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── ⏸ 故意留错：R用户的三大易错点 ──────────────────────────────────────────</span>
+<span class="c1"># 易错点1: 忘了冒号</span>
 <span class="n">x</span> <span class="o">=</span> <span class="mi">5</span>
 <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">3</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"big"</span><span class="p">)</span>
@@ -8275,7 +8275,7 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Slide-24-%C2%B7-%E6%9F%A5%E7%9C%8B%E6%95%B0%E6%8D%AE%E5%9B%9B%E4%BB%B6%E5%A5%97%EF%BC%88%E5%BF%85%E8%83%8C%EF%BC%89">Slide 24 · 查看数据四件套（必背）<a class="anchor-link" href="#Slide-24-%C2%B7-%E6%9F%A5%E7%9C%8B%E6%95%B0%E6%8D%AE%E5%9B%9B%E4%BB%B6%E5%A5%97%EF%BC%88%E5%BF%85%E8%83%8C%EF%BC%89">¶</a></h2><table>
+<h2 id="Slide-24-%C2%B7-%E6%9F%A5%E7%9C%8B%E6%95%B0%E6%8D%AE%E5%9B%9B%E4%BB%B6%E5%A5%97%EF%BC%88%E5%BF%85%E6%8E%8C%E6%8F%A1%EF%BC%89">Slide 24 · 查看数据四件套（必掌握）<a class="anchor-link" href="#Slide-24-%C2%B7-%E6%9F%A5%E7%9C%8B%E6%95%B0%E6%8D%AE%E5%9B%9B%E4%BB%B6%E5%A5%97%EF%BC%88%E5%BF%85%E6%8E%8C%E6%8F%A1%EF%BC%89">¶</a></h2><table>
 <thead>
 <tr>
 <th>Python</th>
@@ -8382,7 +8382,7 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── read_csv 关键参数 ────────────────────────────────────────────────────</span>
-<span class="c1"># Slide 26 · encoding / na_values 是医学数据的两大坑（df已在上个单元格读入）</span>
+<span class="c1"># Slide 26 · encoding / na_values 是医学数据的两大易错点（df已在上个单元格读入）</span>
 
 <span class="c1"># 写出：index=False 别忘了！</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"/tmp/demo_write.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -8405,7 +8405,7 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<h1 id="%E6%A8%A1%E5%9D%97%E4%BA%94%EF%BC%9A%E6%95%B0%E6%8D%AE%E6%8E%A2%E6%9F%A5%E4%B8%8E%E5%9F%BA%E7%A1%80%E6%93%8D%E4%BD%9C%E5%AE%9E%E6%88%98-(Hands-on)">模块五：数据探查与基础操作实战 (Hands-on)<a class="anchor-link" href="#%E6%A8%A1%E5%9D%97%E4%BA%94%EF%BC%9A%E6%95%B0%E6%8D%AE%E6%8E%A2%E6%9F%A5%E4%B8%8E%E5%9F%BA%E7%A1%80%E6%93%8D%E4%BD%9C%E5%AE%9E%E6%88%98-(Hands-on)">¶</a></h1><h2 id="Slide-28-%C2%B7-%E9%80%89%E6%8B%A9%E5%88%97%E4%B8%8E%E8%A1%8C">Slide 28 · 选择列与行<a class="anchor-link" href="#Slide-28-%C2%B7-%E9%80%89%E6%8B%A9%E5%88%97%E4%B8%8E%E8%A1%8C">¶</a></h2>
+<h1 id="%E6%A8%A1%E5%9D%97%E4%BA%94%EF%BC%9A%E6%95%B0%E6%8D%AE%E6%8E%A2%E7%B4%A2%E4%B8%8E%E5%9F%BA%E7%A1%80%E6%93%8D%E4%BD%9C%E5%AE%9E%E6%88%98-(Hands-on)">模块五：数据探索与基础操作实战 (Hands-on)<a class="anchor-link" href="#%E6%A8%A1%E5%9D%97%E4%BA%94%EF%BC%9A%E6%95%B0%E6%8D%AE%E6%8E%A2%E7%B4%A2%E4%B8%8E%E5%9F%BA%E7%A1%80%E6%93%8D%E4%BD%9C%E5%AE%9E%E6%88%98-(Hands-on)">¶</a></h1><h2 id="Slide-28-%C2%B7-%E9%80%89%E6%8B%A9%E5%88%97%E4%B8%8E%E8%A1%8C">Slide 28 · 选择列与行<a class="anchor-link" href="#Slide-28-%C2%B7-%E9%80%89%E6%8B%A9%E5%88%97%E4%B8%8E%E8%A1%8C">¶</a></h2>
 </div>
 </div>
 </div>
@@ -8671,7 +8671,7 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 <hr/>
 <h2 id="%F0%9F%93%8B-%E8%AF%BE%E5%90%8E%E4%BD%9C%E4%B8%9A%EF%BC%882026-11-12-%E4%BA%A4%EF%BC%89">📋 课后作业（2026-11-12 交）<a class="anchor-link" href="#%F0%9F%93%8B-%E8%AF%BE%E5%90%8E%E4%BD%9C%E4%B8%9A%EF%BC%882026-11-12-%E4%BA%A4%EF%BC%89">¶</a></h2><ol>
 <li><strong>环境验收</strong>：装好 conda + <code>bioinfo</code> 环境，运行 <code>pandas.__version__</code> 截图</li>
-<li><strong>数据探查</strong>：本数据集（<code>lung_clinical.csv</code>）<ul>
+<li><strong>数据探索</strong>：本数据集（<code>lung_clinical.csv</code>）<ul>
 <li>形状、各列类型</li>
 <li><code>stage=="IV"</code> 且 <code>smoking=="yes"</code> 几人？（答案 9 人）</li>
 <li><code>egfr_expr</code> 缺失几个值？中位数填补后均值？（答案 1 个 / 6.67）</li>

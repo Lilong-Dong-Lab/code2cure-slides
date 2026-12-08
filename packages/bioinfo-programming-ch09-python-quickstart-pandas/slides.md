@@ -57,13 +57,13 @@ layout: default
 
 **Ability**
 - 配置 conda + Jupyter 环境，创建并运行 Notebook
-- 用 `pd.read_csv()` 读取医学数据，`head/info/describe` 探查
+- 用 `pd.read_csv()` 读取医学数据，`head/info/describe` 探索
 - 完成选择列、布尔筛选、缺失值处理
 
 **Thinking**
 - 跨语言思维：避免"用R的思维写Python"
 
-<!-- notes: 前测（举手调查）：用过Jupyter的？写过Python的？被缩进坑过的？根据举手情况调整模块一节奏。-->
+<!-- notes: 前测（举手调查）：用过Jupyter的？写过Python的？踩过缩进易错点的？根据举手情况调整模块一节奏。-->
 
 ---
 layout: table-of-contents
@@ -71,13 +71,13 @@ contentTitle: '目录 | Contents'
 contentItems:
   - 从R到Python：为什么再学一门语言
   - Python环境与Jupyter Notebook
-  - Python基础语法（R对照速成）
+  - Python基础语法（R对照入门）
   - Pandas入门：Series与DataFrame
-  - 医学数据读写与探查实战
+  - 医学数据读写与探索实战
   - 总结与作业
 ---
 
-<!-- notes: 六个模块。上半节：动机+环境+语法；下半节：Pandas全家桶+实战。-->
+<!-- notes: 六个模块。上半节：动机+环境+语法；下半节：Pandas入门与实战。-->
 
 ---
 layout: section
@@ -91,7 +91,7 @@ layout: default
 hideFrame: true
 ---
 
-# 前8讲回顾：R语言半程
+# 前8讲回顾：R语言
 
 <div class="hebmu-columns">
 
@@ -119,7 +119,7 @@ flowchart TB
 
 </div>
 
-<!-- notes: 一句话总结R半程：R帮我们完成了从数据对象到统计与数据挖掘的完整训练。今天开启Python半程，同样8讲+2次实验。注意口径：R半程是base R为主（merge/aggregate/melt），未讲dplyr/R Markdown/pheatmap——第16讲Jupyter补可重复报告，tidyverse只在对照表作延伸阅读。-->
+<!-- notes: 一句话总结前8讲：R帮我们完成了从数据对象到统计与数据挖掘的完整训练。今天开启后8讲（Python），同样8讲+2次实验。注意口径：前8讲是base R为主（merge/aggregate/melt），未讲dplyr/R Markdown/pheatmap——第16讲Jupyter补可重复报告，tidyverse只在对照表作延伸阅读。-->
 
 ---
 layout: default
@@ -235,13 +235,13 @@ density: compact
 
 </div>
 
-<!-- notes: 对照预习视频检验：Tab补全和Shift+Tab看文档是Jupyter效率核心，现场演示一次 jupyter lab。不提 RStudio/R Markdown——R半程未教。课上/作业默认浏览器 Jupyter Lab；VS Code/Cursor 仅作延伸。-->
+<!-- notes: 对照预习视频检验：Tab补全和Shift+Tab看文档是Jupyter效率核心，现场演示一次 jupyter lab。不提 RStudio/R Markdown——前8讲未教。课上/作业默认浏览器 Jupyter Lab；VS Code/Cursor 仅作延伸。-->
 
 ---
 layout: section
 sectionNumber: 3
 sectionTitle: 'Python基础语法'
-sectionTitleEn: 'Python Basics: R对照速成'
+sectionTitleEn: 'Python Basics: R对照入门'
 ---
 
 ---
@@ -393,13 +393,13 @@ Output:
 <div class="hebmu-callout hebmu-callout-warning">
 
 ⚠️ **0-based** :python 索引从 0 开始（R 从 1 开始）
-**口诀**：切片 `[a:b]` **含头不含尾**（取 a 不取 b）
+**要点**：切片 `[a:b]` **含头不含尾**（取 a 不取 b）
 
 </div>
 
 </v-clicks>
 
-<!-- notes: 这是R用户第一大坑。先让学生猜 expr[0]、expr[1:3]、expr[-1] 的值（0-based是本页核心提问），回答后点击 morph 出纯结果（8.5 / [2.1, 9.7] / 4.3 / 5；append 返回 None，不显示）。切片含头不含尾要重复强调。⏸ 演示：expr[99] 索引越界 IndexError——先让学生预测再运行，归入运行时错误。-->
+<!-- notes: 这是R用户第一大易错点。先让学生猜 expr[0]、expr[1:3]、expr[-1] 的值（0-based是本页核心提问），回答后点击 morph 出纯结果（8.5 / [2.1, 9.7] / 4.3 / 5；append 返回 None，不显示）。切片含头不含尾要重复强调。⏸ 演示：expr[99] 索引越界 IndexError——先让学生预测再运行，归入运行时错误。-->
 
 ---
 layout: default
@@ -474,7 +474,7 @@ for i in range(3):        # 0, 1, 2 —— 还是从0开始
   :enter="{ opacity: 1, y: 0 }"
 >
 
-R 习惯三大坑：**忘冒号、忘缩进、写花括号**；运算符坑：幂是 `**` 不是 `^`（`^`是XOR）
+R 习惯三大易错点：**忘冒号、忘缩进、写花括号**；运算符易错点：幂是 `**` 不是 `^`（`^`是XOR）
 
 </div>
 
@@ -1010,7 +1010,7 @@ hideFrame: true
 density: compact
 ---
 
-# 查看数据四件套（必背）
+# 查看数据四件套（必掌握）
 
 | Python | 作用 | R对照 |
 |------|------|------|
@@ -1034,7 +1034,7 @@ density: compact
 ---
 layout: section
 sectionNumber: 5
-sectionTitle: '医学数据读写与探查实战'
+sectionTitle: '医学数据读写与探索实战'
 sectionTitleEn: 'I/O & Hands-on'
 ---
 
@@ -1087,7 +1087,7 @@ df = pd.read_csv("lung_clinical.csv")   # 刚才预览的节选，现在完整�
 
 <div class="hebmu-callout hebmu-callout-warning mt-3">
 
-**编码坑**：医院信息系统导出常是 GBK，读成乱码时先检查编码
+**编码易错点**：医院信息系统导出常是 GBK，读成乱码时先检查编码
 
 </div>
 
@@ -1222,7 +1222,7 @@ max    78.000000  11.270000  90.000000        60.100000   1.000000
 
 </div>
 
-<!-- notes: 四件套之 describe。互动：为什么 count 有的 30 有的 29？与上一页 Non-Null 对照。字符串列（sex/smoking/stage）不会出现在表里。流程口诀收束本段探查。下一页起进入选择列与行。输出与 lecture09_demo 实测一致。 -->
+<!-- notes: 四件套之 describe。互动：为什么 count 有的 30 有的 29？与上一页 Non-Null 对照。字符串列（sex/smoking/stage）不会出现在表里。流程要点小结本段探索。下一页起进入选择列与行。输出与 lecture09_demo 实测一致。 -->
 
 ---
 layout: default
@@ -1395,7 +1395,7 @@ df.query("age > 60 and smoking == 'yes'").shape
 
 </div>
 
-<!-- notes: 两大坑：①忘括号；②写成 && / ||。黑板：df["age"] > 60 & (...) 实际先算 60 & mask → 整表误筛 30 行。query 与 & 写法对照。筛完指残留 Index（0,2,3…）：sub.iloc[2] 是筛选结果第 3 行，sub.loc[2] 是原标签 2——呼应上一页。reset_index 细节第10讲。-->
+<!-- notes: 两大易错点：①忘括号；②写成 && / ||。黑板：df["age"] > 60 & (...) 实际先算 60 & mask → 整表误筛 30 行。query 与 & 写法对照。筛完指残留 Index（0,2,3…）：sub.iloc[2] 是筛选结果第 3 行，sub.loc[2] 是原标签 2——呼应上一页。reset_index 细节第10讲。-->
 
 ---
 layout: default
@@ -1555,11 +1555,11 @@ df.to_csv("lung_clean.csv", index=False)    # R: write.csv(df, row.names=FALSE)
 
 <div class="hebmu-callout hebmu-callout-key mt-3">
 
-完整流程闭环：`预览 → read_csv → 四件套探查 → 选列/选行 → 布尔筛选 → 缺失值 →（增删改列）→ to_csv`。中间步骤都在内存里完成，只有读入和写出才访问磁盘文件
+完整流程：`预览 → read_csv → 四件套探索 → 选列/选行 → 布尔筛选 → 缺失值 →（增删改列）→ to_csv`。中间步骤都在内存里完成，只有读入和写出才访问磁盘文件
 
 </div>
 
-<!-- notes: 流程最后一步。现场演示：故意不写 index=False，用 Excel/记事本打开多出 Unnamed: 0 一列；对照第5讲 write.csv(row.names=FALSE) —— 同一个坑在两种语言里都存在。作业3翻译题产出即此形态。 -->
+<!-- notes: 流程最后一步。现场演示：故意不写 index=False，用 Excel/记事本打开多出 Unnamed: 0 一列；对照第5讲 write.csv(row.names=FALSE) —— 同一个易错点在两种语言里都存在。作业3翻译题产出即此形态。 -->
 
 ---
 layout: section
@@ -1612,7 +1612,7 @@ density: compact
 | 去重 | `unique(x)` | `set(x)` |
 | 表格 | `data.frame` | `pd.DataFrame` |
 | 取列 | `df$age` | `df["age"]` |
-| 结构探查 | `str(df)` | `df.info()` |
+| 结构探索 | `str(df)` | `df.info()` |
 | 统计摘要 | `summary(df)` | `df.describe()` |
 | 筛选行 | `filter(df, age>60)` | `df[df["age"]>60]` |
 | 读CSV | `read.csv()` | `pd.read_csv()` |
@@ -1630,7 +1630,7 @@ hideFrame: true
 
 <div class="hebmu-callout hebmu-callout-key">
 
-**R 的 data.frame 功底 + 三个 Python 新习惯 = Pandas 入门**
+**R 的 data.frame 基础 + 三个 Python 新习惯 = Pandas 入门**
 
 </div>
 
@@ -1650,7 +1650,7 @@ hideFrame: true
   :enter="{ opacity: 1, y: 0 }"
 >
 
-数据流程：`预览 → read_csv → 四件套探查 → 选列/选行 → 布尔筛选 → 缺失值 →（增删改列）→ to_csv`
+数据流程：`预览 → read_csv → 四件套探索 → 选列/选行 → 布尔筛选 → 缺失值 →（增删改列）→ to_csv`
 
 </div>
 
@@ -1667,12 +1667,12 @@ density: compact
 1. **环境验收**（指课后自查环境可用）：装好 conda + `bioinfo` 环境，运行 `pandas.__version__` 截图提交
    - ⚠️ 12月23日实验课需**自带电脑**现场编程，环境必须提前装好
 
-2. **数据探查**：读 `lung_clinical.csv`
+2. **数据探索**：读 `lung_clinical.csv`
    - 输出形状、各列类型（`df.shape` / `df.dtypes`）；`stage=="IV"` 且 `smoking=="yes"` 的患者有几人？
    - `egfr_expr` 缺失几个值？中位数插补后均值是多少？
 
 3. **R→Python 翻译**：把下面的 R 管道翻译成等价的 Pandas 代码（1 行链式或分步均可），提交代码 + 运行结果
-   - 读法提示：`%>%` 管道读作"然后"；`filter` 筛选行、`select` 选列、`mutate` 加新列（dplyr 是 tidyverse 家族的写法，R 半程未讲——此题作为对照初体验，钉钉群有逐词释义）
+   - 读法提示：`%>%` 管道读作"然后"；`filter` 筛选行、`select` 选列、`mutate` 加新列（dplyr 是 tidyverse 家族的写法，前8讲未讲——此题作为对照初体验，钉钉群有逐词释义）
 
 </div>
 

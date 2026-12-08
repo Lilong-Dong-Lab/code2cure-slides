@@ -8265,7 +8265,7 @@ Name: egfr_expr, dtype: float64
 <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'EGFR expression'</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">'Survival (months)'</span><span class="p">,</span>
        <span class="n">title</span><span class="o">=</span><span class="s1">'EGFR vs Survival, colored by stage'</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-<span class="c1"># R对照：ggplot aes(color=stage) 一行的事，matplotlib 要自己循环 ——</span>
+<span class="c1"># R对照：ggplot aes(color=stage) 单行即可，matplotlib 要自己循环 ——</span>
 <span class="c1"># 命令式 vs 声明式的最直观差别；下讲 seaborn 会把这一步还给你</span>
 </pre></div>
 </div>
@@ -8399,7 +8399,7 @@ Name: egfr_expr, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Slide-23-%C2%B7-%E5%A4%9A%E5%AD%90%E5%9B%BE%EF%BC%9A2%C3%972-%E5%85%A8%E5%AE%B6%E7%A6%8F">Slide 23 · 多子图：2×2 全家福<a class="anchor-link" href="#Slide-23-%C2%B7-%E5%A4%9A%E5%AD%90%E5%9B%BE%EF%BC%9A2%C3%972-%E5%85%A8%E5%AE%B6%E7%A6%8F">¶</a></h2>
+<h2 id="Slide-23-%C2%B7-%E5%A4%9A%E5%AD%90%E5%9B%BE%EF%BC%9A2%C3%972-%E6%A6%82%E8%A7%88">Slide 23 · 多子图：2×2 概览<a class="anchor-link" href="#Slide-23-%C2%B7-%E5%A4%9A%E5%AD%90%E5%9B%BE%EF%BC%9A2%C3%972-%E6%A6%82%E8%A7%88">¶</a></h2>
 </div>
 </div>
 </div>
@@ -8474,7 +8474,7 @@ Name: egfr_expr, dtype: float64
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'fig11_overview.png'</span><span class="p">,</span> <span class="s1">'fig11_overview.pdf'</span><span class="p">]:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getsize</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="o">//</span> <span class="mi">1024</span><span class="p">,</span> <span class="s1">'KB'</span><span class="p">)</span>
-<span class="c1"># 口诀：savefig 在 show 之前调用；PNG(网页/预览, dpi=300)、PDF/SVG(投稿矢量)</span>
+<span class="c1"># 要点：savefig 在 show 之前调用；PNG(网页/预览, dpi=300)、PDF/SVG(投稿矢量)</span>
 </pre></div>
 </div>
 </div>

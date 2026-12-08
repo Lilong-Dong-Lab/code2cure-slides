@@ -7960,7 +7960,7 @@ CJK fonts: ['PingFang SC', 'Hiragino Sans GB', 'Heiti SC']
 <span class="nb">print</span><span class="p">(</span><span class="s1">'long shape:'</span><span class="p">,</span> <span class="n">long</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s1">'| NaN:'</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">long</span><span class="p">[</span><span class="s1">'tpm'</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
 <span class="n">top3</span> <span class="o">=</span> <span class="n">long</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'gene'</span><span class="p">)[</span><span class="s1">'tpm'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">top3</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
-<span class="c1"># 口诀：宽表给人看，长表给 seaborn 画</span>
+<span class="c1"># 要点：宽表给人看，长表给 seaborn 画</span>
 </pre></div>
 </div>
 </div>
@@ -8606,7 +8606,7 @@ IV        NaN   5.9
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Slide-24-%C2%B7-clustermap-%E9%A2%84%E5%91%8A">Slide 24 · clustermap 预告<a class="anchor-link" href="#Slide-24-%C2%B7-clustermap-%E9%A2%84%E5%91%8A">¶</a></h2>
+<h2 id="Slide-24-%C2%B7-clustermap-%E4%B8%8B%E4%B8%80%E8%AE%B2%E9%93%BA%E5%9E%AB">Slide 24 · clustermap 下一讲铺垫<a class="anchor-link" href="#Slide-24-%C2%B7-clustermap-%E4%B8%8B%E4%B8%80%E8%AE%B2%E9%93%BA%E5%9E%AB">¶</a></h2>
 </div>
 </div>
 </div>
@@ -8783,7 +8783,7 @@ IV        NaN   5.9
       <span class="nb">isinstance</span><span class="p">(</span><span class="n">g1</span><span class="o">.</span><span class="n">figure</span><span class="p">,</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">Figure</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'g2.ax_joint 是 Axes:'</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">g2</span><span class="o">.</span><span class="n">ax_joint</span><span class="p">))</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="s1">'all'</span><span class="p">)</span>
-<span class="c1"># 口诀：axes 级交 Axes；figure 级交 Grid；Grid 里仍是 matplotlib</span>
+<span class="c1"># 要点：axes 级交 Axes；figure 级交 Grid；Grid 里仍是 matplotlib</span>
 </pre></div>
 </div>
 </div>

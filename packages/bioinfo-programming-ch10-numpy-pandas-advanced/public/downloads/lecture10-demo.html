@@ -8243,7 +8243,7 @@ Series.map(f) 与 .apply(f) 元素级等价；第13讲 row_colors=stage.map(颜�
     <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
     <span class="n">lung</span><span class="p">[</span><span class="n">lung</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">][</span><span class="s2">"age_group2"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"senior"</span>   <span class="c1"># ③ 真·链式赋值 ⚠️</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"③ 真·链式赋值: 警告"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">),</span> <span class="s2">"条 | 赋值生效:"</span><span class="p">,</span> <span class="s2">"age_group2"</span> <span class="ow">in</span> <span class="n">lung</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"   口诀：切片后要改就 .copy()；一步到位 df.loc[cond, col] = ..."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"   要点：切片后要改就 .copy()；一步到位 df.loc[cond, col] = ..."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8258,7 +8258,7 @@ Series.map(f) 与 .apply(f) 元素级等价；第13讲 row_colors=stage.map(颜�
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>① 切片存变量再赋列: 18 行 | lung 本体受影响: False
 ③ 真·链式赋值: 警告 1 条 | 赋值生效: False
-   口诀：切片后要改就 .copy()；一步到位 df.loc[cond, col] = ...
+   要点：切片后要改就 .copy()；一步到位 df.loc[cond, col] = ...
 </pre>
 </div>
 </div>
@@ -8743,7 +8743,7 @@ pivot 回宽: (2, 3) | 与原表一致: True
 <div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── pivot_table：groupby + 透视合体（aggfunc 就是上一模块的 agg） ────────</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── pivot_table：groupby + 透视组合（aggfunc 就是上一模块的 agg） ────────</span>
 <span class="c1"># Slide 27 · pivot 遇重复值报错；pivot_table 自动聚合</span>
 <span class="n">pt</span> <span class="o">=</span> <span class="n">long</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"patient_id"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"gene"</span><span class="p">,</span>
                       <span class="n">values</span><span class="o">=</span><span class="s2">"tpm"</span><span class="p">,</span> <span class="n">aggfunc</span><span class="o">=</span><span class="s2">"mean"</span><span class="p">)</span>
@@ -8774,7 +8774,7 @@ pivot 回宽: (2, 3) | 与原表一致: True
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Slide-28-%C2%B7-%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E9%97%AD%E7%8E%AF%EF%BC%9A%E8%AF%BB-%E2%86%92-%E5%90%88-%E2%86%92-%E7%BB%84-%E2%86%92-%E9%80%8F%E8%A7%86-%E2%86%92-%E5%AD%98">Slide 28 · 完整流程闭环：读 → 合 → 组 → 透视 → 存<a class="anchor-link" href="#Slide-28-%C2%B7-%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%E9%97%AD%E7%8E%AF%EF%BC%9A%E8%AF%BB-%E2%86%92-%E5%90%88-%E2%86%92-%E7%BB%84-%E2%86%92-%E9%80%8F%E8%A7%86-%E2%86%92-%E5%AD%98">¶</a></h2>
+<h2 id="Slide-28-%C2%B7-%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%EF%BC%9A%E8%AF%BB-%E2%86%92-%E5%90%88-%E2%86%92-%E7%BB%84-%E2%86%92-%E9%80%8F%E8%A7%86-%E2%86%92-%E5%AD%98">Slide 28 · 完整流程：读 → 合 → 组 → 透视 → 存<a class="anchor-link" href="#Slide-28-%C2%B7-%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B%EF%BC%9A%E8%AF%BB-%E2%86%92-%E5%90%88-%E2%86%92-%E7%BB%84-%E2%86%92-%E9%80%8F%E8%A7%86-%E2%86%92-%E5%AD%98">¶</a></h2>
 </div>
 </div>
 </div>
@@ -8786,8 +8786,8 @@ pivot 回宽: (2, 3) | 与原表一致: True
 <div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 五步流程：本章大结局 ────────────────────────────────────────────────</span>
-<span class="c1"># Slide 28 · R半程镜像：read_csv → left_join → group_by/summarise → pivot_wider → write_csv</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 五步流程：本章收官 ──────────────────────────────────────────────────</span>
+<span class="c1"># Slide 28 · 前8讲镜像：read_csv → left_join → group_by/summarise → pivot_wider → write_csv</span>
 <span class="n">merged</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">expr_df</span><span class="p">,</span> <span class="n">lung</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"patient_id"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
 <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span> <span class="o">==</span> <span class="mi">28</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"merge 后 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span><span class="si">}</span><span class="s2"> 行，期望 28（expr 为左表）"</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"①② 读+合:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">merged</span><span class="p">),</span> <span class="s2">"行"</span><span class="p">)</span>
@@ -8880,7 +8880,7 @@ IV        NaN  10.15
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 清理演示产物 ─────────────────────────────────────────────────────────</span>
 <span class="n">Path</span><span class="p">(</span><span class="s2">"summary_demo.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">missing_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"演示完成 ✅  下讲预告：第11讲 Matplotlib 基础绘图；本讲的 z 矩阵（Slide 10 单元格）在第12–13讲聚类热图正式上岗"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"演示完成 ✅  下讲预告：第11讲 Matplotlib 基础绘图；本讲的 z 矩阵（Slide 10 单元格）在第12–13讲聚类热图正式上线"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8893,7 +8893,7 @@ IV        NaN  10.15
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>演示完成 ✅  下讲预告：第11讲 Matplotlib 基础绘图；本讲的 z 矩阵（Slide 10 单元格）在第12–13讲聚类热图正式上岗
+<pre>演示完成 ✅  下讲预告：第11讲 Matplotlib 基础绘图；本讲的 z 矩阵（Slide 10 单元格）在第12–13讲聚类热图正式上线
 </pre>
 </div>
 </div>

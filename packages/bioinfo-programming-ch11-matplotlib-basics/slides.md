@@ -64,7 +64,7 @@ layout: default
 - 可视化是科学交流的语言 —— 设计不当的图形会误导读者
 - 命令式 vs 声明式：matplotlib 与 ggplot2 的哲学差异，决定你"怎么想"绘图
 
-<!-- notes: 前测（举手调查）：预习材料里打开过matplotlib文档的？R半程画过ggplot2箱线图的？听说过"面向对象绘图"这个词的？根据举手情况决定模块一节奏。-->
+<!-- notes: 前测（举手调查）：预习材料里打开过matplotlib文档的？前 8 讲画过ggplot2箱线图的？听说过"面向对象绘图"这个词的？根据举手情况决定模块一节奏。-->
 
 ---
 layout: table-of-contents
@@ -245,18 +245,18 @@ ax.set(title='object-oriented style')
 layout: default
 ---
 
-# Jupyter 绘图的两个小坑
+# Jupyter 绘图的两处易错点
 
 <v-clicks>
 
-**坑1：画布按 cell 结算**：每个cell结束画布清空，绘图命令要放在**同一个cell**里
+**易错点1：画布按 cell 结算**：每个cell结束画布清空，绘图命令要放在**同一个cell**里
 
 ```python
 fig, ax = plt.subplots()     # cell 1
 ax.plot(data)                # cell 2 ← 画布已清空，什么都不会出现
 ```
 
-**坑2：方法会返回对象**：输出冒出 `<matplotlib.lines.Line2D ...>` 不是报错
+**易错点2：方法会返回对象**：输出冒出 `<matplotlib.lines.Line2D ...>` 不是报错
 
 ```python
 ax.plot(data);               # 分号抑制返回值输出
@@ -270,7 +270,7 @@ ax.plot(data);               # 分号抑制返回值输出
 
 </div>
 
-<!-- notes: 这两个坑来自McKinney书9.1节的Tip与说明（本地镜像 resource/pydata_book_3e/site/plotting-and-visualization.md）。现场演示拆cell的空白图效果，学生印象最深。-->
+<!-- notes: 这两处易错点来自McKinney书9.1节的Tip与说明（本地镜像 resource/pydata_book_3e/site/plotting-and-visualization.md）。现场演示拆cell的空白图效果，学生印象最深。-->
 
 ---
 layout: section
@@ -607,7 +607,7 @@ plt.show()
 
 <v-clicks>
 
-- `boxplot` 吃 **"一列一组"的数组列表**，配 `tick_labels` 标组名
+- `boxplot` 以 **"一列一组"的数组列表** 为输入，配 `tick_labels` 标组名
 - R 对照：`boxplot(egfr_expr ~ stage, data=lung)` 公式接口一步到位
 
 </v-clicks>
@@ -628,7 +628,7 @@ plt.show()
 
 </div>
 
-<!-- notes: 右图由本页代码生成。"先切组再交图"是命令式典型模式。SEABORN 版下一讲一行搞定。tick_labels 改名可现场演示。-->
+<!-- notes: 右图由本页代码生成。"先切组再交图"是命令式典型模式。SEABORN 版下一讲可用单行调用完成。tick_labels 改名可现场演示。-->
 
 ---
 layout: default
@@ -646,7 +646,7 @@ layout: default
 
 <div class="hebmu-callout hebmu-callout-key mt-3">
 
-**迁移成本最低的一讲**：五类图形你在R半程全部画过 —— 换的只是"声明式 → 命令式"的表达方式
+**迁移成本最低的一讲**：五类图形你在前 8 讲全部画过 —— 换的只是"声明式 → 命令式"的表达方式
 
 </div>
 
@@ -749,7 +749,7 @@ RGB 加色：MathsIsFun, [*Hexadecimal Colors*](https://www.mathsisfun.com/hexad
 
 <div class="flex flex-col items-center">
 
-<img src="/matplotlib/hex_colour_chart.png" alt="十六进制色标：#RRGGBB 色板" class="h-[12rem] rounded shadow" />
+<img src="/matplotlib/hex_colour_chart.png" alt="十六进制颜色条：#RRGGBB 色板" class="h-[12rem] rounded shadow" />
 
 <div class="hebmu-source text-center">
 
@@ -767,7 +767,7 @@ Hex：SchoolCoders, [*Computer colour*](https://schoolcoders.com/data-representa
 
 </div>
 
-<!-- notes: #1f77b4/#d62728 是 seaborn 默认色板开源色值，第12讲再会师。RGB 与 Hex 是同一套三通道的两种写法。MathsIsFun 另有 #RRGGBB 换算说明可作课后阅读。-->
+<!-- notes: #1f77b4/#d62728 是 seaborn 默认色板开源色值，第12讲再汇合。RGB 与 Hex 是同一套三通道的两种写法。MathsIsFun 另有 #RRGGBB 换算说明可作课后阅读。-->
 
 ---
 layout: default
@@ -806,7 +806,7 @@ plt.show()
 <v-clicks at="2">
 
 - 20 个基因名横排必重叠，**旋转刻度**（常取 90° 或 45°）是生信图面的常用动作
-- `ax.set(xlabel=, ylabel=, title=)` 一次设齐（三个 `set_xxx` 合体）
+- `ax.set(xlabel=, ylabel=, title=)` 一次设齐（三个 `set_xxx` 一次完成）
 
 </v-clicks>
 
@@ -853,7 +853,7 @@ stage_colors = {
 }
 
 fig, ax = plt.subplots(figsize=(5.5, 4))
-for s in stage_order:                # 每组画一次，登记 label
+for s in stage_order:          # 登记 label
     sub = lung[lung['stage'] == s]
     ax.scatter(
         sub['egfr_expr'], sub['survival_months'],
@@ -871,7 +871,7 @@ plt.show()
 <v-clicks at="2">
 
 - `label=` 只是把标签**登记**给元素，`ax.legend()` 才真正画出来
-- `loc='best'` 自动避让；常用 `'upper right'` / `'upper left'`
+- `loc='best'` 自动避让，常用 `'upper right'`
 
 </v-clicks>
 
@@ -883,7 +883,7 @@ plt.show()
 
 <div class="hebmu-callout hebmu-callout-key mt-2" v-click="4">
 
-对比记忆：ggplot2 的 `aes(color=stage)` 一行自动分组+图例；matplotlib 要**自己循环+自己legend** —— 命令式的代价，下一讲 seaborn 会在这方面进行改进
+对比记忆：ggplot2 的 `aes(color=stage)` 单行即可自动分组+图例；matplotlib 要**自己循环+自己legend** —— 命令式的代价，下一讲 seaborn 会在这方面进行改进
 
 </div>
 
@@ -911,12 +911,12 @@ ax.scatter(
     alpha=0.7, s=42, edgecolor='white',
 )
 
-top = lung.loc[lung['egfr_expr'].idxmax()]  # EGFR最高的患者
+top = lung.loc[lung['egfr_expr'].idxmax()]
 ax.annotate(
     f"{top['patient_id']} (EGFR={top['egfr_expr']})",
-    xy=(top['egfr_expr'], top['survival_months']),  # 箭头指向
+    xy=(top['egfr_expr'], top['survival_months']),
     xytext=(top['egfr_expr'] - 1.5,
-            top['survival_months'] + 6),            # 文字位置
+            top['survival_months'] + 6),
     arrowprops=dict(arrowstyle='->', color='black'),
 )
 ax.set(
@@ -929,8 +929,8 @@ plt.show()
 
 <v-clicks at="2">
 
-- **生信日常**：火山图标关键基因、生存曲线标截尾、热图标异常样本 —— 都是 `annotate`
-- `xy` 箭头指向数据点，`xytext` 文字落点，箭头样式在 `arrowprops`
+- **生信日常**：火山图、生存曲线都用 `annotate`
+- `xy` 指向数据点，`xytext` 放文字
 
 </v-clicks>
 </div>
@@ -1038,7 +1038,7 @@ R 对照：`ggsave("f.pdf", width=, height=)`
 
 </div>
 
-<!-- notes: 课程思政落点：可重复、可发表的高质量图形是科学交流的责任。学生作业一律dpi=300交付。McKinney书9.1节Saving Plots to File小节为预习呼应（Table 9.2）。show顺序口径（答疑用）：对象式 fig.savefig() 在 plt.show() 之后通常仍有效；易踩坑的是 pyplot 式 plt.savefig()（"当前图"可能已切换）。课程统一规程"先存后 show"，小测④答案不变。-->
+<!-- notes: 课程思政落实：可重复、可发表的高质量图形是科学交流的责任。学生作业一律dpi=300交付。McKinney书9.1节Saving Plots to File小节为预习呼应（Table 9.2）。show顺序口径（答疑用）：对象式 fig.savefig() 在 plt.show() 之后通常仍有效；易出错的是 pyplot 式 plt.savefig()（"当前图"可能已切换）。课程统一规程"先存后 show"，小测④答案不变。-->
 
 ---
 layout: section
@@ -1109,7 +1109,7 @@ layout: default
 
 <div class="hebmu-callout hebmu-callout-key">
 
-**R 半程的绘图语汇 + Figure/Axes 对象体系 + 五类基础图形 + savefig 三板斧 = Python 绘图入门**
+**前 8 讲的绘图语汇 + Figure/Axes 对象体系 + 五类基础图形 + savefig 三板斧 = Python 绘图入门**
 
 </div>
 
@@ -1117,14 +1117,14 @@ layout: default
 
 1. **接口**：统一 `fig, ax = plt.subplots()` 面向对象写法
 2. **五图**：scatter / plot / bar / hist / boxplot —— 全部"算好再画"
-3. **定制**：颜色标记图例 + 刻度旋转 + annotate，四件常用武器
-4. **输出**：subplots 排版 → savefig(dpi=300)，一条龙到发表
+3. **定制**：颜色标记图例 + 刻度旋转 + annotate，四类常用定制
+4. **输出**：subplots 排版 → savefig(dpi=300)，完整流程到发表
 
 </v-clicks>
 
 <div class="hebmu-callout hebmu-callout-key mt-4" v-click>
 
-后续预告：今天手动循环着色 + 手动 legend 的写法较繁琐，**下一讲 Seaborn 一行 `hue=` 即可解决**
+后续铺垫：今天手动循环着色 + 手动 legend 的写法较繁琐，**下一讲 Seaborn 单行 `hue=` 即可解决**
 
 </div>
 
@@ -1160,7 +1160,7 @@ ggplot(lung, aes(x = stage, y = egfr_expr, fill = stage)) +
 layout: default
 ---
 
-# 预告：下一讲
+# 下一讲
 
 ```mermaid
 flowchart LR
@@ -1172,9 +1172,9 @@ flowchart LR
 
 **第12讲 Seaborn统计绘图** · 2026-11-26（周四 6–7节）
 
-- `hue=` 一行完成分组配色 + 图例（今天循环五次的痛，一行解决）
+- `hue=` 单行完成分组配色 + 图例（今天循环五次的痛，单行解决）
 - 分布图 / 分类图 / 回归图 / 热图；FacetGrid 分面
-- 本讲的手工 matplotlib 是 Seaborn 精细定制的"逃生通道"
+- 本讲的手工 matplotlib 是 Seaborn 精细定制的备用路径
 
 <div class="hebmu-callout hebmu-callout-procedure mt-3">
 

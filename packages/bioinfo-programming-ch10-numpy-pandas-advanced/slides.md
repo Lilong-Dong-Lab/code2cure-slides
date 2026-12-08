@@ -53,7 +53,7 @@ hideFrame: true
 
 **Knowledge**
 - 说出 ndarray 与 Python 列表的区别（同质类型、向量化），能解释"整列一起算"为什么快
-- 掌握 Pandas 进阶三件武器：`merge()` 合并、`groupby()+agg()` 聚合、`melt / pivot` 长宽转换
+- 掌握 Pandas 进阶三件方法：`merge()` 合并、`groupby()+agg()` 聚合、`melt / pivot` 长宽转换
 - 理解 DataFrame−Series 对齐运算（广播的 Pandas 形态）与 Z-score 公式
 
 **Ability**
@@ -65,27 +65,27 @@ hideFrame: true
 - 性能优势：能向量化就不写循环（写不出向量表达式才用 .map）
 - 数据合并先数行数 —— 以透明、可追溯的方式报告样本排除标准
 
-<!-- notes: 前测（举手调查）：第9讲作业3的%>%管道翻译一次跑通的？第5讲melt/dcast还记得的？R里scale()/Z-score公式还有印象的？根据举手情况决定 NumPy 模块节奏。口径：R半程是base R（merge/aggregate/melt），dplyr五件套未讲过，不作为举手题。本讲结构：上半节NumPy速览（含性能实测收口）+apply·map/CoW；下半节merge→groupby→长宽转换→五步闭环。数组创建、显式广播、transform等移到课后自学（第33页），课上只指地图。-->
+<!-- notes: 前测（举手调查）：第9讲作业3的%>%管道翻译一次跑通的？第5讲melt/dcast还记得的？R里scale()/Z-score公式还有印象的？根据举手情况决定 NumPy 模块节奏。口径：前8讲是base R（merge/aggregate/melt），dplyr五件套未讲过，不作为举手题。本讲结构：上半节NumPy速览（含性能实测小结）+apply·map/CoW；下半节merge→groupby→长宽转换→五步完整流程。数组创建、显式广播、transform等移到课后自学（第33页），课上只指地图。-->
 
 ---
 layout: table-of-contents
 contentTitle: '目录 | Contents'
 contentItems:
-  - 上讲回顾与向量化之问
+  - 上讲回顾与向量化问题
   - NumPy速览：向量化与Z-score
   - 变换写法：apply、map与安全赋值
   - 数据合并：merge、concat与reindex
   - 分组聚合：groupby与agg
-  - 长宽转换与流程闭环
+  - 长宽转换与完整流程
   - 总结与作业
 ---
 
-<!-- notes: 七个模块。上半节：导入（作业回顾+向量化之问）+NumPy速览（含性能实测收口）+apply·map/CoW；下半节：merge→groupby→长宽转换→五步流程闭环（顺序=流程本身）。-->
+<!-- notes: 七个模块。上半节：导入（作业回顾+向量化问题）+NumPy速览（含性能实测小结）+apply·map/CoW；下半节：merge→groupby→长宽转换→五步完整流程（顺序=流程本身）。-->
 
 ---
 layout: section
 sectionNumber: 1
-sectionTitle: '上讲回顾与向量化之问'
+sectionTitle: '上讲回顾与向量化问题'
 sectionTitleEn: 'Where We Left Off'
 ---
 
@@ -127,7 +127,7 @@ chained = (lung[lung["age"] >= 60]
 
 </div>
 
-<!-- notes: 先点评作业整体情况与典型错误（布尔忘括号、index=False），参考答案课后发希冀平台。呼应导入提问：%>%管道不在R半程内（作业3附了读法提示），Python对应物是方法链——本页并排命名，notebook Slide 5 实测两种写法结果一致（True）。分步版里的 np.log2 在模块二正式介绍。-->
+<!-- notes: 先点评作业整体情况与典型错误（布尔忘括号、index=False），参考答案课后发希冀平台。呼应导入提问：%>%管道不在前8讲内（作业3附了读法提示），Python对应物是方法链——本页并排命名，notebook Slide 5 实测两种写法结果一致（True）。分步版里的 np.log2 在模块二正式介绍。-->
 
 ---
 layout: default
@@ -232,7 +232,7 @@ np.log2(tpm + 1) : [6.92 4.95 8.91 3.17]
 
 <div class="hebmu-callout hebmu-callout-key mt-3" v-click>
 
-一句话定位：**ndarray ≈ R 的原子向量** —— 口诀：**整列一起算，不写 for**（数组怎么造、有哪些属性：课后自学）
+一句话定位：**ndarray ≈ R 的原子向量** —— 要点：**整列一起算，不写 for**（数组怎么造、有哪些属性：课后自学）
 
 </div>
 
@@ -287,7 +287,7 @@ Output:
 
 </div>
 
-<!-- notes: 课程思政点（大纲19条）：性能对比实验培养追求效率的科学意识。第一节"向量化之问"（R一行能算、Python列表不行）在此用计时收束；下一模块apply/map是它的另一面（写不出向量表达式时的出路）。课前用%%timeit跑好留截图，现场重跑一次。数字为2026-11-10教师机实测（notebook Slide 9，61.0ms vs 5.55ms），讲解时以现场输出为准。把第9讲"约100倍"预告与本页11倍的落差摆上桌面：倍数取决于运算本身与循环开销的占比，McKinney 书里 arr*2 对比实测约150倍——顺势引出书第4章开篇同款实验。-->
+<!-- notes: 课程思政点（大纲19条）：性能对比实验培养追求效率的科学意识。第一节"向量化问题"（R一行能算、Python列表不行）在此用计时小结；下一模块apply/map是它的另一面（写不出向量表达式时的出路）。课前用%%timeit跑好留截图，现场重跑一次。数字为2026-11-10教师机实测（notebook Slide 9，61.0ms vs 5.55ms），讲解时以现场输出为准。把第9讲"约100倍"预告与本页11倍的落差摆上桌面：倍数取决于运算本身与循环开销的占比，McKinney 书里 arr*2 对比实测约150倍——顺势引出书第4章开篇同款实验。-->
 
 ---
 layout: default
@@ -360,7 +360,7 @@ z 范围实测 **−1.13 ~ 4.73** —— 第13讲热图就以这个矩阵作为�
 
 </div>
 
-<!-- notes: 这页是 NumPy 模块的落点：z-score 直接写成 DataFrame 运算，与第13讲代码逐字一致（ch13: z = (expr - expr.mean()) / expr.std()，expr 同样以 patient_id 为索引）——"同一公式第三次出现（第10讲造、第12讲预告、今天上岗）"由此变得严格成立。广播只讲 DataFrame−Series 自动对齐这一种（McKinney ch5 的教法）；NumPy 显式广播 [:, None] 移课后自学。ddof口径：pandas .std() 默认 ddof=1（除以n−1，与R的sd同口径），第13讲seaborn内置z_score用ddof=0，差异约2%视觉无差——课程统一用本页公式。z范围-1.13~4.73与第13讲课件宣称值完全一致（2026-11-10实测）。 -->
+<!-- notes: 这页落实 NumPy 模块对应目标：z-score 直接写成 DataFrame 运算，与第13讲代码逐字一致（ch13: z = (expr - expr.mean()) / expr.std()，expr 同样以 patient_id 为索引）——"同一公式第三次出现（第10讲造、第12讲预告、今天上岗）"由此变得严格成立。广播只讲 DataFrame−Series 自动对齐这一种（McKinney ch5 的教法）；NumPy 显式广播 [:, None] 移课后自学。ddof口径：pandas .std() 默认 ddof=1（除以n−1，与R的sd同口径），第13讲seaborn内置z_score用ddof=0，差异约2%视觉无差——课程统一用本页公式。z范围-1.13~4.73与第13讲课件宣称值完全一致（2026-11-10实测）。 -->
 
 ---
 layout: section
@@ -488,7 +488,7 @@ lung.loc[lung["age"] >= 60, "age_group"] = "senior"
 
 </div>
 
-<!-- notes: 方案2结构：上块=CoW现象（口头可补实测：① 18行 lung 无 age_group；③ 警告1条 age_group2 未写入，2026-11-10 pandas 3.1.1）；下块=口诀两种正确写法（.copy 子集 / loc 改原表）。呼应第9讲保温备选题。⏱️弹性：时间紧只讲上下两块各看一眼+口诀。loc/SettingWithCopy 历史见课后自学 / McKinney ch5。-->
+<!-- notes: 方案2结构：上块=CoW现象（口头可补实测：① 18行 lung 无 age_group；③ 警告1条 age_group2 未写入，2026-11-10 pandas 3.1.1）；下块=要点两种正确写法（.copy 子集 / loc 改原表）。呼应第9讲保温备选题。⏱️弹性：时间紧只讲上下两块各看一眼+要点。loc/SettingWithCopy 历史见课后自学 / McKinney ch5。-->
 
 ---
 layout: break
@@ -1167,7 +1167,7 @@ df.groupby("stage").agg(med_surv=("survival_months", "median"))  # named agg：�
 
 <div class="hebmu-callout hebmu-callout-key mt-2">
 
-拆分-应用-合并（split-apply-combine）：`groupby` 切组 → `median`/`agg` 每组算 → 拼回一张小表。Hadley Wickham 提出；R 半程对应 `aggregate()`，tidyverse 为 `group_by` + `summarise`
+拆分-应用-合并（split-apply-combine）：`groupby` 切组 → `median`/`agg` 每组算 → 拼回一张小表。Hadley Wickham 提出；前8讲对应 `aggregate()`，tidyverse 为 `group_by` + `summarise`
 
 </div>
 
@@ -1205,7 +1205,7 @@ Output（`summary`）：
 
 <div class="hebmu-callout hebmu-callout-procedure mt-2">
 
-数据自己会讲故事：IV期吸烟中位生存5.9个月 vs I期不吸烟58.6个月。⚠️ IIIA/yes组只有1人——样本量小，不下结论
+数据可揭示：IV期吸烟中位生存5.9个月 vs I期不吸烟58.6个月。⚠️ IIIA/yes组只有1人——样本量小，不下结论
 
 </div>
 
@@ -1301,7 +1301,7 @@ df.groupby(["stage", "smoking"], as_index=False).agg(...)        # 结果是普�
 ---
 layout: section
 sectionNumber: 6
-sectionTitle: '长宽转换与流程闭环'
+sectionTitle: '长宽转换与完整流程'
 sectionTitleEn: 'Reshape & Pipeline'
 ---
 
@@ -1445,7 +1445,7 @@ pt = long.pivot_table(index="patient_id", columns="gene",
 
 <v-clicks>
 
-- `pivot` 遇重复值**报错**，`pivot_table` 自动聚合 —— `aggfunc` 就是上一模块的 `agg`：**groupby + pivot 的合体**
+- `pivot` 遇重复值**报错**，`pivot_table` 自动聚合 —— `aggfunc` 就是上一模块的 `agg`：**groupby + pivot 的组合**
 
 </v-clicks>
 
@@ -1462,7 +1462,7 @@ layout: default
 hideFrame: true
 ---
 
-# 完整流程闭环：读 → 合 → 组 → 透视 → 存
+# 完整流程：读 → 合 → 组 → 透视 → 存
 
 <style scoped>
 .pipeline-callout p { white-space: nowrap; }
@@ -1486,11 +1486,11 @@ summary.to_csv("summary.csv", index=False)     # ⑤ 存 (to_csv)
 
 <div class="hebmu-callout hebmu-callout-procedure mt-2 pipeline-callout" v-click>
 
-这就是 R 半程 `read.csv → merge → aggregate → dcast → write.csv` 的 Python 镜像
+这就是前8讲 `read.csv → merge → aggregate → dcast → write.csv` 的 Python 镜像
 
 </div>
 
-<!-- notes: 本章大结局：五步流程串起全部武器，方法链版写在notebook Slide 28。口头可补：R 半程第3/5讲五步每步都见过；五步顺序=本讲下半节回放（合→组→pivot）；每次 merge、每次 dropna 后都数行数（② 注释已写「数行数」）。④ pivot 输出里有3个NaN（I/yes、IIIB/no、IV/no无样本）——第12讲heatmap"空白格子"页与第13讲"clustermap不接受NaN"页都以它为引子。强调作业和实验课都按这个骨架写。-->
+<!-- notes: 本章收官：五步流程串起全部方法，方法链版写在notebook Slide 28。口头可补：前8讲第3/5讲五步每步都见过；五步顺序=本讲下半节回放（合→组→pivot）；每次 merge、每次 dropna 后都数行数（② 注释已写「数行数」）。④ pivot 输出里有3个NaN（I/yes、IIIB/no、IV/no无样本）——第12讲heatmap"空白格子"页与第13讲"clustermap不接受NaN"页都以它为引子。强调作业和实验课都按这个骨架写。-->
 
 ---
 layout: section
@@ -1534,11 +1534,11 @@ hideFrame: true
 <p>答案：</p>
 <p>① <strong>27行</strong>（inner=交集；先数行数再下结论——本讲真数据是 expr 28/临床 30，inner=28，同一原理）；保留全部用 <code>how="left"</code></p>
 <p>② <code>2 ** 3</code>；<code>^</code> 是按位异或（XOR）——第9讲讲过，检验留存率</p>
-<p>③ <code>df.groupby("stage")["survival_months"].median()</code> ←→ R 半程写法 <code>aggregate(lung$survival_months, by=list(lung$stage), FUN=median)</code>（tidyverse：<code>group_by(stage) %&gt;% summarise(median(survival_months))</code>）</p>
+<p>③ <code>df.groupby("stage")["survival_months"].median()</code> ←→ 前8讲写法 <code>aggregate(lung$survival_months, by=list(lung$stage), FUN=median)</code>（tidyverse：<code>group_by(stage) %&gt;% summarise(median(survival_months))</code>）</p>
 
 </div>
 
-<!-- notes: 第1题请1名学生口答并追问"为什么"；题干是假想计数场景（30/27），与课堂实测数据（28/30）区分。第2题观察第9讲内容的留存率；第3题上黑板写。三题全部落在本讲核心三件武器内——课后自学内容不进小测。-->
+<!-- notes: 第1题请1名学生口答并追问"为什么"；题干是假想计数场景（30/27），与课堂实测数据（28/30）区分。第2题观察第9讲内容的留存率；第3题上黑板写。三题全部落在本讲核心三件方法内——课后自学内容不进小测。-->
 
 ---
 layout: default
@@ -1596,7 +1596,7 @@ hideFrame: true
 
 <div class="hebmu-callout hebmu-callout-key">
 
-**R 半程的 base R 功底 + NumPy 向量化 + Pandas 三件武器 = Python 数据分析进阶**
+**前8讲的 base R 基础 + NumPy 向量化 + Pandas 三件方法 = Python 数据分析进阶**
 
 </div>
 
@@ -1604,7 +1604,7 @@ hideFrame: true
 
 1. **NumPy 向量化** —— 整列一起算，不写 for；Z-score 矩阵已备好
 2. **merge** 合并 —— 先数行数，再下结论
-3. **groupby** 分组 —— `as_index=False` 出平表，`aggfunc` 与透视合体
+3. **groupby** 分组 —— `as_index=False` 出平表，`aggfunc` 与透视合用
 4. **melt/pivot** 变形 —— 长宽随需，ggplot 以长数据为输入
 
 </v-clicks>
@@ -1668,7 +1668,7 @@ density: compact
 
 3. **长宽转换**：自建 `stage`×`age_group` 频数表——`pd.cut` 分箱（第9讲见过）+ `groupby` 计数（本讲），再 `melt` 转长、`pivot_table` 转回宽，验证一致
 
-4. **R→Python翻译**（读法提示：`filter` 筛选行、`group_by+summarise` 分组汇总——与第5讲 `subset`+`aggregate` 同任务；dplyr 写法 R 半程未讲，钉钉群有逐词释义）：
+4. **R→Python翻译**（读法提示：`filter` 筛选行、`group_by+summarise` 分组汇总——与第5讲 `subset`+`aggregate` 同任务；dplyr 写法前8讲未讲，钉钉群有逐词释义）：
 
 </div>
 

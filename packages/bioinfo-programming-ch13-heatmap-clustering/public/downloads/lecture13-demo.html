@@ -7900,7 +7900,7 @@ CJK fonts: ['PingFang SC', 'Hiragino Sans GB', 'Heiti SC']
 <span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">corr</span><span class="p">,</span> <span class="n">annot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">'.2f'</span><span class="p">,</span>
             <span class="n">cmap</span><span class="o">=</span><span class="s1">'vlag'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-<span class="c1"># 相关矩阵天生 -1~1 对称；表达矩阵量级悬殊，直接套会翻车（下一节现场演示）</span>
+<span class="c1"># 相关矩阵天生 -1~1 对称；表达矩阵量级悬殊，直接套用会对比失效（下一节现场演示）</span>
 </pre></div>
 </div>
 </div>
@@ -7992,7 +7992,7 @@ LC005        28.73  17.48   1.79  349.39
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Slide-9-%C2%B7-%E7%8E%B0%E5%9C%BA%E7%BF%BB%E8%BD%A6%EF%BC%9A%E7%9B%B4%E6%8E%A5-heatmap-%E5%8E%9F%E5%A7%8B-TPM">Slide 9 · 现场翻车：直接 heatmap 原始 TPM<a class="anchor-link" href="#Slide-9-%C2%B7-%E7%8E%B0%E5%9C%BA%E7%BF%BB%E8%BD%A6%EF%BC%9A%E7%9B%B4%E6%8E%A5-heatmap-%E5%8E%9F%E5%A7%8B-TPM">¶</a></h2>
+<h2 id="Slide-9-%C2%B7-%E7%8E%B0%E5%9C%BA%E6%BC%94%E7%A4%BA%E5%87%BA%E9%94%99%EF%BC%9A%E7%9B%B4%E6%8E%A5-heatmap-%E5%8E%9F%E5%A7%8B-TPM">Slide 9 · 现场演示出错：直接 heatmap 原始 TPM<a class="anchor-link" href="#Slide-9-%C2%B7-%E7%8E%B0%E5%9C%BA%E6%BC%94%E7%A4%BA%E5%87%BA%E9%94%99%EF%BC%9A%E7%9B%B4%E6%8E%A5-heatmap-%E5%8E%9F%E5%A7%8B-TPM">¶</a></h2>
 </div>
 </div>
 </div>
@@ -8043,7 +8043,7 @@ LC005        28.73  17.48   1.79  349.39
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Slide-11-%C2%B7-Z-score-%E6%AD%A3%E5%BC%8F%E4%B8%8A%E7%BA%BF">Slide 11 · Z-score 正式上线<a class="anchor-link" href="#Slide-11-%C2%B7-Z-score-%E6%AD%A3%E5%BC%8F%E4%B8%8A%E7%BA%BF">¶</a></h2>
+<h2 id="Slide-11-%C2%B7-Z-score%EF%BC%9A%E6%9C%AC%E8%AE%B2%E8%90%BD%E5%AE%9E">Slide 11 · Z-score：本讲落实<a class="anchor-link" href="#Slide-11-%C2%B7-Z-score%EF%BC%9A%E6%9C%AC%E8%AE%B2%E8%90%BD%E5%AE%9E">¶</a></h2>
 </div>
 </div>
 </div>
@@ -8055,7 +8055,7 @@ LC005        28.73  17.48   1.79  349.39
 <div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 第10讲的公式，第13讲的主场：按基因（列）标准化</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 第10讲的公式，本讲正式使用：按基因（列）标准化</span>
 <span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">expr</span> <span class="o">-</span> <span class="n">expr</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="n">expr</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>   <span class="c1"># 每列减均值除标准差（ddof=1）</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'z 范围:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="mi">2</span><span class="p">),</span> <span class="s1">'-'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
 
@@ -8232,7 +8232,7 @@ LC005        28.73  17.48   1.79  349.39
 <span class="nb">print</span><span class="p">(</span><span class="s1">'最后一次合并距离（树高）:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
 <span class="n">first</span> <span class="o">=</span> <span class="p">[</span><span class="n">expr</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])],</span> <span class="n">expr</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])]]</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'第一行合并的是:'</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="s1">'| 分期:'</span><span class="p">,</span> <span class="p">[</span><span class="n">stage</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">first</span><span class="p">],</span>
-      <span class="s1">'（两例 IV 期全表最先抱团）'</span><span class="p">)</span>
+      <span class="s1">'（两例 IV 期全表最先合并）'</span><span class="p">)</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
 <span class="n">dendrogram</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">expr</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>   <span class="c1"># 画树</span>
@@ -8266,7 +8266,7 @@ LC005        28.73  17.48   1.79  349.39
 3   9.0  21.0     3.57    2.0
 4  28.0  29.0     3.77    4.0
 最后一次合并距离（树高）: 10.67
-第一行合并的是: ['LC019', 'LC021'] | 分期: ['IV', 'IV'] （两例 IV 期全表最先抱团）
+第一行合并的是: ['LC019', 'LC021'] | 分期: ['IV', 'IV'] （两例 IV 期全表最先合并）
 </pre>
 </div>
 </div>
@@ -8347,7 +8347,7 @@ LC005        28.73  17.48   1.79  349.39
 <span class="n">gene_s2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">fcluster</span><span class="p">(</span><span class="n">Lg2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">criterion</span><span class="o">=</span><span class="s1">'maxclust'</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">expr</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">gene_s2</span><span class="p">[</span><span class="n">gene_s2</span> <span class="o">==</span> <span class="n">g</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="p">))</span>
-<span class="c1"># 观察：ALK/BRAF/KEAP1 在两种距离下都抱团；NRAS/DDR2 被 correlation '换了邻居'</span>
+<span class="c1"># 观察：ALK/BRAF/KEAP1 在两种距离下都同簇；NRAS/DDR2 被 correlation '换了邻居'</span>
 </pre></div>
 </div>
 </div>
@@ -8519,7 +8519,7 @@ average+correlation     0.602  14 + 9 + 5
     <span class="n">g</span><span class="o">.</span><span class="n">ax_heatmap</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">labelsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
     <span class="n">g</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s1"> + euclidean, k=3'</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">1.01</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-<span class="c1"># 单人簇 ≠ 发现：average 中 LC014 单独成簇，ward 中它与 LC029 合为两人簇，先核对数据再讲故事</span>
+<span class="c1"># 单人簇 ≠ 发现：average 中 LC014 单独成簇，ward 中它与 LC029 合为两人簇，先核对数据再解释生物学意义</span>
 </pre></div>
 </div>
 </div>
@@ -8593,7 +8593,7 @@ average+correlation     0.602  14 + 9 + 5
 
 <span class="n">order</span> <span class="o">=</span> <span class="p">[</span><span class="n">expr</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">g</span><span class="o">.</span><span class="n">dendrogram_row</span><span class="o">.</span><span class="n">reordered_ind</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'行顺序分期:'</span><span class="p">,</span> <span class="p">[</span><span class="n">stage</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">order</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'色条花花绿绿不连片 → 患者聚类不按分期分（无监督不承诺临床亚组）'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'色条颜色交错、不成片 → 患者聚类不按分期分（无监督不承诺临床亚组）'</span><span class="p">)</span>
 <span class="n">i19</span><span class="p">,</span> <span class="n">i21</span> <span class="o">=</span> <span class="n">order</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'LC019'</span><span class="p">),</span> <span class="n">order</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'LC021'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"LC019 与 LC021（两例IV期）在行序中相邻: </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">i19</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">i21</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
       <span class="sa">f</span><span class="s1">'（间隔 </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">i19</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">i21</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s1"> 行）'</span><span class="p">)</span>
@@ -8617,7 +8617,7 @@ average+correlation     0.602  14 + 9 + 5
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>行顺序分期: ['IIIB', 'IV', 'II', 'IIIA', 'IV', 'II', 'I', 'I', 'II', 'IV', 'IIIB', 'IIIB', 'IV', 'IV', 'IV', 'II', 'II', 'II', 'IIIA', 'IIIB', 'IV', 'IIIA', 'II', 'IV', 'IIIA', 'II', 'IIIB', 'I']
-色条花花绿绿不连片 → 患者聚类不按分期分（无监督不承诺临床亚组）
+色条颜色交错、不成片 → 患者聚类不按分期分（无监督不承诺临床亚组）
 LC019 与 LC021（两例IV期）在行序中相邻: True （间隔 0 行）
 </pre>
 </div>
