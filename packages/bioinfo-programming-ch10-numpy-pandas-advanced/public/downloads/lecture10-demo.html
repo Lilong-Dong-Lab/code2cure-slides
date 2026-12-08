@@ -7947,8 +7947,8 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── ndarray vs list：整组一起算 vs 逐个处理 ─────────────────────────────</span>
 <span class="c1"># Slide 8 · 强调与R的对照（右侧注释）；np.log2 一行算全组</span>
-<span class="n">counts</span> <span class="o">=</span> <span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">17</span><span class="p">]</span>           <span class="c1"># list —— R: c(8, 3, 17)</span>
-<span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">17</span><span class="p">])</span>    <span class="c1"># ndarray —— 同质类型</span>
+<span class="n">counts</span> <span class="o">=</span> <span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">17</span><span class="p">]</span>           <span class="c1"># list：R: c(8, 3, 17)</span>
+<span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">17</span><span class="p">])</span>    <span class="c1"># ndarray：同质类型</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"arr * 2          :"</span><span class="p">,</span> <span class="n">arr</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>      <span class="c1"># array([16,  6, 34]) 向量化</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"counts * 2       :"</span><span class="p">,</span> <span class="n">counts</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>   <span class="c1"># 列表乘法 = 重复拼接 ⚠️ 不是翻倍！</span>
@@ -7996,7 +7996,7 @@ np.log2(tpm + 1) : [6.92 4.95 8.91 3.17]
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 计时对比：列表推导式 vs np.log2 ─────────────────────────────────────</span>
 <span class="c1"># Slide 9 · 实测参考（2026-11-10 本机）：~61 ms vs ~5.3 ms ≈ 12×；课堂以现场输出为准</span>
-<span class="c1"># 课件上讲 %%timeit 单元格魔法的三格写法；本格用 timeit 模块等价实现，便于一键重跑</span>
+<span class="c1"># 课件上讲 %%timeit 单元格魔法的三格写法；本格用 timeit 模块等价实现，便于一次命令重跑</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">timeit</span>
 <span class="n">big</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">1_000_000</span><span class="p">)</span>
 <span class="n">t_loop</span> <span class="o">=</span> <span class="n">timeit</span><span class="o">.</span><span class="n">timeit</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="p">[</span><span class="n">math</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">big</span><span class="p">],</span> <span class="n">number</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span> <span class="o">/</span> <span class="mi">5</span>
@@ -8050,7 +8050,7 @@ np.log2(tpm + 1) : [6.92 4.95 8.91 3.17]
 <span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">expr</span> <span class="o">-</span> <span class="n">expr</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="n">expr</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>   <span class="c1"># 按基因（列）标准化</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"z.iloc[:4, :4]:"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="mi">4</span><span class="p">,</span> <span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"各列均值最大偏差:"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"—— 每个基因均值≈0"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"各列均值最大偏差:"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"，每个基因均值≈0"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"z 范围:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"~"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"（第13讲课件宣称值 -1.13 ~ 4.73）"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"口径: pandas .std() 默认 ddof=1（与R的sd同口径）；第13讲 seaborn z_score 用 ddof=0，视觉无差"</span><span class="p">)</span>
 </pre></div>
@@ -8073,7 +8073,7 @@ LC001       1.14 -0.62 -0.38 -0.93
 LC002      -0.56 -0.23  2.43 -0.68
 LC004       0.34  0.35  0.38 -0.45
 LC005      -0.46 -0.17 -0.43  1.83
-各列均值最大偏差: 2.34e-16 —— 每个基因均值≈0
+各列均值最大偏差: 2.34e-16，每个基因均值≈0
 z 范围: -1.13 ~ 4.73 （第13讲课件宣称值 -1.13 ~ 4.73）
 口径: pandas .std() 默认 ddof=1（与R的sd同口径）；第13讲 seaborn z_score 用 ddof=0，视觉无差
 </pre>
@@ -8181,7 +8181,7 @@ NumPy 显式广播（DataFrame 会自动对齐，本讲用不上）:
 <span class="c1"># ① 写得出：向量表达式（没有 for / if）</span>
 <span class="n">lg</span><span class="p">[</span><span class="s2">"log2_egfr"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">lg</span><span class="p">[</span><span class="s2">"egfr_expr"</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
 
-<span class="c1"># ② 写不出：没有 np.late_stage(lg["stage"]) —— 只能写 Python 逻辑再 map</span>
+<span class="c1"># ② 写不出：没有 np.late_stage(lg["stage"])：只能写 Python 逻辑再 map</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">stage_label</span><span class="p">(</span><span class="n">stage</span><span class="p">):</span>
     <span class="k">return</span> <span class="s2">"晚期"</span> <span class="k">if</span> <span class="n">stage</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"III"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">stage</span> <span class="o">==</span> <span class="s2">"IV"</span> <span class="k">else</span> <span class="s2">"早期"</span>
 
@@ -8325,7 +8325,7 @@ lung←expr  how=left : 30 行
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 左表决定了谁被保留：临床为主表就用 lung ← expr ──────────────────────</span>
-<span class="c1"># Slide 17 · merge（续）：合并后纳入30例，2例因测序QC无表达数据——以透明、可追溯的方式报告</span>
+<span class="c1"># Slide 17 · merge（续）：合并后纳入30例，2例因测序QC无表达数据：以透明、可追溯的方式报告</span>
 <span class="n">merged</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">lung</span><span class="p">,</span> <span class="n">expr_df</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"patient_id"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
 <span class="n">n_no_expr</span> <span class="o">=</span> <span class="n">merged</span><span class="p">[</span><span class="s2">"EGFR"</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"左表=lung（临床为主）:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">merged</span><span class="p">),</span> <span class="s2">"行；无表达数据的样本:"</span><span class="p">,</span> <span class="n">n_no_expr</span><span class="p">,</span> <span class="s2">"个"</span><span class="p">)</span>
@@ -8359,7 +8359,7 @@ patient_id stage  EGFR
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <blockquote>
-<p>💬 <strong>讨论点</strong>：论文写"合并后纳入30例，其中2例因测序质控无表达数据"——这就是'先数行数'习惯的操作化。</p>
+<p>💬 <strong>讨论点</strong>：论文写"合并后纳入30例，其中2例因测序质控无表达数据"：这就是'先数行数'习惯的操作化。</p>
 </blockquote>
 </div>
 </div>
@@ -8386,9 +8386,9 @@ patient_id stage  EGFR
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── concat：按位置拼接（axis=0 行 / axis=1 列） ─────────────────────────</span>
 <span class="c1"># Slide 19 · 一句话区分：merge 按键找朋友，concat 按位置拼积木</span>
 <span class="n">batch_a</span><span class="p">,</span> <span class="n">batch_b</span> <span class="o">=</span> <span class="n">lung</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="mi">15</span><span class="p">],</span> <span class="n">lung</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">15</span><span class="p">:]</span>        <span class="c1"># 模拟两个批次</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"axis=0 行拼接:"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">batch_a</span><span class="p">,</span> <span class="n">batch_b</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"—— R: rbind()"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"axis=0 行拼接:"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">batch_a</span><span class="p">,</span> <span class="n">batch_b</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"：R: rbind()"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"axis=1 列拼接:"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">expr</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">10</span><span class="p">],</span> <span class="n">expr</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="mi">10</span><span class="p">:]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span>
-      <span class="s2">"—— R: cbind()（按索引对齐）"</span><span class="p">)</span>
+      <span class="s2">"：R: cbind()（按索引对齐）"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8401,8 +8401,8 @@ patient_id stage  EGFR
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>axis=0 行拼接: (30, 9) —— R: rbind()
-axis=1 列拼接: (28, 20) —— R: cbind()（按索引对齐）
+<pre>axis=0 行拼接: (30, 9)：R: rbind()
+axis=1 列拼接: (28, 20)：R: cbind()（按索引对齐）
 </pre>
 </div>
 </div>
@@ -8435,7 +8435,7 @@ axis=1 列拼接: (28, 20) —— R: cbind()（按索引对齐）
 
 <span class="n">trap</span> <span class="o">=</span> <span class="n">lung</span><span class="p">[</span><span class="s2">"stage"</span><span class="p">]</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">expr_df</span><span class="p">[</span><span class="s2">"patient_id"</span><span class="p">])</span> <span class="c1"># ⚠️ 忘了 set_index</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"忘 set_index 的陷阱  : 缺失"</span><span class="p">,</span> <span class="n">trap</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"/"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">trap</span><span class="p">),</span>
-      <span class="s2">"—— 整列NaN，安静不报错"</span><span class="p">)</span>
+      <span class="s2">"：整列NaN，安静不报错"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8449,7 +8449,7 @@ axis=1 列拼接: (28, 20) —— R: cbind()（按索引对齐）
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>set_index 后 reindex: 28 行 | 缺失: 0
-忘 set_index 的陷阱  : 缺失 28 / 28 —— 整列NaN，安静不报错
+忘 set_index 的陷阱  : 缺失 28 / 28，整列NaN，安静不报错
 </pre>
 </div>
 </div>
@@ -8622,11 +8622,11 @@ as_index=False 列: ['stage', 'smoking', 'n']
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── agg 变矮 vs transform 不变 ───────────────────────────────────────────</span>
 <span class="c1"># 【课后自学】transform · 用 shape 当场验证行数</span>
 <span class="n">agg_h</span> <span class="o">=</span> <span class="n">lung</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"stage"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">med</span><span class="o">=</span><span class="p">(</span><span class="s2">"survival_months"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"agg 后:"</span><span class="p">,</span> <span class="n">agg_h</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"—— 每组一行"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"agg 后:"</span><span class="p">,</span> <span class="n">agg_h</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"，每组一行"</span><span class="p">)</span>
 <span class="n">out2</span> <span class="o">=</span> <span class="n">lung</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">out2</span><span class="p">[</span><span class="s2">"stage_med"</span><span class="p">]</span> <span class="o">=</span> <span class="n">lung</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"stage"</span><span class="p">)[</span><span class="s2">"survival_months"</span><span class="p">]</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">"median"</span><span class="p">)</span>
 <span class="n">out2</span><span class="p">[</span><span class="s2">"surv_ratio"</span><span class="p">]</span> <span class="o">=</span> <span class="n">out2</span><span class="p">[</span><span class="s2">"survival_months"</span><span class="p">]</span> <span class="o">/</span> <span class="n">out2</span><span class="p">[</span><span class="s2">"stage_med"</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"transform 后:"</span><span class="p">,</span> <span class="n">out2</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"—— 行数不变"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"transform 后:"</span><span class="p">,</span> <span class="n">out2</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"，行数不变"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">out2</span><span class="p">[[</span><span class="s2">"patient_id"</span><span class="p">,</span> <span class="s2">"stage"</span><span class="p">,</span> <span class="s2">"survival_months"</span><span class="p">,</span> <span class="s2">"stage_med"</span><span class="p">,</span> <span class="s2">"surv_ratio"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8640,8 +8640,8 @@ as_index=False 列: ['stage', 'smoking', 'n']
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>agg 后: (5, 1) —— 每组一行
-transform 后: (30, 11) —— 行数不变
+<pre>agg 后: (5, 1)：每组一行
+transform 后: (30, 11)，行数不变
 patient_id stage  survival_months  stage_med  surv_ratio
      LC001  IIIB             18.3      15.95    1.147335
      LC002    II             41.2      42.90    0.960373
@@ -8678,7 +8678,7 @@ patient_id stage  survival_months  stage_med  surv_ratio
 <span class="n">long</span> <span class="o">=</span> <span class="n">mini</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="s2">"patient_id"</span><span class="p">,</span>
                  <span class="n">value_vars</span><span class="o">=</span><span class="p">[</span><span class="s2">"EGFR"</span><span class="p">,</span> <span class="s2">"KRAS"</span><span class="p">,</span> <span class="s2">"TP53"</span><span class="p">],</span>
                  <span class="n">var_name</span><span class="o">=</span><span class="s2">"gene"</span><span class="p">,</span> <span class="n">value_name</span><span class="o">=</span><span class="s2">"tpm"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"melt 后:"</span><span class="p">,</span> <span class="n">long</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"—— 2样本×3基因 = 6行"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"melt 后:"</span><span class="p">,</span> <span class="n">long</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"，2样本×3基因 = 6行"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">long</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
 
 <span class="n">wide</span> <span class="o">=</span> <span class="n">long</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"patient_id"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"gene"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"tpm"</span><span class="p">)</span>
@@ -8695,7 +8695,7 @@ patient_id stage  survival_months  stage_med  surv_ratio
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>melt 后: (6, 3) —— 2样本×3基因 = 6行
+<pre>melt 后: (6, 3)：2样本×3基因 = 6行
 patient_id gene    tpm
      LC001 EGFR 117.93
      LC002 EGFR  22.89
@@ -8718,7 +8718,7 @@ pivot 回宽: (2, 3) | 与原表一致: True
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <blockquote>
-<p>💬 <strong>讨论点</strong>：<code>pivot</code> 遇重复索引报错；<code>pivot_table</code> 自动聚合——报错是好事，逼你想清楚重复值怎么办。
+<p>💬 <strong>讨论点</strong>：<code>pivot</code> 遇重复索引报错；<code>pivot_table</code> 自动聚合：报错是好事，逼你想清楚重复值怎么办。
 注意：<code>head(2)</code> 的 patient_id 仍唯一，pivot 照常成功；要触发报错得先制造重复键，如 <code>mini = pd.concat([mini, mini.head(1)])</code>（同一患者出现两次）再 melt + pivot。</p>
 </blockquote>
 </div>
@@ -8880,7 +8880,7 @@ IV        NaN  10.15
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 清理演示产物 ─────────────────────────────────────────────────────────</span>
 <span class="n">Path</span><span class="p">(</span><span class="s2">"summary_demo.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">missing_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"演示完成 ✅  下讲预告：第11讲 Matplotlib 基础绘图；本讲的 z 矩阵（Slide 10 单元格）在第12–13讲聚类热图正式上线"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"演示完成 ✅  下讲预告：第11讲 Matplotlib 基础绘图；本讲的 z 矩阵（Slide 10 单元格）在第12–13讲聚类热图正式启用"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8893,7 +8893,7 @@ IV        NaN  10.15
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>演示完成 ✅  下讲预告：第11讲 Matplotlib 基础绘图；本讲的 z 矩阵（Slide 10 单元格）在第12–13讲聚类热图正式上线
+<pre>演示完成 ✅  下讲预告：第11讲 Matplotlib 基础绘图；本讲的 z 矩阵（Slide 10 单元格）在第12–13讲聚类热图正式启用
 </pre>
 </div>
 </div>
