@@ -66,3 +66,43 @@ test("an unpublished medbio deck without build-base passes; a published one must
   assert.equal(errors.length, 1);
   assert.match(errors[0], /medbio\/tools/);
 });
+
+test("a well-formed downloads package passes and skips deck rules", () => {
+  const downloads = {
+    name: "bioinfo-programming-practicals",
+    kind: "downloads",
+    type: "module",
+    private: true,
+    scripts: {
+      "build-base":
+        "mkdir -p ../../dist/bioinfo-programming/practicals && cp -R public/. ../../dist/bioinfo-programming/practicals/",
+    },
+  };
+  assert.deepEqual(checkDeck("bioinfo-programming-practicals", downloads, false, false), []);
+});
+
+test("a downloads package with a wrong build-base or slides.md fails", () => {
+  const downloads = {
+    name: "bioinfo-programming-practicals",
+    kind: "downloads",
+    type: "module",
+    private: true,
+    scripts: { "build-base": "cp -R public ../../dist/wrong" },
+  };
+  const errors = checkDeck("bioinfo-programming-practicals", downloads, false, true);
+  assert.equal(errors.length, 2);
+  assert.match(errors[0], /build-base must be exactly/);
+  assert.match(errors[1], /slides\.md/);
+});
+
+test("a downloads package still needs the course prefix, name match, module, private", () => {
+  const downloads = { name: "practicals", kind: "downloads", type: "module", private: true, scripts: {} };
+  assert.equal(checkDeck("practicals", downloads, false, false).length, 1);
+  assert.match(checkDeck("practicals", downloads, false, false)[0], /course prefix/);
+
+  const renamed = { ...downloads, name: "other" };
+  const errors = checkDeck("bioinfo-programming-practicals", renamed, false, false);
+  assert.equal(errors.length, 2);
+  assert.match(errors[0], /must equal the directory name/);
+  assert.match(errors[1], /build-base must be exactly/);
+});

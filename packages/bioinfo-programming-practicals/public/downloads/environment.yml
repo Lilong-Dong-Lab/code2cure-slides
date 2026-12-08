@@ -1,0 +1,25 @@
+# BIOINFO_Programming 课程项目环境 (course project environment)
+# 与讲义中学生环境块保持一致：conda create -n bioinfo python=3.12
+# 额外包含 scipy（第12-13讲绘图与统计演示需要）、plotly（第14讲交互可视化）、
+# logomaker（第15讲序列标识图；conda-forge 0.8.6 连带 uv/virtualenv 依赖链，
+# 改用 pip 装 0.8.7，学生仍是一条 conda env create 命令）
+# 重建环境：conda env create -f environment.yml
+name: bioinfo
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  # 三件套钉版本：demo_data/verify_deg_results.py 的逐字节校验依赖
+  # numpy Generator 随机流 + pandas to_csv 浮点格式（冻结 CSV 由这些版本生成）
+  - pandas==3.1.1
+  - numpy==2.5.4
+  - scipy==1.18.1
+  - matplotlib
+  - seaborn
+  - plotly
+  - jupyter
+  - biopython
+  - scikit-learn
+  - pip
+  - pip:
+      - logomaker==0.8.7
