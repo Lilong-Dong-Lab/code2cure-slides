@@ -71,7 +71,7 @@ layout: table-of-contents
 contentTitle: '目录 | Contents'
 contentItems:
   - 从静态到交互：hover 查数
-  - 交互火山图：plotly.express 主战场
+  - 交互火山图：plotly.express 实战
   - 3D 降维视图：PCA 与 scatter_3d
   - 层级数据：sunburst 与 icicle
   - R 对照、总结与作业
@@ -97,7 +97,7 @@ layout: default
 - 第13讲预告的思考题：静态热图 **560 个格子**，读者想知道"LC012 的 EGFR 值"怎么办？
 - 静态图的答案：annot 全标（太挤）或查原始表（脱离图）：**图与数值分离**
 - 交互图的答案：**hover 悬停**：鼠标停在哪格，哪格的 基因×患者×数值 三元组弹出来
-- 这并不完全是炫技：审稿人、临床合作者、你自己复查，都需要"**从图回到数**"的通道
+- 这并不只是展示效果：审稿人、临床合作者、你自己复查，都需要"**从图回到数**"的通道
 
 </v-clicks>
 
@@ -107,7 +107,7 @@ layout: default
 
 </div>
 
-<!-- notes: 开场即答第13讲思考题，闭环。用第13讲那张 clustermap 截图现场对照：想查LC012的EGFR只能翻表。过渡：哪个库能做交互？-->
+<!-- notes: 开场即答第13讲思考题，首尾呼应。用第13讲那张 clustermap 截图现场对照：想查LC012的EGFR只能翻表。过渡：哪个库能做交互？-->
 
 ---
 layout: default
@@ -116,7 +116,7 @@ layout: default
 # plotly 与 plotly.express：两层接口
 
 ```python
-import plotly.express as px     # 快速出图：一行一张交互图（本课主角）
+import plotly.express as px     # 快速出图：一行一张交互图（本课重点）
 import plotly.graph_objects as go   # 底层：精细定制（今天只介绍）
 ```
 
@@ -131,11 +131,11 @@ import plotly.graph_objects as go   # 底层：精细定制（今天只介绍）
 
 <div class="hebmu-callout hebmu-callout-key mt-3" v-click>
 
-工作流定型（两条腿升级版）：**px 出图 → 需要精修时 go.Figure → write_html 交付**
+工作流定型（分层精修升级版）：**px 出图 → 需要精修时 go.Figure → write_html 交付**
 
 </div>
 
-<!-- notes: 两层接口呼应第11/12讲："库换了，分层思想没换"。强调 express 语法与 seaborn 几乎同款（data=/x=/y=/color=），学生已有经验全部可用。go 层今天不写代码，认脸即可。-->
+<!-- notes: 两层接口呼应第11/12讲："库换了，分层思想没换"。强调 express 语法与 seaborn 几乎同款（data=/x=/y=/color=），学生已有经验全部可用。go 层今天不写代码，指认即可。-->
 
 ---
 layout: default
@@ -187,7 +187,7 @@ fig.show()      # notebook 内嵌交互：悬停、框选缩放、图例点选
 
 <div class="hebmu-callout hebmu-callout-key mt-3" v-click>
 
-同一份数据第三次出场（散点→regplot→交互散点）：**你越来越会"问"这份数据了**
+同一份数据第三次出现（散点→regplot→交互散点）：**你越来越会"问"这份数据了**
 
 </div>
 
@@ -195,7 +195,7 @@ fig.show()      # notebook 内嵌交互：悬停、框选缩放、图例点选
 
 </div>
 
-<!-- notes: 右栏是自包含 HTML（slide 上即可悬停/框选/图例）。PNG 仍保留作导出/讲义兜底；课堂也可再开 fig.show() 全屏演示。现场必做：悬停LC029（EGFR 11.27、生存4.7，第11讲注释过的主角），框选右上象限。图例点选：把IV期关掉，散点立减。让学生亲手传阅或投屏操作。-->
+<!-- notes: 右栏是自包含 HTML（slide 上即可悬停/框选/图例）。PNG 仍保留作导出/讲义兜底；课堂也可再开 fig.show() 全屏演示。现场必做：悬停LC029（EGFR 11.27、生存4.7，第11讲注释过的关键案例），框选右上象限。图例点选：把IV期关掉，散点立减。让学生亲手传阅或投屏操作。-->
 
 ---
 layout: default
@@ -296,7 +296,7 @@ Level 1 = 把一列提成卡片标题
 
 </div>
 
-<!-- notes: Level 1 只改标题行。右栏悬停任一数据点，标题行应出现患者 ID（例如 LC029：EGFR 11.27、生存 4.7）。90% 场景先到 L1+L2；L3 留给火山图页。衔接：'LC10'<'LC2' 的码点序也会影响图例排序，下讲字符串主场再展开。-->
+<!-- notes: Level 1 只改标题行。右栏悬停任一数据点，标题行应出现患者 ID（例如 LC029：EGFR 11.27、生存 4.7）。90% 场景先到 L1+L2；L3 留给火山图页。衔接：'LC10'<'LC2' 的码点序也会影响图例排序，下讲再以字符串为主线展开。-->
 
 ---
 layout: default
@@ -437,13 +437,13 @@ layout: default
 - 生信标志性图型 **火山图(volcano plot)**：一次差异分析（肿瘤 vs 正常、处理 vs 对照）全部结果一张图
 - 横轴 **log2FC**（变化方向与幅度），纵轴 **−log10(p)**（统计显著性，越大越显著）
 - 惯例阈值：`padj < 0.05` 且 `|log2FC| > 1`：右上上调、左上下调、中间灰色不显著
-- −log10 的作用：把 10⁻⁹ 这种"倒数感"数值，变成"越大越显著"的直观刻度
+- −log10 的作用：把 10⁻⁹ 这种极小的数值，变成"越大越显著"的直观刻度
 
 </v-clicks>
 
 <div class="hebmu-callout hebmu-callout-key mt-3" v-click>
 
-点数动辄几千：**静态火山图标不动每个点**，hover 查基因正是交互图的主场
+点数动辄几千：**静态火山图标不动每个点**，hover 查基因正是交互图的典型场景
 
 </div>
 
@@ -594,7 +594,7 @@ fig = px.scatter(
 
 <div class="hebmu-callout hebmu-callout-key mt-2 w-full text-sm" v-click="4">
 
-第13讲说"热图不追求精确读数"，这张欠条今天还上：**模式一眼看，数值随手查**
+第13讲说"热图不追求精确读数"，今天落实：**模式一眼看，数值随手查**
 
 </div>
 
@@ -618,7 +618,7 @@ fig.write_html('volcano.html')      # 自包含交付：断网也能开（作业
 
 - **`write_html()` 自包含**：对方没装 Python，浏览器双击就能开，作业从交 PNG 改为交 HTML
 - 交付用**默认值**（内嵌 JS 约 4-5 MB，离线可开）；`include_plotlyjs='cdn'` 更小（约 38 KB）但要联网，课堂演示可以，交作业别用
-- go 层精修（今天只介绍）：express 不够用时回落 `fig.add_trace(go.Scatter(...))`，第三次提到**两条腿走路**这个概念了
+- go 层精修（今天只介绍）：express 不够用时回落 `fig.add_trace(go.Scatter(...))`，第三次提到**分层精修**这个概念了
 
 </v-clicks>
 
@@ -654,8 +654,8 @@ print(PCA(n_components=3).fit(z).explained_variance_ratio_)
 
 <v-clicks>
 
-- PCA 三句话：**找方差最大的方向**作为新轴；z-score 先行（量纲一致才公平）；前几维当"数据名片"
-- z-score 第 **4** 次出现：第10讲造 → 第12讲预告 → 第13讲上线 → 今天喂给 PCA
+- PCA 三句话：**找方差最大的方向**作为新轴；z-score 先行（量纲一致才公平）；前几维当作数据概览
+- z-score 第 **4** 次出现：第10讲造 → 第12讲提出 → 第13讲正式使用 → 今天喂给 PCA
 - sklearn 是黑盒？先当"投影工具"用；手写版（中心化 + SVD 三行）课堂不展开
 
 </v-clicks>
@@ -749,7 +749,7 @@ layout: default
 
 </div>
 
-<!-- notes: 本页是Thinking目标落点。现场演示：旋转到某个角度让IV期点"看似"成簇，再转回去，10秒教会怀疑视角。衔接：作业交 HTML 不交截图，因为交付的是"可复查的视角自由"。-->
+<!-- notes: 本页对应 Thinking 目标。现场演示：旋转到某个角度让IV期点"看似"成簇，再转回去，10秒教会怀疑视角。衔接：作业交 HTML 不交截图，因为交付的是"可复查的视角自由"。-->
 
 ---
 layout: section
@@ -762,13 +762,13 @@ sectionTitleEn: 'Hierarchical Data'
 layout: default
 ---
 
-# 层级可视化三兄弟
+# 三种层级可视化
 
 <v-clicks>
 
 - 生信的另一半数据是**层级**：GO/KEGG 通路树、物种分类树（界门纲目科属种）、染色体→基因
-- 层级可视化三兄弟：**sunburst**（同心圆）/ **icicle**（冰柱）/ **treemap**（矩形嵌套）
-- 你已经认识它的亲戚：**第13讲的树状图**：同一棵树，从"挂在旁边"变成"图本体"
+- 三种层级图：**sunburst**（同心圆）/ **icicle**（冰柱）/ **treemap**（矩形嵌套）
+- 你已经认识它的相关图型：**第13讲的树状图**：同一棵树，从"挂在旁边"变成"图本体"
 
 </v-clicks>
 
@@ -778,7 +778,7 @@ layout: default
 
 </div>
 
-<!-- notes: 概览页：先立"生信另一半是层级"，再点名三兄弟，再回指第13讲树状图。不放代码、不放 iframe，下一页才 sunburst 实战。-->
+<!-- notes: 概览页：先立"生信另一半是层级"，再点名三种层级图，再回指第13讲树状图。不放代码、不放 iframe，下一页才 sunburst 实战。-->
 
 ---
 layout: default
@@ -799,7 +799,7 @@ fig = px.sunburst(go, path=['pathway', 'gene'], values='mean_tpm')
 
 - `path=` 从粗到细指定层级（内圈通路 → 外圈基因）
 - `values=` 定扇区大小：这里用 `mean_tpm`
-- 点扇区可下钻、双击返回：**交互性第三次出场**
+- 点扇区可下钻、双击返回：**交互性第三次出现**
 
 </v-clicks>
 
@@ -896,7 +896,7 @@ fig = px.treemap(
 
 <div class="hebmu-callout hebmu-callout-procedure mt-3" v-click>
 
-书3《Python数据可视化：科技图表绘制》锚点：旭日/矩形树/冰晶图（ch6）；时间序列 range slider（ch9），画廊认脸即可，本课数据无时间轴
+书3《Python数据可视化：科技图表绘制》锚点：旭日/矩形树/冰晶图（ch6）；时间序列 range slider（ch9），画廊指认即可，本课数据无时间轴
 
 </div>
 
@@ -915,7 +915,7 @@ fig = px.treemap(
 
 </div>
 
-<!-- notes: 右栏自包含 HTML。range slider 一句话：px.line(range_x=[...]) 时间轴滑动，本课 lung/expr 无时间维度，画廊指认即可。选择口诀落在本页收束三兄弟。-->
+<!-- notes: 右栏自包含 HTML。range slider 一句话：px.line(range_x=[...]) 时间轴滑动，本课 lung/expr 无时间维度，画廊指认即可。选择要点落在本页小结三种层级图。-->
 
 ---
 layout: section
@@ -943,7 +943,7 @@ plot_ly(lung, x = ~egfr_expr, y = ~survival_months, color = ~stage)
 <v-clicks>
 
 - R 与 Python 共用同一个 plotly 内核：交互图生态两边对等
-- `ggplotly()`：声明式图层语法的交互红利：**ggplot2 学的语法一份两用**
+- `ggplotly()`：声明式图层语法的交互优势：**ggplot2 学的语法一份两用**
 - 写法对照：`aes(color=stage)` / `hue=stage` / `color='stage'` / `color=~stage`：四种语言一个语义
 
 </v-clicks>
@@ -954,7 +954,7 @@ plot_ly(lung, x = ~egfr_expr, y = ~survival_months, color = ~stage)
 
 </div>
 
-<!-- notes: 本页为R半程学生建立"语法迁移"全景：四种库的分组配色参数一行排开（速查表同款）。plotly R包不要求学生装，看懂ggplotly()的定位即可。这句话"工具在换、轴线不变"是本课程绘图主线的收束宣言，第16讲还会再收一次。-->
+<!-- notes: 本页为前8讲（R）学生建立"语法迁移"全景：四种库的分组配色参数一行排开（速查表同款）。plotly R包不要求学生装，看懂ggplotly()的定位即可。这句话"工具在换、轴线不变"是本课程绘图主线的收官表述，第16讲还会再小结一次。-->
 
 ---
 layout: default
@@ -970,7 +970,7 @@ layout: default
 
 3. seaborn 的 `hue='stage'`，在 plotly.express 里对应哪个参数？
 
-4. 要把交互图发给没装 Python 的临床合作者，正确姿势是什么？
+4. 要把交互图发给没装 Python 的临床合作者，正确做法是什么？
 
 </v-clicks>
 
@@ -980,7 +980,7 @@ layout: default
 
 </div>
 
-<!-- notes: ①②为ThinkPythonSolutions题库热身题（assessments/quiz_bank/warmups_ch09-ch16.md 第14讲，MIT），检验字符串比较/f-string留存；③④为本讲概念自检。③快答；④追问一句"为什么不发PNG"（丢交互）。①的码点序正接图例排序坑（LC10与LC2谁在前？）。-->
+<!-- notes: ①②为ThinkPythonSolutions题库热身题（assessments/quiz_bank/warmups_ch09-ch16.md 第14讲，MIT），检验字符串比较/f-string留存；③④为本讲概念自检。③快答；④追问一句"为什么不发PNG"（丢交互）。①的码点序正接图例排序易错点（LC10与LC2谁在前？）。-->
 
 ---
 layout: default
@@ -1001,7 +1001,7 @@ layout: default
 
 <div class="mt-2 text-sm">课后发 PDF 版：六张速查表收齐：R↔Python、R↔Pandas、ggplot2↔matplotlib、三方表、pheatmap对照、全家族表</div>
 
-<!-- notes: 第六张速查表=绘图栈全家福，第16讲总结课的素材。"查数"与"3D"两行是本讲独有增量：前三列全是"—"，正是本讲的不可替代性。回归线一行有意省略（px.trendline 需 statsmodels；2026-11-16 实测 bioinfo 环境已装 statsmodels 0.15.0，可用），课堂主线仍是 numpy 手拟 + add_trace，答疑如实告知两法皆可。-->
+<!-- notes: 第六张速查表=绘图栈总览，第16讲总结课的素材。"查数"与"3D"两行是本讲独有增量：前三列全是"—"，正是本讲的不可替代性。回归线一行有意省略（px.trendline 需 statsmodels；2026-11-16 实测 bioinfo 环境已装 statsmodels 0.15.0，可用），课堂主线仍是 numpy 手拟 + add_trace，答疑如实告知两法皆可。-->
 
 ---
 layout: default
@@ -1011,7 +1011,7 @@ layout: default
 
 <div class="hebmu-callout hebmu-callout-key">
 
-**hover 查数 + 火山图实战 + 3D PCA + 层级三兄弟 + write_html 交付 = 交互可视化入门**
+**hover 查数 + 火山图实战 + 3D PCA + 三种层级图 + write_html 交付 = 交互可视化入门**
 
 </div>
 
@@ -1026,7 +1026,7 @@ layout: default
 
 <div class="mt-4" v-click>
 
-下一讲：**Python 与生物序列绘图**：从表格数据回到序列本身（字符串的主场回归）
+下一讲：**Python 与生物序列绘图**：从表格数据回到序列本身（以字符串为主线）
 
 </div>
 
@@ -1068,9 +1068,9 @@ flowchart LR
 
 **第15讲 Python 与生物序列绘图** · 2026-12-17（周四 6–7节）
 
-- 回到序列本身：GC 含量滑窗、碱基组成、序列标识图(sequence logo)：**字符串的主场回归**
-- Biopython 登场：`Seq` 对象与 `SeqIO` 读写（FASTA 一行流）
-- 第9讲的 GC 含量函数、本讲的 hover，都将在序列图上会师
+- 回到序列本身：GC 含量滑窗、碱基组成、序列标识图(sequence logo)：**以字符串为主线**
+- Biopython 入门：`Seq` 对象与 `SeqIO` 读写（FASTA 单行读写）
+- 第9讲的 GC 含量函数、本讲的 hover，都将在序列图上汇合
 
 <div class="hebmu-callout hebmu-callout-procedure mt-3">
 
@@ -1078,7 +1078,7 @@ flowchart LR
 
 </div>
 
-<!-- notes: 思考题答案：字符串→数值序列（滑窗GC率/碱基计数/k-mer频率）：序列分析的本质是"字符串统计"。热身题第15讲已备好（warmups 第15讲，ch8正则Q1）。第9讲GC函数回归是课程首尾大呼应，第16讲总结课再收全景。-->
+<!-- notes: 思考题答案：字符串→数值序列（滑窗GC率/碱基计数/k-mer频率）：序列分析的本质是"字符串统计"。热身题第15讲已备好（warmups 第15讲，ch8正则Q1）。第9讲GC函数复用是课程首尾大呼应，第16讲总结课再收全景。-->
 
 ---
 layout: end

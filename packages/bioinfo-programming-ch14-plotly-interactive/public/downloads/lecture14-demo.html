@@ -7849,7 +7849,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E7%AC%AC%E4%B8%80%E5%BC%A0%E4%BA%A4%E4%BA%92%E5%9B%BE%EF%BC%9Apx.scatter">第一张交互图：px.scatter<a class="anchor-link" href="#%E7%AC%AC%E4%B8%80%E5%BC%A0%E4%BA%A4%E4%BA%92%E5%9B%BE%EF%BC%9Apx.scatter">¶</a></h2><p>同一份肺腺癌临床数据第三次出场（散点 → regplot → 交互散点）。语法与 seaborn 对照：<code>hue=</code> → <strong><code>color=</code></strong>，新增 <code>hover_name=</code>。
+<h2 id="%E7%AC%AC%E4%B8%80%E5%BC%A0%E4%BA%A4%E4%BA%92%E5%9B%BE%EF%BC%9Apx.scatter">第一张交互图：px.scatter<a class="anchor-link" href="#%E7%AC%AC%E4%B8%80%E5%BC%A0%E4%BA%A4%E4%BA%92%E5%9B%BE%EF%BC%9Apx.scatter">¶</a></h2><p>同一份肺腺癌临床数据第三次出现（散点 → regplot → 交互散点）。语法与 seaborn 对照：<code>hue=</code> → <strong><code>color=</code></strong>，新增 <code>hover_name=</code>。
 试三件事：<strong>悬停</strong>看患者信息、<strong>框选</strong>放大、<strong>点图例</strong>开关分期。</p>
 </div>
 </div>
@@ -7871,7 +7871,7 @@ a.anchor-link {
 <span class="nb">print</span><span class="p">(</span><span class="s1">'相关系数 r ='</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">lung</span><span class="p">[</span><span class="s1">'egfr_expr'</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">lung</span><span class="p">[</span><span class="s1">'survival_months'</span><span class="p">]),</span> <span class="mi">2</span><span class="p">))</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 <span class="c1"># r = -0.92（第11-12讲老朋友）：数据没变，图的"可查性"变了</span>
-<span class="c1"># 悬停 LC029（EGFR 11.27，生存 4.7 月）——第11讲注释过的主角</span>
+<span class="c1"># 悬停 LC029（EGFR 11.27，生存 4.7 月）——第11讲注释过的关键案例</span>
 </pre></div>
 </div>
 </div>
@@ -8301,7 +8301,7 @@ if (outputEl) {{
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="hover-%E6%9F%A5%E5%9F%BA%E5%9B%A0%EF%BC%9A%E6%8A%8A%E8%AF%BB%E6%95%B0%E8%BF%98%E7%BB%99%E8%AF%BB%E8%80%85">hover 查基因：把读数还给读者<a class="anchor-link" href="#hover-%E6%9F%A5%E5%9F%BA%E5%9B%A0%EF%BC%9A%E6%8A%8A%E8%AF%BB%E6%95%B0%E8%BF%98%E7%BB%99%E8%AF%BB%E8%80%85">¶</a></h2><p><code>hover_data</code> 用<strong>字典</strong>：<code>':.2f'</code> 控格式，<code>False</code> 隐藏列。静态图标 10 个基因会糊，交互图标 400 个不挤 —— 第13讲"热图不追求精确读数"的欠条，今天还上。</p>
+<h2 id="hover-%E6%9F%A5%E5%9F%BA%E5%9B%A0%EF%BC%9A%E6%8A%8A%E8%AF%BB%E6%95%B0%E8%BF%98%E7%BB%99%E8%AF%BB%E8%80%85">hover 查基因：把读数还给读者<a class="anchor-link" href="#hover-%E6%9F%A5%E5%9F%BA%E5%9B%A0%EF%BC%9A%E6%8A%8A%E8%AF%BB%E6%95%B0%E8%BF%98%E7%BB%99%E8%AF%BB%E8%80%85">¶</a></h2><p><code>hover_data</code> 用<strong>字典</strong>：<code>':.2f'</code> 控格式，<code>False</code> 隐藏列。静态图标 10 个基因会糊，交互图标 400 个不挤 —— 第13讲"热图不追求精确读数"的短板，今天落实。</p>
 </div>
 </div>
 </div>
@@ -8430,7 +8430,7 @@ EGFR: {'log2fc': np.float64(1.941), 'p_value': np.float64(4.407e-09), 'padj': np
 <h2 id="%E4%BA%A4%E4%BB%98%EF%BC%9Awrite_html-%E4%B8%8E-go-%E7%B2%BE%E4%BF%AE">交付：write_html 与 go 精修<a class="anchor-link" href="#%E4%BA%A4%E4%BB%98%EF%BC%9Awrite_html-%E4%B8%8E-go-%E7%B2%BE%E4%BF%AE">¶</a></h2><ul>
 <li><strong><code>write_html()</code> 自包含</strong>：对方没装 Python，浏览器双击就能开，作业从交 PNG 改为交 HTML</li>
 <li>交付用<strong>默认值</strong>（内嵌 JS 约 4-5 MB，离线可开）；<code>include_plotlyjs='cdn'</code> 更小但要联网 —— <strong>课堂演示可以，交作业别用</strong></li>
-<li>go 层精修（今天只介绍）：express 不够用时回落 <code>fig.add_trace(go.Scatter(...))</code>，第三次提到<strong>两条腿走路</strong>这个概念了</li>
+<li>go 层精修（今天只介绍）：express 不够用时回落 <code>fig.add_trace(go.Scatter(...))</code>，第三次提到<strong>分层精修</strong>这个概念了</li>
 </ul>
 </div>
 </div>
@@ -8467,7 +8467,7 @@ EGFR: {'log2fc': np.float64(1.941), 'p_value': np.float64(4.407e-09), 'padj': np
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="PCA-%E4%B8%89%E5%8F%A5%E8%AF%9D-+-%E4%B8%80%E8%A1%8C%E4%BB%A3%E7%A0%81">PCA 三句话 + 一行代码<a class="anchor-link" href="#PCA-%E4%B8%89%E5%8F%A5%E8%AF%9D-+-%E4%B8%80%E8%A1%8C%E4%BB%A3%E7%A0%81">¶</a></h2><p>三句话：<strong>找方差最大的方向</strong>当新轴；z-score 先行（量纲一致才公平）；前几维当"数据名片"。z-score 第 <strong>4</strong> 次出场：第10讲造 → 第12讲预告 → 第13讲上线 → 今天喂给 PCA。sklearn 当"投影工具"用；手写版（中心化+SVD 三行）课堂不展开。</p>
+<h2 id="PCA-%E4%B8%89%E5%8F%A5%E8%AF%9D-+-%E4%B8%80%E8%A1%8C%E4%BB%A3%E7%A0%81">PCA 三句话 + 一行代码<a class="anchor-link" href="#PCA-%E4%B8%89%E5%8F%A5%E8%AF%9D-+-%E4%B8%80%E8%A1%8C%E4%BB%A3%E7%A0%81">¶</a></h2><p>三句话：<strong>找方差最大的方向</strong>当新轴；z-score 先行（量纲一致才公平）；前几维当作数据概览。z-score 第 <strong>4</strong> 次出现：第10讲造 → 第12讲提出 → 第13讲正式使用 → 今天喂给 PCA。sklearn 当"投影工具"用；手写版（中心化+SVD 三行）课堂不展开。</p>
 </div>
 </div>
 </div>
@@ -8658,7 +8658,7 @@ LC019↔LC021 距离: 0.88 | LC019↔LC029 距离: 4.69
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%B1%82%E7%BA%A7%E5%8F%AF%E8%A7%86%E5%8C%96%E4%B8%89%E5%85%84%E5%BC%9F">层级可视化三兄弟<a class="anchor-link" href="#%E5%B1%82%E7%BA%A7%E5%8F%AF%E8%A7%86%E5%8C%96%E4%B8%89%E5%85%84%E5%BC%9F">¶</a></h2><p>生信的另一半数据是<strong>层级</strong>：GO/KEGG 通路树、物种分类树（界门纲目科属种）。层级三兄弟：<strong>sunburst</strong>（同心圆）/ <strong>icicle</strong>（冰柱）/ <strong>treemap</strong>（矩形嵌套）。你已认识它的亲戚：<strong>第13讲的树状图</strong>——同一棵树，从"挂在旁边"变成"图本体"。</p>
+<h2 id="%E4%B8%89%E7%A7%8D%E5%B1%82%E7%BA%A7%E5%8F%AF%E8%A7%86%E5%8C%96">三种层级可视化<a class="anchor-link" href="#%E4%B8%89%E7%A7%8D%E5%B1%82%E7%BA%A7%E5%8F%AF%E8%A7%86%E5%8C%96">¶</a></h2><p>生信的另一半数据是<strong>层级</strong>：GO/KEGG 通路树、物种分类树（界门纲目科属种）。三种层级图：<strong>sunburst</strong>（同心圆）/ <strong>icicle</strong>（冰柱）/ <strong>treemap</strong>（矩形嵌套）。你已认识它的相关图型：<strong>第13讲的树状图</strong>——同一棵树，从"挂在旁边"变成"图本体"。</p>
 <p>同一棵树，三种排版：先熟悉一下，下一格从 <strong>sunburst</strong> 动手。</p>
 </div>
 </div>
