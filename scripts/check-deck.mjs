@@ -14,6 +14,9 @@
 //   (slug = deck name minus the course prefix; this is the real site layout)
 // - build-base is required for chapter decks (bioinfo*, medbio decks opt in:
 //   its presence is the publish switch, see docs/adr/0003)
+// - a package with package.json "kind": "downloads" is not a deck: it ships
+//   static files only, needs no theme/scripts beyond a copy-only build-base,
+//   and must not carry slides.md (see checkDownloadsPackage)
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -28,7 +31,40 @@ export function parseCourse(name) {
   return null;
 }
 
-export function checkDeck(name, pkg, hasViteConfig) {
+// A downloads-only package (kind: "downloads" in package.json) ships static
+// files into the aggregate dist tree. It is not a slidev deck: no theme, no
+// slides.md, and a build-base that copies public/ into dist/<course>/<slug>/.
+function downloadsBuildBase(course, slug) {
+  return `mkdir -p ../../dist/${course}/${slug} && cp -R public/. ../../dist/${course}/${slug}/`;
+}
+
+function checkDownloadsPackage(name, pkg, parsed, hasSlidesMd) {
+  const errors = [];
+  const { course, slug } = parsed;
+  const expected = downloadsBuildBase(course, slug);
+
+  if (pkg.name !== name) {
+    errors.push(`${name}: package.json "name" is "${pkg.name}" but must equal the directory name "${name}"`);
+  }
+  if (pkg.type !== "module") {
+    errors.push(`${name}: set "type": "module" in package.json`);
+  }
+  if (pkg.private !== true) {
+    errors.push(`${name}: set "private": true in package.json`);
+  }
+  if (pkg.scripts?.["build-base"] !== expected) {
+    errors.push(`${name}: build-base must be exactly "${expected}" (fix the mkdir and cp paths)`);
+  }
+  if (hasSlidesMd) {
+    errors.push(
+      `${name}: a downloads package must not ship slides.md (it is not a slidev deck — remove slides.md or drop the kind marker)`,
+    );
+  }
+
+  return errors;
+}
+
+export function checkDeck(name, pkg, hasViteConfig, hasSlidesMd = false) {
   const errors = [];
   const parsed = parseCourse(name);
 
@@ -37,6 +73,9 @@ export function checkDeck(name, pkg, hasViteConfig) {
       `${name}: package name must start with a course prefix (${courses.join(", ")}). Rename the package and its directory.`,
     );
     return errors;
+  }
+  if (pkg.kind === "downloads") {
+    return checkDownloadsPackage(name, pkg, parsed, hasSlidesMd);
   }
   const { course, slug } = parsed;
 
@@ -92,7 +131,8 @@ export function checkAllDecks(root) {
     }
     const pkg = JSON.parse(readFileSync(manifest, "utf8"));
     const hasViteConfig = existsSync(new URL(`packages/${entry.name}/vite.config.ts`, root));
-    errors.push(...checkDeck(entry.name, pkg, hasViteConfig));
+    const hasSlidesMd = existsSync(new URL(`packages/${entry.name}/slides.md`, root));
+    errors.push(...checkDeck(entry.name, pkg, hasViteConfig, hasSlidesMd));
   }
   return errors;
 }
@@ -104,7 +144,8 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (only) {
     const pkg = JSON.parse(readFileSync(new URL(`packages/${only}/package.json`, root), "utf8"));
     const hasViteConfig = existsSync(new URL(`packages/${only}/vite.config.ts`, root));
-    errors = checkDeck(only, pkg, hasViteConfig);
+    const hasSlidesMd = existsSync(new URL(`packages/${only}/slides.md`, root));
+    errors = checkDeck(only, pkg, hasViteConfig, hasSlidesMd);
   } else {
     errors = checkAllDecks(root);
   }

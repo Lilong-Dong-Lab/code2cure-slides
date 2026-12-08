@@ -1,0 +1,9 @@
+{
+  "name": "bioinfo-programming-practicals",
+  "kind": "downloads",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build-base": "mkdir -p ../../dist/bioinfo-programming/practicals && cp -R public/. ../../dist/bioinfo-programming/practicals/"
+  }
+}
