@@ -8580,7 +8580,7 @@ average+correlation     0.602  14 + 9 + 5
 <div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── row_colors 吃一个与行对齐的颜色 Series ───────────────────────────</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── row_colors 接收一个与行对齐的颜色 Series ───────────────────────────</span>
 <span class="n">stage</span> <span class="o">=</span> <span class="p">(</span><span class="n">lung</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'patient_id'</span><span class="p">)[</span><span class="s1">'stage'</span><span class="p">]</span>
          <span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">index</span><span class="p">))</span>
 <span class="n">lut</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'I'</span><span class="p">:</span> <span class="s1">'#55a868'</span><span class="p">,</span> <span class="s1">'II'</span><span class="p">:</span> <span class="s1">'#4c72b0'</span><span class="p">,</span>
