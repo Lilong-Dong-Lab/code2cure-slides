@@ -526,7 +526,7 @@ logomaker.Logo(info, color_scheme='chemistry')
 
 </div>
 
-<!-- notes: Logo 吃的是上一页的 info。chemistry 配色与 lectures/public/sequence/logo_vaik_window.png 再生一致。对比：logo 与热图都是"矩阵→图"，矩阵含义变为 字母×位置。序列标识图译名已在词表。-->
+<!-- notes: Logo 以上一页的 info 为输入。chemistry 配色与 lectures/public/sequence/logo_vaik_window.png 再生一致。对比：logo 与热图都是"矩阵→图"，矩阵含义变为 字母×位置。序列标识图译名已在词表。-->
 
 ---
 layout: default
