@@ -106,7 +106,7 @@ import seaborn as sns   # 行业惯例别名
 
 <div class="hebmu-callout hebmu-callout-key mt-3" v-click>
 
-探索性分析优先选取 seaborn，如果想精细定制就使用 matplotlib，最好的方法是**两条腿走路**
+探索性分析优先选取 seaborn，如果想精细定制就使用 matplotlib，最好的方法是 **seaborn 作图 + matplotlib 精修**
 
 </div>
 
@@ -164,7 +164,7 @@ sns.scatterplot(data=lung, x='egfr_expr',
 
 </div>
 
-<!-- notes: 右图由本页代码生成（hue 不传 hue_order 时图例按数据出现顺序，IIIB 打头）。这是全讲最点题的一页。现场并排跑两个版本，秒表都不用，代码行数自己说话。hue_order强调一下：本数据默认字母序恰好等于分期顺序（I<II<IIIA<IIIB<IV），这是巧合，换成 T1/T2 或"1期/2期"这类命名就会乱序；分组有自然顺序时，hue_order 是保险带。-->
+<!-- notes: 右图由本页代码生成（hue 不传 hue_order 时图例按数据出现顺序，IIIB 打头）。这是全讲最点明主题的一页。现场并排跑两个版本，秒表都不用，代码行数自己说话。hue_order强调一下：本数据默认字母序恰好等于分期顺序（I<II<IIIA<IIIB<IV），这是巧合，换成 T1/T2 或"1期/2期"这类命名就会乱序；分组有自然顺序时，hue_order 是保险带。-->
 
 ---
 layout: default
@@ -287,7 +287,7 @@ lung.plot(kind='box', by='stage',
 | matplotlib | 精修、任意布局 | 改标题/刻度、出刊图 |
 | **seaborn**（本讲） | **分组、统计估计、默认好看** | 探索分析优先；要分组+统计估计时选它 |
 
-<!-- notes: 右图上下：Series hist + DataFrame box(by=stage)。下方选型表收口三条腿：pandas速览 / matplotlib精修 / seaborn本讲主角。by=局限写进表的 pandas 行，不再单独 warning。1分钟带过。-->
+<!-- notes: 右图上下：Series hist + DataFrame box(by=stage)。下方选型表收口三种选型：pandas速览 / matplotlib精修 / seaborn本讲重点。by=局限写进表的 pandas 行，不再单独 warning。1分钟带过。-->
 
 ---
 layout: section
@@ -342,7 +342,7 @@ sns.kdeplot(data=lung, x='egfr_expr', hue='stage',
 
 </div>
 
-<!-- notes: 右图上下：上=histplot(binwidth=0.6)，下=kdeplot(bw_adjust=1)。与前8讲第3/4讲的density曲线完全同概念。n=30的KDE容易过拟合形状，现场可改 bw_adjust=0.5/2 对比。seaborn函数与matplotlib混用：ax=参数把图画进现有Axes：两条腿走路的第一课。-->
+<!-- notes: 右图上下：上=histplot(binwidth=0.6)，下=kdeplot(bw_adjust=1)。与前8讲第3/4讲的density曲线完全同概念。n=30的KDE容易过拟合形状，现场可改 bw_adjust=0.5/2 对比。seaborn函数与matplotlib混用：ax=参数把图画进现有Axes：seaborn 作图 + matplotlib 精修的第一课。-->
 
 ---
 layout: default
@@ -955,7 +955,7 @@ hideFrame: true
 density: compact
 ---
 
-# seaborn 图 + matplotlib 精修：两条腿走路
+# seaborn 作图 + matplotlib 精修
 
 <div class="hebmu-columns">
 
@@ -1080,7 +1080,7 @@ layout: default
 | 相关矩阵 | `geom_tile()` | `ax.imshow` | `sns.heatmap(annot=)` |
 | 保存 | `ggsave()` | `fig.savefig()` | 返回Axes后照旧 |
 
-<!-- notes: 课后发 PDF 版：四张速查表凑齐：第9讲 R↔Python、第10讲 R↔Pandas、第11讲 ggplot2↔matplotlib、本讲三方表。主题风格一行因版面所限移至总结页：sns.set_style()/theme_bw()/plt.rc()三者对应，见"两条腿走路"页。-->
+<!-- notes: 课后发 PDF 版：四张速查表凑齐：第9讲 R↔Python、第10讲 R↔Pandas、第11讲 ggplot2↔matplotlib、本讲三方表。主题风格一行因版面所限移至总结页：sns.set_style()/theme_bw()/plt.rc()三者对应，见「seaborn 作图 + matplotlib 精修」页。-->
 
 ---
 layout: default
@@ -1099,7 +1099,7 @@ layout: default
 1. **hue=**：分组配色+图例一行（第11讲提出的问题的最终答案）
 2. **统计图层**：regplot 的 CI、barplot 的均值估计：把不确定性画给读者
 3. **分面**：`col=/row=` 一行 facet
-4. **两条腿**：seaborn 出图 → matplotlib 精修 → savefig(dpi=300)
+4. **工作流定型**：seaborn 出图 → matplotlib 精修 → savefig(dpi=300)
 
 </v-clicks>
 
@@ -1149,7 +1149,7 @@ flowchart LR
 
 - `clustermap` 全参数实战：`method` × `metric` × 标准化
 - 注释色条（分子分型/治疗组）与 R `pheatmap` 逐项对照
-- 第10讲的 Z-score 矩阵正式上线
+- 第10讲的 Z-score 矩阵正式启用
 
 <div class="hebmu-callout hebmu-callout-procedure mt-3">
 

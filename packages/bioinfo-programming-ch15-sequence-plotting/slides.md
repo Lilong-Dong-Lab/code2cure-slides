@@ -343,7 +343,7 @@ ax.set_xlabel('position (nt)'); ax.set_ylabel('GC (%)')
 
 </div>
 
-<!-- notes: 边界 261/3894 来自 GenBank 注释（CDS 262..3894，3,633 nt），课堂说明"边界来自注释，并非由曲线算出"。EGFR 5'UTR 高 GC 为真实生物学现象（与翻译调控相关），点到为止。axvspan 三连复用第11讲 OO 接口。追问：为何 5'UTR GC 偏高？（开放讨论约 1 分钟。）右栏 check callout 可先开放问 GC 意义（稳定性、熔解温度、翻译调控等），再收束到本图分区。-->
+<!-- notes: 边界 261/3894 来自 GenBank 注释（CDS 262..3894，3,633 nt），课堂说明"边界来自注释，并非由曲线算出"。EGFR 5'UTR 高 GC 为真实生物学现象（与翻译调控相关），点到为止。axvspan 三连复用第11讲 OO 接口。追问：为何 5'UTR GC 偏高？（开放讨论约 1 分钟。）右栏 check callout 可先开放问 GC 意义（稳定性、熔解温度、翻译调控等），再汇总到本图分区。-->
 
 ---
 layout: section

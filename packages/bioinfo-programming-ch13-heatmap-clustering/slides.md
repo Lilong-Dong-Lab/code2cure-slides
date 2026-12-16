@@ -268,7 +268,7 @@ sns.heatmap(expr, cmap='YlGnBu')   # 什么都不调，直接画
 
 </div>
 
-<!-- notes: 先看对比失效现象，再问要不要 melt。要点来自第12讲：长表给 hue/x/y；heatmap 吃宽矩阵，格子即色块。现场跑 heatmap(expr)，让学生说"你看到了什么"，大多数人只能指出两列深（TP53、CTNNB1）。追问 vmin/vmax 的两难（保高值失对比）要停 10 秒。对比失效的体验是标准化的动机，别急着给答案。-->
+<!-- notes: 先看对比失效现象，再问要不要 melt。要点来自第12讲：长表给 hue/x/y；heatmap 以宽矩阵为输入，格子即色块。现场跑 heatmap(expr)，让学生说"你看到了什么"，大多数人只能指出两列深（TP53、CTNNB1）。追问 vmin/vmax 的两难（保高值失对比）要停 10 秒。对比失效的体验是标准化的动机，别急着给答案。-->
 
 ---
 layout: section
@@ -400,7 +400,7 @@ layout: default
 
 </div>
 
-<!-- notes: 回顾第12讲思考题（行聚类列聚类各答什么问题），现在正式回答。回望第7讲：kmeans聚iris是学生唯一一次聚类经验，流程（标准化→聚类→对照标签）直接迁移。强调"热图+聚类"是配套流程：论文里的聚类热图=层次聚类重新排好的矩阵。凝聚式 vs 分裂式一句话带过（本课只教凝聚式；前8讲第7讲教过KMeans，另一家族，不展开）。-->
+<!-- notes: 回顾第12讲思考题（行聚类列聚类各答什么问题），现在正式回答。回顾第7讲：kmeans聚iris是学生唯一一次聚类经验，流程（标准化→聚类→对照标签）直接迁移。强调"热图+聚类"是配套流程：论文里的聚类热图=层次聚类重新排好的矩阵。凝聚式 vs 分裂式一句话带过（本课只教凝聚式；前8讲第7讲教过KMeans，另一家族，不展开）。-->
 
 ---
 layout: default
@@ -975,7 +975,7 @@ flowchart LR
 
 <div class="hebmu-callout hebmu-callout-procedure mt-3">
 
-预习：[plotly.express 入门](https://plotly.com/python/plotly-express/)（跑通第一张散点即可）；Think Python 3e [ch13 f-string](https://allendowney.github.io/ThinkPython/)（hover 模板的前菜）。思考：静态热图 560 个格子，交互图怎么让读者"查"到每个格子的数值？
+预习：[plotly.express 入门](https://plotly.com/python/plotly-express/)（跑通第一张散点即可）；Think Python 3e [ch13 f-string](https://allendowney.github.io/ThinkPython/)（hover 模板的预习材料）。思考：静态热图 560 个格子，交互图怎么让读者"查"到每个格子的数值？
 
 </div>
 

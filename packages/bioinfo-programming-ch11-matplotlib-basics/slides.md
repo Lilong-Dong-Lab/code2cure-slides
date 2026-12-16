@@ -1109,7 +1109,7 @@ layout: default
 
 <div class="hebmu-callout hebmu-callout-key">
 
-**前 8 讲的绘图语汇 + Figure/Axes 对象体系 + 五类基础图形 + savefig 三板斧 = Python 绘图入门**
+**前 8 讲的绘图语汇 + Figure/Axes 对象体系 + 五类基础图形 + savefig 三步流程 = Python 绘图入门**
 
 </div>
 

@@ -236,7 +236,7 @@ np.log2(tpm + 1) : [6.92 4.95 8.91 3.17]
 
 </div>
 
-<!-- notes: 强调"同质类型"是向量化快的前提。现场跑arr*2和counts*2对比（notebook Slide 8）。本讲NumPy只取"够用的一瓢"：向量化+Z-score；数组创建函数（arange/linspace/zeros/random.rand）与属性（shape/dtype/ndim/size）移到课后自学，notebook留了可运行的"自学"单元格。-->
+<!-- notes: 强调"同质类型"是向量化快的前提。现场跑arr*2和counts*2对比（notebook Slide 8）。本讲NumPy只取"够用的子集"：向量化+Z-score；数组创建函数（arange/linspace/zeros/random.rand）与属性（shape/dtype/ndim/size）移到课后自学，notebook留了可运行的"自学"单元格。-->
 
 ---
 layout: default
@@ -360,7 +360,7 @@ z 范围实测 **−1.13 ~ 4.73** —— 第13讲热图就以这个矩阵作为�
 
 </div>
 
-<!-- notes: 这页落实 NumPy 模块对应目标：z-score 直接写成 DataFrame 运算，与第13讲代码逐字一致（ch13: z = (expr - expr.mean()) / expr.std()，expr 同样以 patient_id 为索引）——"同一公式第三次出现（第10讲造、第12讲预告、今天上岗）"由此变得严格成立。广播只讲 DataFrame−Series 自动对齐这一种（McKinney ch5 的教法）；NumPy 显式广播 [:, None] 移课后自学。ddof口径：pandas .std() 默认 ddof=1（除以n−1，与R的sd同口径），第13讲seaborn内置z_score用ddof=0，差异约2%视觉无差——课程统一用本页公式。z范围-1.13~4.73与第13讲课件宣称值完全一致（2026-11-10实测）。 -->
+<!-- notes: 这页落实 NumPy 模块对应目标：z-score 直接写成 DataFrame 运算，与第13讲代码逐字一致（ch13: z = (expr - expr.mean()) / expr.std()，expr 同样以 patient_id 为索引），"同一公式第三次出现（第10讲造、第12讲预告、今天上线）"由此变得严格成立。广播只讲 DataFrame−Series 自动对齐这一种（McKinney ch5 的教法）；NumPy 显式广播 [:, None] 移课后自学。ddof口径：pandas .std() 默认 ddof=1（除以n−1，与R的sd同口径），第13讲seaborn内置z_score用ddof=0，差异约2%视觉无差：课程统一用本页公式。z范围-1.13~4.73与第13讲课件宣称值完全一致（2026-11-10实测）。 -->
 
 ---
 layout: section
@@ -488,7 +488,7 @@ lung.loc[lung["age"] >= 60, "age_group"] = "senior"
 
 </div>
 
-<!-- notes: 方案2结构：上块=CoW现象（口头可补实测：① 18行 lung 无 age_group；③ 警告1条 age_group2 未写入，2026-11-10 pandas 3.1.1）；下块=要点两种正确写法（.copy 子集 / loc 改原表）。呼应第9讲保温备选题。⏱️弹性：时间紧只讲上下两块各看一眼+要点。loc/SettingWithCopy 历史见课后自学 / McKinney ch5。-->
+<!-- notes: 方案2结构：上块=CoW现象（口头可补实测：① 18行 lung 无 age_group；③ 警告1条 age_group2 未写入，2026-11-10 pandas 3.1.1）；下块=要点两种正确写法（.copy 子集 / loc 改原表）。呼应第9讲热身备选题。⏱️弹性：时间紧只讲上下两块各看一眼+要点。loc/SettingWithCopy 历史见课后自学 / McKinney ch5。-->
 
 ---
 layout: break
@@ -695,7 +695,7 @@ density: compact
 
 </div>
 
-<!-- notes: 四种 how 用 Venn 对照上一页六行 len()。数据口径口头带：expr 28 ∩ lung 30（缺 LC003/LC027）。思政点口头讲：内连接悄悄丢样本、论文要写清排除标准。重复键膨胀（书 ch8 §8.2.1）口头一句：合并前 nunique() 查键。-->
+<!-- notes: 四种 how 用 Venn 对照上一页六行 len()。数据口径口头带：expr 28 ∩ lung 30（缺 LC003/LC027）。思政点口头讲：内连接隐式丢弃样本、论文要写清排除标准。重复键膨胀（书 ch8 §8.2.1）口头一句：合并前 nunique() 查键。-->
 
 ---
 layout: default

@@ -181,7 +181,7 @@ fig.show()      # notebook 内嵌交互：悬停、框选缩放、图例点选
 
 <p class="text-sm mt-2" v-click>
 
-相关系数 r = −0.92（第11–12讲提到过）：数据没变，图的"可查性"变了
+相关系数 r = −0.92（第11–12讲提到过）：数据没变，图上可读出精确值的能力变了
 
 </p>
 
@@ -484,7 +484,7 @@ print(deg.shape)        # (400, 7)
 
 </v-clicks>
 
-<!-- notes: "读上游结果"这步要停一下：真实项目里画图的输入常常是别人/上游 pipeline 的输出表：列名先看懂再动手。padj 与 p 的关系（多重校正后更保守）口头带过，检验方法留给后续统计课。41/20 为 2026-11-15 实测（verify_deg_results.py 可复现）。-->
+<!-- notes: "读上游结果"这步要停一下：真实项目里画图的输入常常是别人/上游 pipeline 的输出表：列名先看懂再动手。padj 与 p 的关系（多重校正后更保守）简要提及，检验方法留给后续统计课。41/20 为 2026-11-15 实测（verify_deg_results.py 可复现）。-->
 
 ---
 layout: default
@@ -932,7 +932,7 @@ layout: default
 
 ```r
 library(plotly)
-# 路线一：ggplot2 一键转交互（第4讲的图直接变"会动的"）
+# 路线一：ggplot2 一次命令转交互（第4讲的图直接变"会动的"）
 p <- ggplot(lung, aes(stage, egfr_expr, fill = stage)) + geom_boxplot()
 ggplotly(p)
 
@@ -950,7 +950,7 @@ plot_ly(lung, x = ~egfr_expr, y = ~survival_months, color = ~stage)
 
 <div class="hebmu-callout hebmu-callout-key mt-3" v-click>
 
-全课程绘图栈到此收齐：**R base / ggplot2 / matplotlib / seaborn / plotly**：工具永远在换，"要什么 vs 怎么画"这条轴没变过
+全课程绘图栈到此收齐：**R base / ggplot2 / matplotlib / seaborn / plotly**：绘图工具会更替，"要什么 vs 怎么画"这条轴没变过
 
 </div>
 
