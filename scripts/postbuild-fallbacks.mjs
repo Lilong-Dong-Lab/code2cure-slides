@@ -5,11 +5,12 @@ import { join, relative } from 'node:path'
 // hard-404s unless a 404.html exists in the requested directory or the
 // closest parent that has one (developers.cloudflare.com/pages/configuration/serving-pages,
 // "Not Found behavior"). Deck deep links (/deck/5, /deck/overview) hit
-// exactly that hole. The dist/_redirects 200-rewrite rules are uploaded but
-// not applied on this project (live probes 2026-12-17: /deck/5 -> 404 while
-// deck assets under the same splat are served un-rewritten), so the rules
-// cannot be relied on. Fix: give every deck dir a 404.html byte-copy of its
-// index.html, and give the root a 404.html listing the decks.
+// exactly that hole. The _redirects approach was retired (aggregate script
+// deleted; its root rules were inert in production and latent-harmful if
+// Pages ever honored them - every deck asset would rewrite to HTML). Fix:
+// give every deck dir a 404.html byte-copy of its index.html, and give the
+// root a 404.html listing the decks. Slidev still writes per-deck dist
+// _redirects files; Pages only reads the root file, so they stay inert.
 
 const distRoot = new URL('../dist', import.meta.url).pathname
 const deckDirs = []
