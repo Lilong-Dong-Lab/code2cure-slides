@@ -61,7 +61,7 @@ layout: default
 - 用 `fig.savefig(dpi=300)` 保存出版级图形（PNG/PDF）
 
 **Thinking**
-- 可视化是科学交流的语言 —— 设计不当的图形会误导读者
+- 可视化是科学交流的语言：设计不当的图形会误导读者
 - 命令式 vs 声明式：matplotlib 与 ggplot2 的哲学差异，决定你"怎么想"绘图
 
 <!-- notes: 前测（举手调查）：预习材料里打开过matplotlib文档的？前 8 讲画过ggplot2箱线图的？听说过"面向对象绘图"这个词的？根据举手情况决定模块一节奏。-->
@@ -77,7 +77,7 @@ contentItems:
   - 总结、小测与作业
 ---
 
-<!-- notes: 五个模块。上半节：接口之辨+五类基础图；下半节：定制+多子图+保存。演示数据仍是 lung_clinical.csv 与 expr_matrix.csv —— 一套数据贯穿到底。-->
+<!-- notes: 五个模块。上半节：接口之辨+五类基础图；下半节：定制+多子图+保存。演示数据仍是 lung_clinical.csv 与 expr_matrix.csv，一套数据贯穿到底。-->
 
 ---
 layout: section
@@ -96,13 +96,13 @@ layout: default
 
 <div>
 
-- **matplotlib（命令式）**：你指挥"怎么画" —— 先建画布，再一张纸一张纸地画，每一步自己安排
+- **matplotlib（命令式）**：你指挥"怎么画"：先建画布，再一张纸一张纸地画，每一步自己安排
 
 </div>
 
 <div>
 
-- **ggplot2（声明式）**：你说"要什么" —— `aes(x, y, color=stage) + geom_boxplot()`，图层自动叠加
+- **ggplot2（声明式）**：你说"要什么"：`aes(x, y, color=stage) + geom_boxplot()`，图层自动叠加
 
 </div>
 
@@ -133,11 +133,11 @@ ggplot(lung, aes(stage, egfr_expr)) + geom_boxplot()
 
 <div class="hebmu-callout hebmu-callout-key mt-3" v-click>
 
-matplotlib 是 Python 可视化的**地基** —— Seaborn、pandas.plot 都建在上面（第12讲见）；学会它，高层库的报错你才看得懂
+matplotlib 是 Python 可视化的**地基**：Seaborn、pandas.plot 都建在上面（第12讲见）；学会它，高层库的报错你才看得懂
 
 </div>
 
-<!-- notes: 课程思政点：matplotlib免费开源，替代商业绘图软件。强调两种哲学没有优劣——快速探索ggplot2/Seaborn更省，精细定制matplotlib更强。过渡：先认识对象体系。-->
+<!-- notes: 课程思政点：matplotlib免费开源，替代商业绘图软件。强调两种哲学没有优劣：快速探索ggplot2/Seaborn更省，精细定制matplotlib更强。过渡：先认识对象体系。-->
 
 ---
 layout: default
@@ -646,7 +646,7 @@ layout: default
 
 <div class="hebmu-callout hebmu-callout-key mt-3">
 
-**迁移成本最低的一讲**：五类图形你在前 8 讲全部画过 —— 换的只是"声明式 → 命令式"的表达方式
+**迁移成本最低的一讲**：五类图形你在前 8 讲全部画过，换的只是"声明式 → 命令式"的表达方式
 
 </div>
 
@@ -883,7 +883,7 @@ plt.show()
 
 <div class="hebmu-callout hebmu-callout-key mt-2" v-click="4">
 
-对比记忆：ggplot2 的 `aes(color=stage)` 单行即可自动分组+图例；matplotlib 要**自己循环+自己legend** —— 命令式的代价，下一讲 seaborn 会在这方面进行改进
+对比记忆：ggplot2 的 `aes(color=stage)` 单行即可自动分组+图例；matplotlib 要**自己循环+自己legend**：命令式的代价，下一讲 seaborn 会在这方面进行改进
 
 </div>
 
@@ -943,7 +943,7 @@ plt.show()
 
 </div>
 
-<!-- notes: 第1击：line highlighting 聚焦 idxmax + ax.annotate。第2–3击：左侧要点。右图由本页代码生成。作业3就是这个动作的独立练习。现场把LC029标出来（EGFR最高11.27、生存4.7个月——"高表达=预后差"，与corr=-0.92呼应）。-->
+<!-- notes: 第1击：line highlighting 聚焦 idxmax + ax.annotate。第2–3击：左侧要点。右图由本页代码生成。作业3就是这个动作的独立练习。现场把LC029标出来（EGFR最高11.27、生存4.7个月："高表达=预后差"，与corr=-0.92呼应）。-->
 
 ---
 layout: section
@@ -992,7 +992,7 @@ plt.show()
 
 <div class="hebmu-callout hebmu-callout-key mt-2" v-click="4">
 
-R 对照：`par(mfrow=c(2,2))` 手动切屏；ggplot `facet_wrap` 自动分面 —— matplotlib 介于两者之间：**格子自己摆，内容自己填**
+R 对照：`par(mfrow=c(2,2))` 手动切屏；ggplot `facet_wrap` 自动分面：matplotlib 介于两者之间：**格子自己摆，内容自己填**
 
 </div>
 
@@ -1010,7 +1010,7 @@ layout: default
 
 ```python
 fig.savefig('fig11_overview.png', dpi=300, bbox_inches='tight')
-fig.savefig('fig11_overview.pdf')       # 矢量 —— 投稿首选
+fig.savefig('fig11_overview.pdf')       # 矢量：投稿首选
 ```
 
 <v-clicks>
@@ -1022,7 +1022,7 @@ fig.savefig('fig11_overview.pdf')       # 矢量 —— 投稿首选
 
 <div class="hebmu-callout hebmu-callout-warning mt-3" v-click>
 
-⚠️ **在 `plt.show()` 之前调用** —— show 之后画布可能已清空
+⚠️ **在 `plt.show()` 之前调用**：show 之后画布可能已清空
 
 </div>
 
@@ -1074,7 +1074,7 @@ layout: default
 
 <div class="hebmu-callout hebmu-callout-check mt-4" v-click>
 
-答案：① 定义处=**parameters（形参）**，调用处=**arguments（实参）**　② `length` 从未被使用：语义错误——不导入 turtle 直接运行会报 `NameError`；已导入时**不报错但结果错**　③ 第**2**行第**1**列（0-based）　④ **之前**：show 之后画布可能已清空
+答案：① 定义处=**parameters（形参）**，调用处=**arguments（实参）**　② `length` 从未被使用：语义错误：不导入 turtle 直接运行会报 `NameError`；已导入时**不报错但结果错**　③ 第**2**行第**1**列（0-based）　④ **之前**：show 之后画布可能已清空
 
 </div>
 
@@ -1116,7 +1116,7 @@ layout: default
 <v-clicks>
 
 1. **接口**：统一 `fig, ax = plt.subplots()` 面向对象写法
-2. **五图**：scatter / plot / bar / hist / boxplot —— 全部"算好再画"
+2. **五图**：scatter / plot / bar / hist / boxplot，全部"算好再画"
 3. **定制**：颜色标记图例 + 刻度旋转 + annotate，四类常用定制
 4. **输出**：subplots 排版 → savefig(dpi=300)，完整流程到发表
 
@@ -1136,7 +1136,7 @@ layout: default
 
 <div class="text-sm">
 
-1. **四图一版**：用 `lung_clinical.csv` 画 ① 散点（EGFR vs Survival）② 直方（age，bins=10）③ 柱状（各分期平均 EGFR，groupby 先算）④ 箱线（各分期 EGFR）—— 用 `subplots(2,2)` 排成一张，`fig.savefig('hw11_overview.png', dpi=300)` 提交
+1. **四图一版**：用 `lung_clinical.csv` 画 ① 散点（EGFR vs Survival）② 直方（age，bins=10）③ 柱状（各分期平均 EGFR，groupby 先算）④ 箱线（各分期 EGFR）：用 `subplots(2,2)` 排成一张，`fig.savefig('hw11_overview.png', dpi=300)` 提交
 
 2. **表达谱折线**：用 `expr_matrix.csv` 任选 2 位患者，画 20 基因表达谱（折线+marker+图例+基因名旋转 90°），单独存一张 PNG
 
@@ -1182,7 +1182,7 @@ flowchart LR
 
 </div>
 
-<!-- notes: 预习材料对应本地镜像 resource/pydata_book_3e/site/plotting-and-visualization.md 的 §9.2（教师侧）。思考题答案hue——第12讲开讲即讲解。-->
+<!-- notes: 预习材料对应本地镜像 resource/pydata_book_3e/site/plotting-and-visualization.md 的 §9.2（教师侧）。思考题答案hue：第12讲开讲即讲解。-->
 
 ---
 layout: end

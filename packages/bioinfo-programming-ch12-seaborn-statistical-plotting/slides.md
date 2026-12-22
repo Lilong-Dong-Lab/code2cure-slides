@@ -1080,7 +1080,7 @@ layout: default
 | 相关矩阵 | `geom_tile()` | `ax.imshow` | `sns.heatmap(annot=)` |
 | 保存 | `ggsave()` | `fig.savefig()` | 返回Axes后照旧 |
 
-<!-- notes: 课后发 PDF 版：四张速查表凑齐：第9讲 R↔Python、第10讲 R↔Pandas、第11讲 ggplot2↔matplotlib、本讲三方表。主题风格一行因版面所限移至总结页：sns.set_style()/theme_bw()/plt.rc()三者对应，见「seaborn 作图 + matplotlib 精修」页。-->
+<!-- notes: 四张速查表凑齐：第9讲 R↔Python、第10讲 R↔Pandas、第11讲 ggplot2↔matplotlib、本讲三方表。主题风格一行因版面所限移至总结页：sns.set_style()/theme_bw()/plt.rc()三者对应，见「seaborn 作图 + matplotlib 精修」页。-->
 
 ---
 layout: default

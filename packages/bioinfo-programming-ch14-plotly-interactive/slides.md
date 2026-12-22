@@ -999,7 +999,7 @@ layout: default
 | 3D | — | mpl_toolkits | — | `px.scatter_3d` |
 | 保存 | `ggsave()` | `fig.savefig()` | 返回 Axes 后照旧 | `fig.write_html()` |
 
-<div class="mt-2 text-sm">课后发 PDF 版：六张速查表收齐：R↔Python、R↔Pandas、ggplot2↔matplotlib、三方表、pheatmap对照、全家族表</div>
+<div class="mt-2 text-sm">六张速查表收齐：R↔Python、R↔Pandas、ggplot2↔matplotlib、三方表、pheatmap对照、全家族表</div>
 
 <!-- notes: 第六张速查表=绘图栈总览，第16讲总结课的素材。"查数"与"3D"两行是本讲独有增量：前三列全是"—"，正是本讲的不可替代性。回归线一行有意省略（px.trendline 需 statsmodels；2026-11-16 实测 bioinfo 环境已装 statsmodels 0.15.0，可用），课堂主线仍是 numpy 手拟 + add_trace，答疑如实告知两法皆可。-->
 

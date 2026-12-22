@@ -835,7 +835,7 @@ layout: default
 
 </v-clicks>
 
-<!-- notes: 这张表是作业3翻译题的评分参照，课后发 PDF。annotation 差异要讲透：pheatmap 的 annotation_col 能显示文字标签和图例，clustermap 的 row_colors 只上色，要文字得手动 g.ax_heatmap.text 补。方向差异是真实易错点：R 用户把 expr 直接丢给 clustermap 会发现"行错了"。-->
+<!-- notes: 这张表是作业3翻译题的评分参照。annotation 差异要讲透：pheatmap 的 annotation_col 能显示文字标签和图例，clustermap 的 row_colors 只上色，要文字得手动 g.ax_heatmap.text 补。方向差异是真实易错点：R 用户把 expr 直接丢给 clustermap 会发现"行错了"。-->
 
 ---
 layout: default
