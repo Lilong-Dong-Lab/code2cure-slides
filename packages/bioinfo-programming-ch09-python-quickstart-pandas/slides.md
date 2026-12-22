@@ -119,7 +119,7 @@ flowchart TB
 
 </div>
 
-<!-- notes: 一句话总结前8讲：R帮我们完成了从数据对象到统计与数据挖掘的完整训练。今天开启后8讲（Python），同样8讲+2次实验。注意口径：前8讲是base R为主（merge/aggregate/melt），未讲dplyr/R Markdown/pheatmap——第16讲Jupyter补可重复报告，tidyverse只在对照表作延伸阅读。-->
+<!-- notes: 一句话总结前8讲：R帮我们完成了从数据对象到统计与数据挖掘的完整训练。今天开启后8讲（Python），同样8讲+2次实验。注意口径：前8讲是base R为主（merge/aggregate/melt），未讲dplyr/R Markdown/pheatmap，第16讲Jupyter补可重复报告，tidyverse只在对照表作延伸阅读。-->
 
 ---
 layout: default
@@ -205,7 +205,7 @@ conda install pandas numpy matplotlib seaborn jupyterlab biopython scikit-learn
 
 </div>
 
-<!-- notes: 预习检验：已装好的同学核对版本；没装好的课后先完成作业1。延伸：uv（Astral）偏快安装与脚本；pixi（prefix.dev）偏 conda 生态的跨平台锁定——本课作业与实验仍以 conda + bioinfo 环境为准。-->
+<!-- notes: 预习检验：已装好的同学核对版本；没装好的课后先完成作业1。延伸：uv（Astral）偏快安装与脚本；pixi（prefix.dev）偏 conda 生态的跨平台锁定，本课作业与实验仍以 conda + bioinfo 环境为准。-->
 
 ---
 layout: default
@@ -225,17 +225,17 @@ density: compact
 
 <div class="hebmu-callout hebmu-callout-check mt-3">
 
-单元格只显示**最后一个表达式**的值 —— 多行结果想都看到，用 `print()`
+单元格只显示**最后一个表达式**的值：多行结果想都看到，用 `print()`
 
 </div>
 
 <div class="hebmu-callout hebmu-callout-key mt-2">
 
-**另一套常用体系（课后可练）**：VS Code 或 Cursor + Jupyter 扩展 —— 在编辑器里直接打开 `.ipynb`，同样能跑单元格；课上演示仍以浏览器中的 Jupyter Lab 为准
+**另一套常用体系（课后可练）**：VS Code 或 Cursor + Jupyter 扩展，在编辑器里直接打开 `.ipynb`，同样能跑单元格；课上演示仍以浏览器中的 Jupyter Lab 为准
 
 </div>
 
-<!-- notes: 对照预习视频检验：Tab补全和Shift+Tab看文档是Jupyter效率核心，现场演示一次 jupyter lab。不提 RStudio/R Markdown——前8讲未教。课上/作业默认浏览器 Jupyter Lab；VS Code/Cursor 仅作延伸。-->
+<!-- notes: 对照预习视频检验：Tab补全和Shift+Tab看文档是Jupyter效率核心，现场演示一次 jupyter lab。不提 RStudio/R Markdown，前8讲未教。课上/作业默认浏览器 Jupyter Lab；VS Code/Cursor 仅作延伸。-->
 
 ---
 layout: section
@@ -368,9 +368,9 @@ Input:
 ```python
 expr = [8.5, 2.1, 9.7, 4.3]
 
-expr[0]            # —— 第1个元素（R: expr[1]）
-expr[1:3]          # —— 含头不含尾（R: expr[2:3]）
-expr[-1]           # —— 倒数第1个
+expr[0]            #：第1个元素（R: expr[1]）
+expr[1:3]          #：含头不含尾（R: expr[2:3]）
+expr[-1]           #：倒数第1个
 expr.append(6.0)   # 追加（R: c(expr, 6.0)）
 len(expr)          # 长度（R: length(expr)）
 ```
@@ -399,7 +399,7 @@ Output:
 
 </v-clicks>
 
-<!-- notes: 这是R用户第一大易错点。先让学生猜 expr[0]、expr[1:3]、expr[-1] 的值（0-based是本页核心提问），回答后点击 morph 出纯结果（8.5 / [2.1, 9.7] / 4.3 / 5；append 返回 None，不显示）。切片含头不含尾要重复强调。⏸ 演示：expr[99] 索引越界 IndexError——先让学生预测再运行，归入运行时错误。-->
+<!-- notes: 这是R用户第一大易错点。先让学生猜 expr[0]、expr[1:3]、expr[-1] 的值（0-based是本页核心提问），回答后点击 morph 出纯结果（8.5 / [2.1, 9.7] / 4.3 / 5；append 返回 None，不显示）。切片含头不含尾要重复强调。⏸ 演示：expr[99] 索引越界 IndexError，先让学生预测再运行，归入运行时错误。-->
 
 ---
 layout: default
@@ -412,10 +412,10 @@ Input:
 ```python
 patient = {"id": "LC001", "age": 61, "stage": "IIIB"}
 
-patient["age"]         # —— 按键取值
+patient["age"]         #：按键取值
 patient["sex"] = "M"   # 新增键值对
 print(patient)         # 查看整个字典
-list(patient.keys())   # —— 注意插入顺序
+list(patient.keys())   #：注意插入顺序
 ```
 Output:
 
@@ -462,7 +462,7 @@ else:
 for g in ["EGFR", "ALK", "KRAS"]:
     print(g)
 
-for i in range(3):        # 0, 1, 2 —— 还是从0开始
+for i in range(3):        # 0, 1, 2：还是从0开始
     print(i)
 ```
 
@@ -503,7 +503,7 @@ density: compact
 Input: 
 ```python
 def gc_content(seq, digits=1):         # R: gc <- function(seq) {...}
-    """计算DNA序列的GC含量(%)"""       # docstring —— R 无对应
+    """计算DNA序列的GC含量(%)"""       # docstring：R 无对应
     seq = seq.upper()
     gc = seq.count("G") + seq.count("C")
     return round(gc / len(seq) * 100, digits)
@@ -547,7 +547,7 @@ Output:
   :enter="{ opacity: 1, y: 0 }"
 >
 
-这个函数在**实验课**和<strong>第15讲（序列绘图）</strong>还会用到 —— 函数是复用单元
+这个函数在**实验课**和<strong>第15讲（序列绘图）</strong>还会用到，函数是复用单元
 
 </div>
 
@@ -615,7 +615,7 @@ Output:
   :enter="{ opacity: 1, y: 0 }"
 >
 
-Python有更快的向量化方案（NumPy）—— 下一讲介绍
+Python有更快的向量化方案（NumPy），下一讲介绍
 
 </div>
 
@@ -697,7 +697,7 @@ import pandas as pd    # 行业惯例别名，如同 library(tidyverse)
 <v-clicks>
 
 - 定位：R 的 `data.frame` 与 `aggregate / merge / subset` 等任务在 Python 中的统一实现
-- 你已学过 R 的 `data.frame` —— Pandas 上手的捷径就是 R 对照
+- 你已学过 R 的 `data.frame`：Pandas 上手的捷径就是 R 对照
 
 </v-clicks>
 
@@ -709,7 +709,7 @@ import pandas as pd    # 行业惯例别名，如同 library(tidyverse)
   :enter="{ opacity: 1, y: 0 }"
 >
 
-**开源与科研资源公平分配**：Pandas（Wes McKinney）、NumPy、Biopython 全部免费开源——全球课题组都能用同一套工具，从而降低科研门槛
+**开源与科研资源公平分配**：Pandas（Wes McKinney）、NumPy、Biopython 全部免费开源：全球课题组都能用同一套工具，从而降低科研门槛
 
 </div>
 
@@ -789,7 +789,7 @@ Index(['EGFR', 'ALK', 'KRAS'], dtype='object')
   :enter="{ opacity: 1, y: 0 }"
 >
 
-**Series = 值 + 标签索引** —— R 向量只有位置，没有"自带标签"；字典构造最省事
+**Series = 值 + 标签索引**：R 向量只有位置，没有"自带标签"；字典构造最省事
 
 </div>
 
@@ -998,7 +998,7 @@ density: compact
   :enter="{ opacity: 1, y: 0 }"
 >
 
-**DataFrame = 多个 Series 共用一套行标签** —— 列是 Series，表是 DataFrame
+**DataFrame = 多个 Series 共用一套行标签**：列是 Series，表是 DataFrame
 
 </div>
 
@@ -1395,7 +1395,7 @@ df.query("age > 60 and smoking == 'yes'").shape
 
 </div>
 
-<!-- notes: 两大易错点：①忘括号；②写成 && / ||。黑板：df["age"] > 60 & (...) 实际先算 60 & mask → 整表误筛 30 行。query 与 & 写法对照。筛完指残留 Index（0,2,3…）：sub.iloc[2] 是筛选结果第 3 行，sub.loc[2] 是原标签 2——呼应上一页。reset_index 细节第10讲。-->
+<!-- notes: 两大易错点：①忘括号；②写成 && / ||。黑板：df["age"] > 60 & (...) 实际先算 60 & mask → 整表误筛 30 行。query 与 & 写法对照。筛完指残留 Index（0,2,3…）：sub.iloc[2] 是筛选结果第 3 行，sub.loc[2] 是原标签 2：呼应上一页。reset_index 细节第10讲。-->
 
 ---
 layout: default
@@ -1550,7 +1550,7 @@ df.to_csv("lung_clean.csv", index=False)    # R: write.csv(df, row.names=FALSE)
 
 | 关键点 | 说明 |
 |-------|------|
-| `index=False` | 不把行号写进文件 —— 忘了会多一列 `Unnamed: 0` |
+| `index=False` | 不把行号写进文件：忘了会多一列 `Unnamed: 0` |
 | 同族接口 | `to_excel` / `to_json`（知道有即可） |
 
 <div class="hebmu-callout hebmu-callout-key mt-3">
@@ -1559,7 +1559,7 @@ df.to_csv("lung_clean.csv", index=False)    # R: write.csv(df, row.names=FALSE)
 
 </div>
 
-<!-- notes: 流程最后一步。现场演示：故意不写 index=False，用 Excel/记事本打开多出 Unnamed: 0 一列；对照第5讲 write.csv(row.names=FALSE) —— 同一个易错点在两种语言里都存在。作业3翻译题产出即此形态。 -->
+<!-- notes: 流程最后一步。现场演示：故意不写 index=False，用 Excel/记事本打开多出 Unnamed: 0 一列；对照第5讲 write.csv(row.names=FALSE)：同一个易错点在两种语言里都存在。作业3翻译题产出即此形态。 -->
 
 ---
 layout: section
@@ -1579,7 +1579,7 @@ hideFrame: true
 
 1. `df[["age", "stage"]]` 返回 **Series** 还是 **DataFrame**？
 
-2. 在 Python 里写出"年龄>60 **且** 吸烟"的筛选 —— 注意括号！
+2. 在 Python 里写出"年龄>60 **且** 吸烟"的筛选，注意括号！
 
 3. `2 ** 3` 与 `2 ^ 3`，哪个**不是**2的3次方？（从 R 迁移时的经典陷阱）
 
@@ -1636,9 +1636,9 @@ hideFrame: true
 
 <v-clicks>
 
-1. **从 0 开始数** —— `x[0]` 是第 1 个
-2. **缩进即语法** —— 冒号 + 4 空格，没有 `{}`
-3. **双层括号** —— `df[["age"]]`
+1. **从 0 开始数**：`x[0]` 是第 1 个
+2. **缩进即语法**：冒号 + 4 空格，没有 `{}`
+3. **双层括号**：`df[["age"]]`
 
 </v-clicks>
 
@@ -1665,14 +1665,14 @@ density: compact
 <div class="text-sm">
 
 1. **环境验收**（指课后自查环境可用）：装好 conda + `bioinfo` 环境，运行 `pandas.__version__` 截图提交
-   - ⚠️ 12月23日实验课需**自带电脑**现场编程，环境必须提前装好
+   - ⚠️ 12月9日实验课需**自带电脑**现场编程，环境必须提前装好
 
 2. **数据探索**：读 `lung_clinical.csv`
    - 输出形状、各列类型（`df.shape` / `df.dtypes`）；`stage=="IV"` 且 `smoking=="yes"` 的患者有几人？
    - `egfr_expr` 缺失几个值？中位数插补后均值是多少？
 
 3. **R→Python 翻译**：把下面的 R 管道翻译成等价的 Pandas 代码（1 行链式或分步均可），提交代码 + 运行结果
-   - 读法提示：`%>%` 管道读作"然后"；`filter` 筛选行、`select` 选列、`mutate` 加新列（dplyr 是 tidyverse 家族的写法，前8讲未讲——此题作为对照初体验，钉钉群有逐词释义）
+   - 读法提示：`%>%` 管道读作"然后"；`filter` 筛选行、`select` 选列、`mutate` 加新列（dplyr 是 tidyverse 家族的写法，前8讲未讲：此题作为对照初体验，有逐词释义）
 
 </div>
 

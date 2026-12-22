@@ -7823,12 +7823,12 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0e07a46f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0e07a46f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 环境自检 (Environment Check) ──────────────────────────────────────────</span>
@@ -7840,6 +7840,22 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"pandas  : </span><span class="si">{</span><span class="n">pd</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">✅ 环境就绪，可以开始上课"</span><span class="p">)</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Python  : 3.12.16
+pandas  : 3.1.1
+
+✅ 环境就绪，可以开始上课
+</pre>
 </div>
 </div>
 </div>
@@ -7856,20 +7872,20 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4ceb390f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4ceb390f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 四种基本类型 ──────────────────────────────────────────────────────────</span>
 <span class="c1"># Slide 11 · 强调与R的对照（右侧注释）</span>
-<span class="n">age</span> <span class="o">=</span> <span class="mi">61</span>              <span class="c1"># int     —— R: numeric (integer)</span>
-<span class="n">egfr_expr</span> <span class="o">=</span> <span class="mf">8.52</span>      <span class="c1"># float   —— R: numeric</span>
-<span class="n">gene</span> <span class="o">=</span> <span class="s2">"EGFR"</span>         <span class="c1"># str     —— R: character</span>
-<span class="n">is_mutated</span> <span class="o">=</span> <span class="kc">True</span>     <span class="c1"># bool    —— R: TRUE</span>
+<span class="n">age</span> <span class="o">=</span> <span class="mi">61</span>              <span class="c1"># int    ：R: numeric (integer)</span>
+<span class="n">egfr_expr</span> <span class="o">=</span> <span class="mf">8.52</span>      <span class="c1"># float  ：R: numeric</span>
+<span class="n">gene</span> <span class="o">=</span> <span class="s2">"EGFR"</span>         <span class="c1"># str    ：R: character</span>
+<span class="n">is_mutated</span> <span class="o">=</span> <span class="kc">True</span>     <span class="c1"># bool   ：R: TRUE</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">age</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">egfr_expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">gene</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">is_mutated</span><span class="p">))</span>
 
@@ -7880,25 +7896,62 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=39dc251c">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>&lt;class 'int'&gt; &lt;class 'float'&gt; &lt;class 'str'&gt; &lt;class 'bool'&gt;
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[2]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>str</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=39dc251c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 动态类型与类型转换 ─────────────────────────────────────────────────────</span>
 <span class="n">x</span> <span class="o">=</span> <span class="mi">61</span>            <span class="c1"># 现在是 int</span>
-<span class="n">x</span> <span class="o">=</span> <span class="s2">"sixty-one"</span>   <span class="c1"># 现在是 str —— 类型跟着值走！</span>
+<span class="n">x</span> <span class="o">=</span> <span class="s2">"sixty-one"</span>   <span class="c1"># 现在是 str：类型跟着值走！</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
 
 <span class="c1"># 转换三件套</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="s2">"61"</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="mf">8.52</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"3.14"</span><span class="p">))</span>
 
-<span class="c1"># ⏸ 故意留错：字符串 + 整数</span>
-<span class="s2">"61"</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="c1"># ⏸ 故意留错：字符串 + 整数（try/except 捕获，读报错文本 — ch15 cell-30 同款）</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="s2">"61"</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'TypeError: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>&lt;class 'str'&gt;
+61 8.52 3.14
+TypeError: can only concatenate str (not "int") to str
+</pre>
 </div>
 </div>
 </div>
@@ -7911,32 +7964,48 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <blockquote>
-<p>💬 <strong>讨论点</strong>：R 里 <code>"61" + 1</code> 是报错，Python 里是直接 <code>TypeError</code>——两种语言都不允许，但 Python 的报错信息更清晰。</p>
+<p>💬 <strong>讨论点</strong>：R 里 <code>"61" + 1</code> 是报错，Python 里是直接 <code>TypeError</code>：两种语言都不允许，但 Python 的报错信息更清晰。</p>
 </blockquote>
 <h2 id="Slide-12-%C2%B7-%E5%9B%9B%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84">Slide 12 · 四大核心数据结构<a class="anchor-link" href="#Slide-12-%C2%B7-%E5%9B%9B%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84">¶</a></h2>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0331274d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0331274d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── list / tuple / dict / set 对照表 ────────────────────────────────────</span>
 <span class="c1"># Slide 12</span>
-<span class="n">xs</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">]</span>                  <span class="c1"># 列表 list   —— 有序可变   —— R: 向量(可混类型)</span>
-<span class="n">t</span>  <span class="o">=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"EGFR"</span><span class="p">)</span>                <span class="c1"># 元组 tuple  —— 有序不可变 —— R: 无对应</span>
-<span class="n">d</span>  <span class="o">=</span> <span class="p">{</span><span class="s2">"gene"</span><span class="p">:</span> <span class="s2">"EGFR"</span><span class="p">,</span> <span class="s2">"expr"</span><span class="p">:</span> <span class="mf">8.5</span><span class="p">}</span>  <span class="c1"># 字典 dict  —— 键值对   —— R: 命名列表</span>
-<span class="n">s</span>  <span class="o">=</span> <span class="p">{</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">}</span>               <span class="c1"># 集合 set    —— 无序去重   —— R: unique()</span>
+<span class="n">xs</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">]</span>                  <span class="c1"># 列表 list  ：有序可变  ：R: 向量(可混类型)</span>
+<span class="n">t</span>  <span class="o">=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"EGFR"</span><span class="p">)</span>                <span class="c1"># 元组 tuple ：有序不可变：R: 无对应</span>
+<span class="n">d</span>  <span class="o">=</span> <span class="p">{</span><span class="s2">"gene"</span><span class="p">:</span> <span class="s2">"EGFR"</span><span class="p">,</span> <span class="s2">"expr"</span><span class="p">:</span> <span class="mf">8.5</span><span class="p">}</span>  <span class="c1"># 字典 dict ：键值对  ：R: 命名列表</span>
+<span class="n">s</span>  <span class="o">=</span> <span class="p">{</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">}</span>               <span class="c1"># 集合 set   ：无序去重  ：R: unique()</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"list :"</span><span class="p">,</span> <span class="n">xs</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"tuple:"</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"dict :"</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"set  :"</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">" &lt;- 5只出现一次！"</span><span class="p">)</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>list : [3, 5, 7] list
+tuple: (3, 'EGFR') tuple
+dict : {'gene': 'EGFR', 'expr': 8.5} dict
+set  : {3, 5, 7} set  &lt;- 5只出现一次！
+</pre>
 </div>
 </div>
 </div>
@@ -7952,12 +8021,12 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7e7df148">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7e7df148">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── ⚡ 0-based 索引演示 ──────────────────────────────────────────────────</span>
@@ -7975,19 +8044,51 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d15a0b1b">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>expr[0]  = 8.5   &lt;- 第1个元素！ R: expr[1]
+expr[1:3]= [2.1, 9.7]   &lt;- 含头不含尾 R: expr[2:3]
+expr[-1] = 4.3   &lt;- 倒数第1个
+追加后    : [8.5, 2.1, 9.7, 4.3, 6.0]  len = 5
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d15a0b1b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── ⏸ 故意留错：索引越界 ──────────────────────────────────────────────────</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── ⏸ 故意留错：索引越界（try/except 捕获，读报错文本）───────────────────</span>
 <span class="c1"># R: expr[5] 返回 NA；Python: 直接报 IndexError</span>
 <span class="n">expr</span> <span class="o">=</span> <span class="p">[</span><span class="mf">8.5</span><span class="p">,</span> <span class="mf">2.1</span><span class="p">,</span> <span class="mf">9.7</span><span class="p">,</span> <span class="mf">4.3</span><span class="p">]</span>
-<span class="n">expr</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">expr</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+<span class="k">except</span> <span class="ne">IndexError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'IndexError: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>IndexError: list index out of range
+</pre>
 </div>
 </div>
 </div>
@@ -8003,12 +8104,12 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6bc140ef">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6bc140ef">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 字典操作 ─────────────────────────────────────────────────────────────</span>
@@ -8020,9 +8121,28 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 <span class="nb">print</span><span class="p">(</span><span class="s2">"新增后所有键  :"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">patient</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"所有值        :"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">patient</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
 
-<span class="c1"># ⏸ 故意留错：取不存在的键（R: 返回NULL；Python: KeyError）</span>
-<span class="n">patient</span><span class="p">[</span><span class="s2">"smoking"</span><span class="p">]</span>
+<span class="c1"># ⏸ 故意留错：取不存在的键（R: 返回NULL；Python: KeyError — try/except 捕获）</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">patient</span><span class="p">[</span><span class="s2">"smoking"</span><span class="p">]</span>
+<span class="k">except</span> <span class="ne">KeyError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'KeyError: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>按键取值      : 61
+新增后所有键  : ['id', 'age', 'stage', 'sex']
+所有值        : ['LC001', 61, 'IIIB', 'M']
+KeyError: 'smoking'
+</pre>
 </div>
 </div>
 </div>
@@ -8038,12 +8158,12 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=13d0bed8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=13d0bed8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── if / elif / else ─────────────────────────────────────────────────────</span>
@@ -8063,39 +8183,87 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6d21f740">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>高表达
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6d21f740">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── for 循环 ─────────────────────────────────────────────────────────────</span>
 <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"EGFR"</span><span class="p">,</span> <span class="s2">"ALK"</span><span class="p">,</span> <span class="s2">"KRAS"</span><span class="p">]:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"基因:"</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span>
 
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>        <span class="c1"># 0, 1, 2 —— 还是从0开始</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>        <span class="c1"># 0, 1, 2：还是从0开始</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=aa4dadae">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>基因: EGFR
+基因: ALK
+基因: KRAS
+0
+1
+2
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aa4dadae">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── ⏸ 故意留错：R用户的三大易错点 ──────────────────────────────────────────</span>
-<span class="c1"># 易错点1: 忘了冒号</span>
-<span class="n">x</span> <span class="o">=</span> <span class="mi">5</span>
-<span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">3</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"big"</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── ⏸ 故意留错：R用户的三大易错点（语法错误用 exec 捕获演示）──────────────</span>
+<span class="c1"># 易错点1: 忘了冒号 — 语法错误发生在编译期，cell 内 try/except 包不住，用 exec 演示</span>
+<span class="n">bad_code</span> <span class="o">=</span> <span class="s1">'''x = 5</span>
+<span class="s1">if x &gt; 3</span>
+<span class="s1">    print("big")'''</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">exec</span><span class="p">(</span><span class="n">bad_code</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">SyntaxError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'SyntaxError: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>SyntaxError: expected ':' (&lt;string&gt;, line 2)
+</pre>
 </div>
 </div>
 </div>
@@ -8107,16 +8275,16 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Slide-16-%C2%B7-%E5%87%BD%E6%95%B0%E5%AE%9A%E4%B9%89%EF%BC%9AGC%E5%90%AB%E9%87%8F%E6%A1%88%E4%BE%8B">Slide 16 · 函数定义：GC含量案例<a class="anchor-link" href="#Slide-16-%C2%B7-%E5%87%BD%E6%95%B0%E5%AE%9A%E4%B9%89%EF%BC%9AGC%E5%90%AB%E9%87%8F%E6%A1%88%E4%BE%8B">¶</a></h2><p>这个函数在<strong>12月实验课</strong>和**第15讲（序列绘图）**还会用到——函数是复用单元。</p>
+<h2 id="Slide-16-%C2%B7-%E5%87%BD%E6%95%B0%E5%AE%9A%E4%B9%89%EF%BC%9AGC%E5%90%AB%E9%87%8F%E6%A1%88%E4%BE%8B">Slide 16 · 函数定义：GC含量案例<a class="anchor-link" href="#Slide-16-%C2%B7-%E5%87%BD%E6%95%B0%E5%AE%9A%E4%B9%89%EF%BC%9AGC%E5%90%AB%E9%87%8F%E6%A1%88%E4%BE%8B">¶</a></h2><p>这个函数在<strong>12月实验课</strong>和**第15讲（序列绘图）**还会用到，函数是复用单元。</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d59016a0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d59016a0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 函数：def + docstring + 默认参数 ────────────────────────────────────</span>
@@ -8137,6 +8305,21 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>44.4
+44.4
+44.444
+</pre>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9527f1fb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8148,12 +8331,12 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e9651953">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e9651953">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 列表推导式 vs R sapply ──────────────────────────────────────────────</span>
@@ -8165,8 +8348,22 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 <span class="n">result2</span> <span class="o">=</span> <span class="p">[</span><span class="n">gc_content</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"ATGC"</span><span class="p">,</span> <span class="s2">"GGCC"</span><span class="p">,</span> <span class="s2">"AAAA"</span><span class="p">]</span> <span class="k">if</span> <span class="s2">"G"</span> <span class="ow">in</span> <span class="n">s</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result2</span><span class="p">)</span>  <span class="c1"># AAAA 被过滤掉</span>
 
-<span class="c1"># 铺垫：NumPy 才是真正的向量化 —— 下一讲介绍（快100倍）</span>
+<span class="c1"># 铺垫：NumPy 才是真正的向量化：下一讲介绍（快100倍）</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>[50.0, 100.0]
+[50.0, 100.0]
+</pre>
 </div>
 </div>
 </div>
@@ -8183,17 +8380,29 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=68e1d793">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=68e1d793">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>    <span class="c1"># 行业惯例别名，如同 library(tidyverse)</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">__version__</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[13]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>'3.1.1'</pre>
 </div>
 </div>
 </div>
@@ -8209,12 +8418,12 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cd4d5a06">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cd4d5a06">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── Series = 值 + 标签索引 ──────────────────────────────────────────────</span>
@@ -8231,6 +8440,27 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>EGFR    8.5
+ALK     2.1
+KRAS    9.7
+dtype: float64
+
+按标签取  s['EGFR'] = 8.5    &lt;- 像字典！
+按位置取  s.iloc[0] = 8.5
+值数组     [8.5 2.1 9.7]
+均值       6.766666666666666
+</pre>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5c3f87ad">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8242,12 +8472,12 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=708fa0e4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=708fa0e4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 手工构造 DataFrame ───────────────────────────────────────────────────</span>
@@ -8268,6 +8498,30 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>  patient_id  age stage
+0      LC001   61  IIIB
+1      LC002   55    II
+2      LC003   68    IV
+
+shape  : (3, 3)    &lt;- R: dim(df)
+columns: ['patient_id', 'age', 'stage'] &lt;- R: colnames(df)
+dtypes :
+patient_id      str
+age           int64
+stage           str
+dtype: object
+</pre>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=89186ae1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8275,7 +8529,7 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Slide-24-%C2%B7-%E6%9F%A5%E7%9C%8B%E6%95%B0%E6%8D%AE%E5%9B%9B%E4%BB%B6%E5%A5%97%EF%BC%88%E5%BF%85%E6%8E%8C%E6%8F%A1%EF%BC%89">Slide 24 · 查看数据四件套（必掌握）<a class="anchor-link" href="#Slide-24-%C2%B7-%E6%9F%A5%E7%9C%8B%E6%95%B0%E6%8D%AE%E5%9B%9B%E4%BB%B6%E5%A5%97%EF%BC%88%E5%BF%85%E6%8E%8C%E6%8F%A1%EF%BC%89">¶</a></h2><table>
+<h2 id="Slide-25-%C2%B7-%E6%9F%A5%E7%9C%8B%E6%95%B0%E6%8D%AE%E5%9B%9B%E4%BB%B6%E5%A5%97%EF%BC%88%E5%BF%85%E6%8E%8C%E6%8F%A1%EF%BC%89">Slide 25 · 查看数据四件套（必掌握）<a class="anchor-link" href="#Slide-25-%C2%B7-%E6%9F%A5%E7%9C%8B%E6%95%B0%E6%8D%AE%E5%9B%9B%E4%BB%B6%E5%A5%97%EF%BC%88%E5%BF%85%E6%8E%8C%E6%8F%A1%EF%BC%89">¶</a></h2><table>
 <thead>
 <tr>
 <th>Python</th>
@@ -8304,12 +8558,12 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=dada9087">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dada9087">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 先读入真实数据，后面所有演示都用它 ──────────────────────────────────</span>
@@ -8328,12 +8582,123 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=449165cf">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>shape: (30, 9)
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[16]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>patient_id</th>
+<th>age</th>
+<th>sex</th>
+<th>smoking</th>
+<th>stage</th>
+<th>egfr_expr</th>
+<th>pd_l1_tps</th>
+<th>survival_months</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>LC001</td>
+<td>61</td>
+<td>M</td>
+<td>yes</td>
+<td>IIIB</td>
+<td>8.52</td>
+<td>45.0</td>
+<td>18.3</td>
+<td>1</td>
+</tr>
+<tr>
+<th>1</th>
+<td>LC002</td>
+<td>55</td>
+<td>F</td>
+<td>no</td>
+<td>II</td>
+<td>2.14</td>
+<td>5.0</td>
+<td>41.2</td>
+<td>0</td>
+</tr>
+<tr>
+<th>2</th>
+<td>LC003</td>
+<td>68</td>
+<td>M</td>
+<td>yes</td>
+<td>IV</td>
+<td>9.71</td>
+<td>80.0</td>
+<td>7.6</td>
+<td>1</td>
+</tr>
+<tr>
+<th>3</th>
+<td>LC004</td>
+<td>72</td>
+<td>M</td>
+<td>yes</td>
+<td>IIIA</td>
+<td>7.88</td>
+<td>35.0</td>
+<td>24.9</td>
+<td>1</td>
+</tr>
+<tr>
+<th>4</th>
+<td>LC005</td>
+<td>49</td>
+<td>F</td>
+<td>no</td>
+<td>I</td>
+<td>3.02</td>
+<td>1.0</td>
+<td>55.8</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=449165cf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 四件套现场演示 ───────────────────────────────────────────────────────</span>
@@ -8345,18 +8710,151 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5cb7a8a6">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>=== df.info() ≈ str(df) ===
+&lt;class 'pandas.DataFrame'&gt;
+RangeIndex: 30 entries, 0 to 29
+Data columns (total 9 columns):
+ #   Column           Non-Null Count  Dtype  
+---  ------           --------------  -----  
+ 0   patient_id       30 non-null     str    
+ 1   age              30 non-null     int64  
+ 2   sex              30 non-null     str    
+ 3   smoking          30 non-null     str    
+ 4   stage            30 non-null     str    
+ 5   egfr_expr        29 non-null     float64
+ 6   pd_l1_tps        29 non-null     float64
+ 7   survival_months  29 non-null     float64
+ 8   status           30 non-null     int64  
+dtypes: float64(3), int64(2), str(4)
+memory usage: 2.2 KB
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5cb7a8a6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ⚡ 互动：describe() 里 count 为什么有的是30有的是29？</span>
-<span class="c1"># 引出：缺失值 —— 模块五详解</span>
+<span class="c1"># 引出：缺失值：模块五详解</span>
 <span class="n">df</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[18]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>age</th>
+<th>egfr_expr</th>
+<th>pd_l1_tps</th>
+<th>survival_months</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>count</th>
+<td>30.000000</td>
+<td>29.000000</td>
+<td>29.000000</td>
+<td>29.000000</td>
+<td>30.000000</td>
+</tr>
+<tr>
+<th>mean</th>
+<td>62.533333</td>
+<td>6.662414</td>
+<td>41.758621</td>
+<td>25.520690</td>
+<td>0.566667</td>
+</tr>
+<tr>
+<th>std</th>
+<td>9.235364</td>
+<td>2.702551</td>
+<td>30.852941</td>
+<td>18.610181</td>
+<td>0.504007</td>
+</tr>
+<tr>
+<th>min</th>
+<td>46.000000</td>
+<td>2.140000</td>
+<td>1.000000</td>
+<td>2.900000</td>
+<td>0.000000</td>
+</tr>
+<tr>
+<th>25%</th>
+<td>55.250000</td>
+<td>4.370000</td>
+<td>12.000000</td>
+<td>8.100000</td>
+<td>0.000000</td>
+</tr>
+<tr>
+<th>50%</th>
+<td>62.500000</td>
+<td>6.920000</td>
+<td>40.000000</td>
+<td>20.700000</td>
+<td>1.000000</td>
+</tr>
+<tr>
+<th>75%</th>
+<td>69.750000</td>
+<td>8.970000</td>
+<td>70.000000</td>
+<td>41.200000</td>
+<td>1.000000</td>
+</tr>
+<tr>
+<th>max</th>
+<td>78.000000</td>
+<td>11.270000</td>
+<td>90.000000</td>
+<td>60.100000</td>
+<td>1.000000</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 </div>
@@ -8373,12 +8871,12 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=dde688fa">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dde688fa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── read_csv 关键参数 ────────────────────────────────────────────────────</span>
@@ -8397,6 +8895,36 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>,patient_id,age,sex,smoking,stage,egfr_expr,pd_l1_tps,survival_months,status
+0,LC001,61,M,yes,IIIB,8.52,45.0,18.3,1
+1,LC002,55,F,no,II,2.14,5.0,41.2,0
+2,LC003,68,M,yes,IV,9.71,80.0,7.6,1
+
+---
+patient_id,age,sex,smoking,stage,egfr_expr,pd_l1_tps,survival_months,status
+LC001,61,M,yes,IIIB,8.52,45.0,18.3,1
+LC002,55,F,no,II,2.14,5.0,41.2,0
+LC003,68,M,yes,IV,9.71,80.0,7.6,1
+LC004,72,M,yes,IIIA,7.88,35.0,24.9,1
+LC005,49,F,no,I,3.02,1.0,55.8,0
+LC006,63,M,yes,IV,10.15,90.0,4.2,1
+LC007,58,F,no,II,4.37,10.0,38.5,0
+LC008,66,M,yes,IIIB,6.92,50.0,15.1,1
+LC009,71,M,yes,IV,11.03,75.0,5.9,1
+LC010,54,F,yes,II,5.28,20.0,44.7,0
+
+</pre>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=de543c85">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8409,12 +8937,12 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d9179eec">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d9179eec">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 选择列：单层 vs 双层括号 ────────────────────────────────────────────</span>
@@ -8428,12 +8956,88 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f975b795">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Series  &lt;- 单层括号: Series
+DataFrame &lt;- 双层括号: DataFrame
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[20]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>patient_id</th>
+<th>age</th>
+<th>stage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>LC001</td>
+<td>61</td>
+<td>IIIB</td>
+</tr>
+<tr>
+<th>1</th>
+<td>LC002</td>
+<td>55</td>
+<td>II</td>
+</tr>
+<tr>
+<th>2</th>
+<td>LC003</td>
+<td>68</td>
+<td>IV</td>
+</tr>
+<tr>
+<th>3</th>
+<td>LC004</td>
+<td>72</td>
+<td>IIIA</td>
+</tr>
+<tr>
+<th>4</th>
+<td>LC005</td>
+<td>49</td>
+<td>I</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f975b795">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── iloc（位置）vs loc（标签） ────────────────────────────────────────────</span>
@@ -8446,6 +9050,105 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>iloc[0] -&gt; 第1行(按位置):
+patient_id         LC001
+age                   61
+sex                    M
+smoking              yes
+stage               IIIB
+egfr_expr           8.52
+pd_l1_tps           45.0
+survival_months     18.3
+status                 1
+Name: 0, dtype: object
+
+iloc[0:3] -&gt; 前3行:
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[21]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>patient_id</th>
+<th>age</th>
+<th>sex</th>
+<th>smoking</th>
+<th>stage</th>
+<th>egfr_expr</th>
+<th>pd_l1_tps</th>
+<th>survival_months</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>LC001</td>
+<td>61</td>
+<td>M</td>
+<td>yes</td>
+<td>IIIB</td>
+<td>8.52</td>
+<td>45.0</td>
+<td>18.3</td>
+<td>1</td>
+</tr>
+<tr>
+<th>1</th>
+<td>LC002</td>
+<td>55</td>
+<td>F</td>
+<td>no</td>
+<td>II</td>
+<td>2.14</td>
+<td>5.0</td>
+<td>41.2</td>
+<td>0</td>
+</tr>
+<tr>
+<th>2</th>
+<td>LC003</td>
+<td>68</td>
+<td>M</td>
+<td>yes</td>
+<td>IV</td>
+<td>9.71</td>
+<td>80.0</td>
+<td>7.6</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7ce446a1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8453,16 +9156,16 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Slide-29-%C2%B7-%E5%B8%83%E5%B0%94%E7%B4%A2%E5%BC%95%EF%BC%9A%E6%9D%A1%E4%BB%B6%E7%AD%9B%E9%80%89%EF%BC%88%E9%87%8D%E7%82%B9+%E9%9A%BE%E7%82%B9%EF%BC%89">Slide 29 · 布尔索引：条件筛选（重点+难点）<a class="anchor-link" href="#Slide-29-%C2%B7-%E5%B8%83%E5%B0%94%E7%B4%A2%E5%BC%95%EF%BC%9A%E6%9D%A1%E4%BB%B6%E7%AD%9B%E9%80%89%EF%BC%88%E9%87%8D%E7%82%B9+%E9%9A%BE%E7%82%B9%EF%BC%89">¶</a></h2>
+<h2 id="Slide-34-35-%C2%B7-%E5%B8%83%E5%B0%94%E7%B4%A2%E5%BC%95%EF%BC%9A%E5%8D%95%E6%9D%A1%E4%BB%B6-%E2%86%92-%E5%A4%9A%E6%9D%A1%E4%BB%B6%E7%AD%9B%E9%80%89">Slide 34-35 · 布尔索引：单条件 → 多条件筛选<a class="anchor-link" href="#Slide-34-35-%C2%B7-%E5%B8%83%E5%B0%94%E7%B4%A2%E5%BC%95%EF%BC%9A%E5%8D%95%E6%9D%A1%E4%BB%B6-%E2%86%92-%E5%A4%9A%E6%9D%A1%E4%BB%B6%E7%AD%9B%E9%80%89">¶</a></h2>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6938789b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6938789b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 单条件 ──────────────────────────────────────────────────────────────</span>
@@ -8473,12 +9176,260 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=14b19af3">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[22]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>patient_id</th>
+<th>age</th>
+<th>sex</th>
+<th>smoking</th>
+<th>stage</th>
+<th>egfr_expr</th>
+<th>pd_l1_tps</th>
+<th>survival_months</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>LC001</td>
+<td>61</td>
+<td>M</td>
+<td>yes</td>
+<td>IIIB</td>
+<td>8.52</td>
+<td>45.0</td>
+<td>18.3</td>
+<td>1</td>
+</tr>
+<tr>
+<th>2</th>
+<td>LC003</td>
+<td>68</td>
+<td>M</td>
+<td>yes</td>
+<td>IV</td>
+<td>9.71</td>
+<td>80.0</td>
+<td>7.6</td>
+<td>1</td>
+</tr>
+<tr>
+<th>3</th>
+<td>LC004</td>
+<td>72</td>
+<td>M</td>
+<td>yes</td>
+<td>IIIA</td>
+<td>7.88</td>
+<td>35.0</td>
+<td>24.9</td>
+<td>1</td>
+</tr>
+<tr>
+<th>5</th>
+<td>LC006</td>
+<td>63</td>
+<td>M</td>
+<td>yes</td>
+<td>IV</td>
+<td>10.15</td>
+<td>90.0</td>
+<td>4.2</td>
+<td>1</td>
+</tr>
+<tr>
+<th>7</th>
+<td>LC008</td>
+<td>66</td>
+<td>M</td>
+<td>yes</td>
+<td>IIIB</td>
+<td>6.92</td>
+<td>50.0</td>
+<td>15.1</td>
+<td>1</td>
+</tr>
+<tr>
+<th>8</th>
+<td>LC009</td>
+<td>71</td>
+<td>M</td>
+<td>yes</td>
+<td>IV</td>
+<td>11.03</td>
+<td>75.0</td>
+<td>5.9</td>
+<td>1</td>
+</tr>
+<tr>
+<th>10</th>
+<td>LC011</td>
+<td>77</td>
+<td>M</td>
+<td>yes</td>
+<td>IIIB</td>
+<td>7.45</td>
+<td>60.0</td>
+<td>12.4</td>
+<td>1</td>
+</tr>
+<tr>
+<th>12</th>
+<td>LC013</td>
+<td>69</td>
+<td>M</td>
+<td>yes</td>
+<td>IV</td>
+<td>9.14</td>
+<td>85.0</td>
+<td>3.8</td>
+<td>1</td>
+</tr>
+<tr>
+<th>14</th>
+<td>LC015</td>
+<td>74</td>
+<td>M</td>
+<td>yes</td>
+<td>IV</td>
+<td>8.97</td>
+<td>70.0</td>
+<td>9.3</td>
+<td>1</td>
+</tr>
+<tr>
+<th>16</th>
+<td>LC017</td>
+<td>65</td>
+<td>M</td>
+<td>yes</td>
+<td>IIIB</td>
+<td>7.19</td>
+<td>40.0</td>
+<td>20.7</td>
+<td>1</td>
+</tr>
+<tr>
+<th>18</th>
+<td>LC019</td>
+<td>78</td>
+<td>M</td>
+<td>yes</td>
+<td>IV</td>
+<td>NaN</td>
+<td>65.0</td>
+<td>6.4</td>
+<td>1</td>
+</tr>
+<tr>
+<th>20</th>
+<td>LC021</td>
+<td>67</td>
+<td>M</td>
+<td>yes</td>
+<td>IV</td>
+<td>10.44</td>
+<td>88.0</td>
+<td>2.9</td>
+<td>1</td>
+</tr>
+<tr>
+<th>22</th>
+<td>LC023</td>
+<td>73</td>
+<td>M</td>
+<td>yes</td>
+<td>IIIB</td>
+<td>8.05</td>
+<td>55.0</td>
+<td>16.8</td>
+<td>1</td>
+</tr>
+<tr>
+<th>24</th>
+<td>LC025</td>
+<td>70</td>
+<td>M</td>
+<td>yes</td>
+<td>IV</td>
+<td>9.58</td>
+<td>78.0</td>
+<td>8.1</td>
+<td>1</td>
+</tr>
+<tr>
+<th>26</th>
+<td>LC027</td>
+<td>75</td>
+<td>M</td>
+<td>yes</td>
+<td>IIIB</td>
+<td>7.66</td>
+<td>58.0</td>
+<td>13.6</td>
+<td>1</td>
+</tr>
+<tr>
+<th>27</th>
+<td>LC028</td>
+<td>62</td>
+<td>F</td>
+<td>no</td>
+<td>IIIA</td>
+<td>5.02</td>
+<td>NaN</td>
+<td>26.3</td>
+<td>1</td>
+</tr>
+<tr>
+<th>28</th>
+<td>LC029</td>
+<td>68</td>
+<td>M</td>
+<td>yes</td>
+<td>IV</td>
+<td>11.27</td>
+<td>82.0</td>
+<td>4.7</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=14b19af3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 多条件：括号！ &amp; 和 |（不是 &amp;&amp; ||）──────────────────────────────────</span>
@@ -8490,20 +9441,178 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f3d45b50">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>年龄&gt;60 且 吸烟: 16 人
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[23]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>patient_id</th>
+<th>age</th>
+<th>smoking</th>
+<th>stage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>LC001</td>
+<td>61</td>
+<td>yes</td>
+<td>IIIB</td>
+</tr>
+<tr>
+<th>2</th>
+<td>LC003</td>
+<td>68</td>
+<td>yes</td>
+<td>IV</td>
+</tr>
+<tr>
+<th>3</th>
+<td>LC004</td>
+<td>72</td>
+<td>yes</td>
+<td>IIIA</td>
+</tr>
+<tr>
+<th>5</th>
+<td>LC006</td>
+<td>63</td>
+<td>yes</td>
+<td>IV</td>
+</tr>
+<tr>
+<th>7</th>
+<td>LC008</td>
+<td>66</td>
+<td>yes</td>
+<td>IIIB</td>
+</tr>
+<tr>
+<th>8</th>
+<td>LC009</td>
+<td>71</td>
+<td>yes</td>
+<td>IV</td>
+</tr>
+<tr>
+<th>10</th>
+<td>LC011</td>
+<td>77</td>
+<td>yes</td>
+<td>IIIB</td>
+</tr>
+<tr>
+<th>12</th>
+<td>LC013</td>
+<td>69</td>
+<td>yes</td>
+<td>IV</td>
+</tr>
+<tr>
+<th>14</th>
+<td>LC015</td>
+<td>74</td>
+<td>yes</td>
+<td>IV</td>
+</tr>
+<tr>
+<th>16</th>
+<td>LC017</td>
+<td>65</td>
+<td>yes</td>
+<td>IIIB</td>
+</tr>
+<tr>
+<th>18</th>
+<td>LC019</td>
+<td>78</td>
+<td>yes</td>
+<td>IV</td>
+</tr>
+<tr>
+<th>20</th>
+<td>LC021</td>
+<td>67</td>
+<td>yes</td>
+<td>IV</td>
+</tr>
+<tr>
+<th>22</th>
+<td>LC023</td>
+<td>73</td>
+<td>yes</td>
+<td>IIIB</td>
+</tr>
+<tr>
+<th>24</th>
+<td>LC025</td>
+<td>70</td>
+<td>yes</td>
+<td>IV</td>
+</tr>
+<tr>
+<th>26</th>
+<td>LC027</td>
+<td>75</td>
+<td>yes</td>
+<td>IIIB</td>
+</tr>
+<tr>
+<th>28</th>
+<td>LC029</td>
+<td>68</td>
+<td>yes</td>
+<td>IV</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f3d45b50">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── ⚠️ 故意写错：忘括号 —— 比报错更危险的是不报错！ ────────────────────</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── ⚠️ 故意写错：忘括号：比报错更危险的是不报错！ ────────────────────</span>
 <span class="c1"># &amp; 的优先级高于比较：实际执行的是 df["age"] &gt; (60 &amp; (df["smoking"] == "yes"))</span>
-<span class="c1"># 60 &amp; 布尔列 → 全变 0，于是 df["age"] &gt; 0 恒真 —— 整表误筛且不报错</span>
+<span class="c1"># 60 &amp; 布尔列 → 全变 0，于是 df["age"] &gt; 0 恒真：整表误筛且不报错</span>
 <span class="n">wrong</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">60</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"smoking"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"yes"</span><span class="p">)]</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"忘括号的结果: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">wrong</span><span class="p">)</span><span class="si">}</span><span class="s2"> 人   &lt;- 全部30人都回来了，明显不对！"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"字符串条件忘括号直接 TypeError；数值/布尔列则静默误筛 —— 更要警惕"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"字符串条件忘括号直接 TypeError；数值/布尔列则静默误筛：更要警惕"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">正确写法（每个条件必须加括号）:"</span><span class="p">)</span>
 <span class="n">right</span> <span class="o">=</span> <span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">60</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"smoking"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"yes"</span><span class="p">)]</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"正确的结果  : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">right</span><span class="p">)</span><span class="si">}</span><span class="s2"> 人"</span><span class="p">)</span>
@@ -8512,12 +9621,29 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=366247a3">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>忘括号的结果: 30 人   &lt;- 全部30人都回来了，明显不对！
+字符串条件忘括号直接 TypeError；数值/布尔列则静默误筛：更要警惕
+
+正确写法（每个条件必须加括号）:
+正确的结果  : 16 人
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=366247a3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 字符串筛选 + query() 写法 ────────────────────────────────────────────</span>
@@ -8531,6 +9657,118 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>以LC0开头的编号:
+30 人
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[25]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>patient_id</th>
+<th>age</th>
+<th>sex</th>
+<th>smoking</th>
+<th>stage</th>
+<th>egfr_expr</th>
+<th>pd_l1_tps</th>
+<th>survival_months</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>LC001</td>
+<td>61</td>
+<td>M</td>
+<td>yes</td>
+<td>IIIB</td>
+<td>8.52</td>
+<td>45.0</td>
+<td>18.3</td>
+<td>1</td>
+</tr>
+<tr>
+<th>2</th>
+<td>LC003</td>
+<td>68</td>
+<td>M</td>
+<td>yes</td>
+<td>IV</td>
+<td>9.71</td>
+<td>80.0</td>
+<td>7.6</td>
+<td>1</td>
+</tr>
+<tr>
+<th>3</th>
+<td>LC004</td>
+<td>72</td>
+<td>M</td>
+<td>yes</td>
+<td>IIIA</td>
+<td>7.88</td>
+<td>35.0</td>
+<td>24.9</td>
+<td>1</td>
+</tr>
+<tr>
+<th>5</th>
+<td>LC006</td>
+<td>63</td>
+<td>M</td>
+<td>yes</td>
+<td>IV</td>
+<td>10.15</td>
+<td>90.0</td>
+<td>4.2</td>
+<td>1</td>
+</tr>
+<tr>
+<th>7</th>
+<td>LC008</td>
+<td>66</td>
+<td>M</td>
+<td>yes</td>
+<td>IIIB</td>
+<td>6.92</td>
+<td>50.0</td>
+<td>15.1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2e2ca1c2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8538,18 +9776,18 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Slide-30-%C2%B7-%E7%BC%BA%E5%A4%B1%E5%80%BC%E5%A4%84%E7%90%86">Slide 30 · 缺失值处理<a class="anchor-link" href="#Slide-30-%C2%B7-%E7%BC%BA%E5%A4%B1%E5%80%BC%E5%A4%84%E7%90%86">¶</a></h2><blockquote>
-<p>💬 <strong>思政点</strong>：删除/填补前，先记录行数并说明理由——以透明、可追溯的方式报告数据排除标准。</p>
+<h2 id="Slide-36-37-%C2%B7-%E7%BC%BA%E5%A4%B1%E5%80%BC%EF%BC%9A%E5%85%88%E6%9F%A5%E6%B8%85%E6%A5%9A-%E2%86%92-%E5%88%A0%E9%99%A4%E6%88%96%E5%A1%AB%E8%A1%A5">Slide 36-37 · 缺失值：先查清楚 → 删除或填补<a class="anchor-link" href="#Slide-36-37-%C2%B7-%E7%BC%BA%E5%A4%B1%E5%80%BC%EF%BC%9A%E5%85%88%E6%9F%A5%E6%B8%85%E6%A5%9A-%E2%86%92-%E5%88%A0%E9%99%A4%E6%88%96%E5%A1%AB%E8%A1%A5">¶</a></h2><blockquote>
+<p>💬 <strong>思政点</strong>：删除/填补前，先记录行数并说明理由：以透明、可追溯的方式报告数据排除标准。</p>
 </blockquote>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1844a281">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1844a281">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 缺失值三连 ───────────────────────────────────────────────────────────</span>
@@ -8565,12 +9803,41 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=56f14658">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>每列缺失数:
+patient_id         0
+age                0
+sex                0
+smoking            0
+stage              0
+egfr_expr          1
+pd_l1_tps          1
+survival_months    1
+status             0
+dtype: int64
+
+含缺失的患者:
+   patient_id  egfr_expr  pd_l1_tps  survival_months
+15      LC016       5.71       25.0              NaN
+18      LC019        NaN       65.0              6.4
+27      LC028       5.02        NaN             26.3
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=56f14658">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 删除 vs 填补 ─────────────────────────────────────────────────────────</span>
@@ -8588,6 +9855,24 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>原始行数        : 30
+dropna后        : 29 &lt;- R: df[!is.na(df$egfr_expr),]
+
+egfr_expr 中位数 = 6.92
+填补前均值 = 6.66
+填补后均值 = 6.67   &lt;- 作业Q3答案
+</pre>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=649bf65d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8595,16 +9880,16 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Slide-31-%C2%B7-%E5%A2%9E%E3%80%81%E5%88%A0%E3%80%81%E6%94%B9%E5%88%97">Slide 31 · 增、删、改列<a class="anchor-link" href="#Slide-31-%C2%B7-%E5%A2%9E%E3%80%81%E5%88%A0%E3%80%81%E6%94%B9%E5%88%97">¶</a></h2>
+<h2 id="Slide-38-%C2%B7-%E5%A2%9E%E3%80%81%E5%88%A0%E3%80%81%E6%94%B9%E5%88%97">Slide 38 · 增、删、改列<a class="anchor-link" href="#Slide-38-%C2%B7-%E5%A2%9E%E3%80%81%E5%88%A0%E3%80%81%E6%94%B9%E5%88%97">¶</a></h2>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7b263c70">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7b263c70">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── mutate / select / rename 在 Pandas 中的对应写法 ─────────────────────</span>
@@ -8630,6 +9915,27 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>age_group 分布:
+age_group
+&lt;50       4
+50-70    19
+&gt;70       7
+Name: count, dtype: int64
+
+删除status后的列: ['patient_id', 'age', 'sex', 'smoking', 'stage', 'egfr_expr', 'pd_l1_tps', 'survival_months', 'age_group']
+重命名后的列 : ['pid', 'age', 'sex', 'smoking', 'stage', 'egfr_expr', 'pd_l1_tps', 'survival_months', 'age_group']
+</pre>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0adbc92a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8642,21 +9948,70 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d4d25fb3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d4d25fb3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ── 小测3题的现场验证 ────────────────────────────────────────────────────</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Q1:"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s2">"age"</span><span class="p">,</span> <span class="s2">"stage"</span><span class="p">]])</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"&lt;- DataFrame"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Q2: 年龄&gt;60且吸烟:"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">60</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"smoking"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"yes"</span><span class="p">)][[</span><span class="s2">"patient_id"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">,</span> <span class="s2">"smoking"</span><span class="p">]])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Q3: df.iloc[0] 与 R 的 df[1,] 等价 —— 都取第一行，但Python从0数"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Q3: df.iloc[0] 与 R 的 df[1,] 等价，都取第一行，但Python从0数"</span><span class="p">)</span>
 <span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Q1: DataFrame &lt;- DataFrame
+
+Q2: 年龄&gt;60且吸烟:
+   patient_id  age smoking
+0       LC001   61     yes
+2       LC003   68     yes
+3       LC004   72     yes
+5       LC006   63     yes
+7       LC008   66     yes
+8       LC009   71     yes
+10      LC011   77     yes
+12      LC013   69     yes
+14      LC015   74     yes
+16      LC017   65     yes
+18      LC019   78     yes
+20      LC021   67     yes
+22      LC023   73     yes
+24      LC025   70     yes
+26      LC027   75     yes
+28      LC029   68     yes
+
+Q3: df.iloc[0] 与 R 的 df[1,] 等价，都取第一行，但Python从0数
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[29]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>patient_id         LC001
+age                   61
+sex                    M
+smoking              yes
+stage               IIIB
+egfr_expr           8.52
+pd_l1_tps           45.0
+survival_months     18.3
+status                 1
+Name: 0, dtype: object</pre>
 </div>
 </div>
 </div>
@@ -8682,7 +10037,7 @@ conda<span class="w"> </span>install<span class="w"> </span>pandas<span class="w
 <span class="w">  </span><span class="nf">mutate</span><span class="p">(</span><span class="n">log2_expr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">log2</span><span class="p">(</span><span class="n">egfr_expr</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">))</span>
 </pre></div>
 </li>
-<li><strong>延伸阅读（选做）</strong>：<a href="https://allendowney.github.io/ThinkPython/">Think Python 3e</a> 第9章 Lists 在 Colab 上跑一遍——下讲 Pandas 操作的基础</li>
+<li><strong>延伸阅读（选做）</strong>：<a href="https://allendowney.github.io/ThinkPython/">Think Python 3e</a> 第9章 Lists 在 Colab 上跑一遍，下讲 Pandas 操作的基础</li>
 </ol>
 <p><strong>教师参考答案</strong>见教案第十节，或运行 <code>demo_data/verify_dataset.py</code></p>
 <hr/>
