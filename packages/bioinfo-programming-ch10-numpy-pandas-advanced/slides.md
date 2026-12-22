@@ -63,7 +63,7 @@ hideFrame: true
 
 **Thinking**
 - 性能优势：能向量化就不写循环（写不出向量表达式才用 .map）
-- 数据合并先数行数 —— 以透明、可追溯的方式报告样本排除标准
+- 数据合并先数行数：以透明、可追溯的方式报告样本排除标准
 
 <!-- notes: 前测（举手调查）：第9讲作业3的%>%管道翻译一次跑通的？第5讲melt/dcast还记得的？R里scale()/Z-score公式还有印象的？根据举手情况决定 NumPy 模块节奏。口径：前8讲是base R（merge/aggregate/melt），dplyr五件套未讲过，不作为举手题。本讲结构：上半节NumPy速览（含性能实测小结）+apply·map/CoW；下半节merge→groupby→长宽转换→五步完整流程。数组创建、显式广播、transform等移到课后自学（第33页），课上只指地图。-->
 
@@ -123,11 +123,11 @@ chained = (lung[lung["age"] >= 60]
 
 <div class="hebmu-callout hebmu-callout-key mt-3">
 
-**方法链(method chaining)**：R 的 `%>%` ↔ Python 的 `.` —— 从本页起两种写法都算对，流程页统一用链写
+**方法链(method chaining)**：R 的 `%>%` ↔ Python 的 `.`：从本页起两种写法都算对，流程页统一用链写
 
 </div>
 
-<!-- notes: 先点评作业整体情况与典型错误（布尔忘括号、index=False），参考答案课后发希冀平台。呼应导入提问：%>%管道不在前8讲内（作业3附了读法提示），Python对应物是方法链——本页并排命名，notebook Slide 5 实测两种写法结果一致（True）。分步版里的 np.log2 在模块二正式介绍。-->
+<!-- notes: 先点评作业整体情况与典型错误（布尔忘括号、index=False），参考答案课后发希冀平台。呼应导入提问：%>%管道不在前8讲内（作业3附了读法提示），Python对应物是方法链：本页并排命名，notebook Slide 5 实测两种写法结果一致（True）。分步版里的 np.log2 在模块二正式介绍。-->
 
 ---
 layout: default
@@ -170,8 +170,8 @@ mean(counts)               # NameError：无此函数
 
 ```r
 counts <- c(8, 3, 17)
-counts * 2     # 16  6 34 —— 天生翻倍
-mean(counts)   # 9.333... —— 一行算均值
+counts * 2     # 16  6 34：天生翻倍
+mean(counts)   # 9.333...：一行算均值
 ```
 
 </div>
@@ -180,7 +180,7 @@ mean(counts)   # 9.333... —— 一行算均值
 
 <div class="hebmu-callout hebmu-callout-warning mt-3" v-click>
 
-Python 靠一个库追平 R：**NumPy** —— 科学计算的地基，Pandas/Matplotlib 都建在上面
+Python 靠一个库追平 R：**NumPy**：科学计算的地基，Pandas/Matplotlib 都建在上面
 
 </div>
 
@@ -209,7 +209,7 @@ arr = np.array([8, 3, 17]); arr * 2    # 整组一起算！
 counts = [8, 3, 17]; counts * 2        # ⚠️ 列表乘法 = 拼接
 
 tpm = np.array([120.0, 30.0, 480.0, 8.0])
-np.log2(tpm + 1)                       # 一行算全组 —— R: log2(tpm + 1)
+np.log2(tpm + 1)                       # 一行算全组：R: log2(tpm + 1)
 ```
 Output:
 
@@ -232,7 +232,7 @@ np.log2(tpm + 1) : [6.92 4.95 8.91 3.17]
 
 <div class="hebmu-callout hebmu-callout-key mt-3" v-click>
 
-一句话定位：**ndarray ≈ R 的原子向量** —— 要点：**整列一起算，不写 for**（数组怎么造、有哪些属性：课后自学）
+一句话定位：**ndarray ≈ R 的原子向量**：要点：**整列一起算，不写 for**（数组怎么造、有哪些属性：课后自学）
 
 </div>
 
@@ -277,7 +277,7 @@ Output:
 
 <div class="hebmu-callout hebmu-callout-check mt-2" v-click>
 
-向量化快约 **11 倍**。第9讲预告的"约快100倍"是**上限区间**：书里说 NumPy 一般快 10–100 倍——运算越接近纯数组乘法，倍数越逼近上限（书里 `arr * 2` 实测约150倍）
+向量化快约 **11 倍**。第9讲预告的"约快100倍"是**上限区间**：书里说 NumPy 一般快 10–100 倍，运算越接近纯数组乘法，倍数越逼近上限（书里 `arr * 2` 实测约150倍）
 
 </div>
 
@@ -287,7 +287,7 @@ Output:
 
 </div>
 
-<!-- notes: 课程思政点（大纲19条）：性能对比实验培养追求效率的科学意识。第一节"向量化问题"（R一行能算、Python列表不行）在此用计时小结；下一模块apply/map是它的另一面（写不出向量表达式时的出路）。课前用%%timeit跑好留截图，现场重跑一次。数字为2026-11-10教师机实测（notebook Slide 9，61.0ms vs 5.55ms），讲解时以现场输出为准。把第9讲"约100倍"预告与本页11倍的落差摆上桌面：倍数取决于运算本身与循环开销的占比，McKinney 书里 arr*2 对比实测约150倍——顺势引出书第4章开篇同款实验。-->
+<!-- notes: 课程思政点（大纲19条）：性能对比实验培养追求效率的科学意识。第一节"向量化问题"（R一行能算、Python列表不行）在此用计时小结；下一模块apply/map是它的另一面（写不出向量表达式时的出路）。课前用%%timeit跑好留截图，现场重跑一次。数字为2026-11-10教师机实测（notebook Slide 9，61.0ms vs 5.55ms），讲解时以现场输出为准。把第9讲"约100倍"预告与本页11倍的落差摆上桌面：倍数取决于运算本身与循环开销的占比，McKinney 书里 arr*2 对比实测约150倍，顺势引出书第4章开篇同款实验。-->
 
 ---
 layout: default
@@ -340,13 +340,13 @@ scale(x, center = TRUE, scale = TRUE)
 
 <div class="hebmu-callout hebmu-callout-check" v-click>
 
-z 范围实测 **−1.13 ~ 4.73** —— 第13讲热图就以这个矩阵作为输入
+z 范围实测 **−1.13 ~ 4.73**：第13讲热图就以这个矩阵作为输入
 
 </div>
 
 <div class="hebmu-callout hebmu-callout-key" v-click>
 
-**广播的 Pandas 形态**：`expr.mean()` 每列一个值（Series），减法自动**按列对齐铺开**到 28 行——不用手动变形（NumPy 里才需要 `[:, None]`，见课后自学）
+**广播的 Pandas 形态**：`expr.mean()` 每列一个值（Series），减法自动**按列对齐铺开**到 28 行：不用手动变形（NumPy 里才需要 `[:, None]`，见课后自学）
 
 </div>
 
@@ -593,7 +593,7 @@ Output:
 
 </div>
 
-<!-- notes: 上一页已亮LC003不对齐。强调默认是inner，多数研究设计应该用left。Output为notebook实测：先让学生预测四种how各剩几行，再点击morph验证。lung←expr left=30，其中LC003/LC027的EGFR为NaN——思政点：合并后纳入30例、2例无表达数据，论文方法学要写得出来。-->
+<!-- notes: 上一页已亮LC003不对齐。强调默认是inner，多数研究设计应该用left。Output为notebook实测：先让学生预测四种how各剩几行，再点击morph验证。lung←expr left=30，其中LC003/LC027的EGFR为NaN：思政点：合并后纳入30例、2例无表达数据，论文方法学要写得出来。-->
 
 ---
 layout: default
@@ -711,12 +711,15 @@ left, right = expr.iloc[:, :10], expr.iloc[:, 10:]  # 表达矩阵左右两半
 ```
 
 <style scoped>
+/* Brick paint (colors, borders, flex centering) comes from the theme's
+   hebmu-pd-* roles; this block keeps only concat's layout skeleton and
+   its dense 11px scale overrides. */
 .concat-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto auto auto;
-  gap: 0.2rem 1.1rem;
-  margin: 0.2rem 0 0.2rem;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 0.35rem 1.1rem;
+  margin: 0.25rem 0 0.3rem;
   align-items: stretch;
 }
 .concat-caption {
@@ -745,29 +748,6 @@ left, right = expr.iloc[:, :10], expr.iloc[:, 10:]  # 表达矩阵左右两半
   align-items: center;
   gap: 0.2rem;
 }
-.concat-arrow {
-  font-size: 1.25rem;
-  align-self: center;
-}
-.concat-tag {
-  font-size: 11px;
-  font-weight: 700;
-  margin-bottom: 0.08rem;
-  text-align: center;
-}
-.hebmu-pd-frame.is-2col { grid-template-columns: 1.9rem repeat(2, minmax(2.5rem, 1fr)); }
-.hebmu-pd-frame.is-4col { grid-template-columns: 1.9rem repeat(4, minmax(2.1rem, 1fr)); }
-.hebmu-pd-frame {
-  gap: 0.18rem 0.2rem;
-  font-size: 11px;
-  line-height: 1.1;
-}
-.hebmu-pd-idx, .hebmu-pd-head, .hebmu-pd-cell {
-  border-radius: 4px;
-  min-height: 1.35rem;
-  min-width: 0;
-  padding: 0 0.15rem;
-}
 .concat-code {
   min-width: 0;
 }
@@ -783,10 +763,26 @@ left, right = expr.iloc[:, :10], expr.iloc[:, 10:]  # 表达矩阵左右两半
   text-align: center;
 }
 .concat-scene {
-  margin: 0.1rem 0 0.15rem;
+  margin: 0.2rem 0 0.3rem;
   font-size: 14px;
   text-align: center;
 }
+.slidev-layout .hebmu-pd-frame {
+  gap: 0.18rem 0.2rem;
+  font-size: 11px;
+}
+.slidev-layout .hebmu-pd-frame.is-2col { grid-template-columns: 1.9rem repeat(2, minmax(2.5rem, 1fr)); }
+.slidev-layout .hebmu-pd-frame.is-4col { grid-template-columns: 1.9rem repeat(4, minmax(2.1rem, 1fr)); }
+.slidev-layout .hebmu-pd-idx,
+.slidev-layout .hebmu-pd-head,
+.slidev-layout .hebmu-pd-cell {
+  border-radius: 4px;
+  min-height: 1.35rem;
+  padding: 0 0.15rem;
+}
+.slidev-layout .hebmu-pd-idx { min-width: 0; }
+.slidev-layout .hebmu-pd-tag { font-size: 11px; margin-bottom: 0.08rem; }
+.slidev-layout .hebmu-pd-arrow { font-size: 1.25rem; }
 </style>
 
 <div class="concat-grid">
@@ -797,7 +793,7 @@ left, right = expr.iloc[:, :10], expr.iloc[:, 10:]  # 表达矩阵左右两半
 <div class="concat-flow">
   <div class="concat-stack">
     <div>
-      <div class="hebmu-pd-tag concat-tag">batch_a</div>
+      <div class="hebmu-pd-tag">batch_a</div>
       <div class="hebmu-pd-frame is-2col" aria-label="batch_a">
         <div></div><div class="hebmu-pd-head">id</div><div class="hebmu-pd-head">stage</div>
         <div class="hebmu-pd-idx">0</div><div class="hebmu-pd-cell">LC001</div><div class="hebmu-pd-cell">IIIB</div>
@@ -805,7 +801,7 @@ left, right = expr.iloc[:, :10], expr.iloc[:, 10:]  # 表达矩阵左右两半
       </div>
     </div>
     <div>
-      <div class="hebmu-pd-tag concat-tag">batch_b</div>
+      <div class="hebmu-pd-tag">batch_b</div>
       <div class="hebmu-pd-frame is-2col" aria-label="batch_b">
         <div></div><div class="hebmu-pd-head">id</div><div class="hebmu-pd-head">stage</div>
         <div class="hebmu-pd-idx">0</div><div class="hebmu-pd-cell">LC016</div><div class="hebmu-pd-cell">II</div>
@@ -813,9 +809,9 @@ left, right = expr.iloc[:, :10], expr.iloc[:, 10:]  # 表达矩阵左右两半
       </div>
     </div>
   </div>
-  <div class="hebmu-pd-arrow concat-arrow" aria-hidden="true">→</div>
+  <div class="hebmu-pd-arrow" aria-hidden="true">→</div>
   <div>
-    <div class="hebmu-pd-tag concat-tag">结果 4×2</div>
+    <div class="hebmu-pd-tag">结果 4×2</div>
     <div class="hebmu-pd-frame is-2col" aria-label="axis=0 result">
       <div></div><div class="hebmu-pd-head">id</div><div class="hebmu-pd-head">stage</div>
       <div class="hebmu-pd-idx">0</div><div class="hebmu-pd-cell">LC001</div><div class="hebmu-pd-cell">IIIB</div>
@@ -829,7 +825,7 @@ left, right = expr.iloc[:, :10], expr.iloc[:, 10:]  # 表达矩阵左右两半
 <div class="concat-flow">
   <div class="concat-row">
     <div>
-      <div class="hebmu-pd-tag concat-tag">left</div>
+      <div class="hebmu-pd-tag">left</div>
       <div class="hebmu-pd-frame is-2col" aria-label="left">
         <div></div><div class="hebmu-pd-head">EGFR</div><div class="hebmu-pd-head">KRAS</div>
         <div class="hebmu-pd-idx">0</div><div class="hebmu-pd-cell">118</div><div class="hebmu-pd-cell">4.8</div>
@@ -837,7 +833,7 @@ left, right = expr.iloc[:, :10], expr.iloc[:, 10:]  # 表达矩阵左右两半
       </div>
     </div>
     <div>
-      <div class="hebmu-pd-tag concat-tag">right</div>
+      <div class="hebmu-pd-tag">right</div>
       <div class="hebmu-pd-frame is-2col" aria-label="right">
         <div></div><div class="hebmu-pd-head">KEAP1</div><div class="hebmu-pd-head">ERBB2</div>
         <div class="hebmu-pd-idx">0</div><div class="hebmu-pd-cell">18</div><div class="hebmu-pd-cell">17</div>
@@ -845,9 +841,9 @@ left, right = expr.iloc[:, :10], expr.iloc[:, 10:]  # 表达矩阵左右两半
       </div>
     </div>
   </div>
-  <div class="hebmu-pd-arrow concat-arrow" aria-hidden="true">→</div>
+  <div class="hebmu-pd-arrow" aria-hidden="true">→</div>
   <div>
-    <div class="hebmu-pd-tag concat-tag">结果 2×4</div>
+    <div class="hebmu-pd-tag">结果 2×4</div>
     <div class="hebmu-pd-frame is-4col" aria-label="axis=1 result">
       <div></div><div class="hebmu-pd-head">EGFR</div><div class="hebmu-pd-head">KRAS</div><div class="hebmu-pd-head">KEAP1</div><div class="hebmu-pd-head">ERBB2</div>
       <div class="hebmu-pd-idx">0</div><div class="hebmu-pd-cell">118</div><div class="hebmu-pd-cell">4.8</div><div class="hebmu-pd-cell">18</div><div class="hebmu-pd-cell">17</div>
@@ -896,6 +892,8 @@ density: compact
 # reindex：按索引标签对齐
 
 <style scoped>
+/* Theme hebmu-pd roles carry the brick paint; rx keeps its step layout
+   and 14px scale. */
 .rx-step {
   display: flex;
   align-items: center;
@@ -903,29 +901,7 @@ density: compact
   gap: 0.55rem;
   margin: 0.1rem 0 0.2rem;
 }
-.rx-col { display: flex; flex-direction: column; align-items: center; }
-.rx-tag {
-  font-size: 14px;
-  margin-bottom: 0.1rem;
-  line-height: 1.2;
-}
-.rx-arrow {
-  font-size: 1.6rem;
-}
-.hebmu-pd-frame {
-  gap: 0.21rem 0.23rem;
-  font-size: 14px;
-  line-height: 1.1;
-}
-.hebmu-pd-frame.is-2col { grid-template-columns: 3.1rem minmax(4.2rem, 1fr); }
-.hebmu-pd-frame.is-3col { grid-template-columns: 2.2rem minmax(4.4rem, 1fr) minmax(3.4rem, 1fr); }
-.hebmu-pd-frame.is-ids { grid-template-columns: minmax(4.4rem, 1fr); }
-.hebmu-pd-idx, .hebmu-pd-head, .hebmu-pd-cell {
-  border-radius: 4px;
-  min-height: 1.7rem;
-  min-width: 0;
-  padding: 0 0.22rem;
-}
+.rx-stack { display: flex; flex-direction: column; align-items: center; }
 .rx-code {
   margin: 0.15rem 0 0.05rem;
 }
@@ -934,6 +910,23 @@ density: compact
   margin: 0;
   font-size: 12px;
 }
+.slidev-layout .hebmu-pd-frame {
+  gap: 0.21rem 0.23rem;
+  font-size: 14px;
+}
+.slidev-layout .hebmu-pd-frame.is-2col { grid-template-columns: 3.1rem minmax(4.2rem, 1fr); }
+.slidev-layout .hebmu-pd-frame.is-3col { grid-template-columns: 2.2rem minmax(4.4rem, 1fr) minmax(3.4rem, 1fr); }
+.slidev-layout .hebmu-pd-frame.is-ids { grid-template-columns: minmax(4.4rem, 1fr); }
+.slidev-layout .hebmu-pd-idx,
+.slidev-layout .hebmu-pd-head,
+.slidev-layout .hebmu-pd-cell {
+  border-radius: 4px;
+  min-height: 1.7rem;
+  padding: 0 0.22rem;
+}
+.slidev-layout .hebmu-pd-idx { min-width: 0; }
+.slidev-layout .hebmu-pd-tag { font-size: 14px; margin-bottom: 0.1rem; }
+.slidev-layout .hebmu-pd-arrow { font-size: 1.6rem; }
 </style>
 
 <!-- ① set_index：列 → 索引 -->
@@ -945,8 +938,8 @@ stage = lung.set_index("patient_id")["stage"]
 
 </div>
 <div class="rx-step">
-  <div class="rx-col">
-    <div class="hebmu-pd-tag rx-tag">lung（ID 还是列）</div>
+  <div class="rx-stack">
+    <div class="hebmu-pd-tag">lung（ID 还是列）</div>
     <div class="hebmu-pd-frame is-3col" aria-label="lung before set_index">
       <div></div><div class="hebmu-pd-head">patient_id</div><div class="hebmu-pd-head">stage</div>
       <div class="hebmu-pd-idx">0</div><div class="hebmu-pd-cell">LC001</div><div class="hebmu-pd-cell">IIIB</div>
@@ -954,9 +947,9 @@ stage = lung.set_index("patient_id")["stage"]
       <div class="hebmu-pd-idx">2</div><div class="hebmu-pd-cell">LC004</div><div class="hebmu-pd-cell">IIIA</div>
     </div>
   </div>
-  <div class="hebmu-pd-arrow rx-arrow" aria-hidden="true">→</div>
-  <div class="rx-col">
-    <div class="hebmu-pd-tag rx-tag">stage Series（ID 已是索引）</div>
+  <div class="hebmu-pd-arrow" aria-hidden="true">→</div>
+  <div class="rx-stack">
+    <div class="hebmu-pd-tag">stage Series（ID 已是索引）</div>
     <div class="hebmu-pd-frame is-2col" aria-label="stage series">
       <div class="hebmu-pd-head">index</div><div class="hebmu-pd-head">stage</div>
       <div class="hebmu-pd-idx">LC001</div><div class="hebmu-pd-cell">IIIB</div>
@@ -975,8 +968,8 @@ aligned = stage.reindex(expr_df["patient_id"])
 
 </div>
 <div class="rx-step">
-  <div class="rx-col">
-    <div class="hebmu-pd-tag rx-tag">stage</div>
+  <div class="rx-stack">
+    <div class="hebmu-pd-tag">stage</div>
     <div class="hebmu-pd-frame is-2col" aria-label="stage again">
       <div class="hebmu-pd-head">index</div><div class="hebmu-pd-head">stage</div>
       <div class="hebmu-pd-idx">LC001</div><div class="hebmu-pd-cell">IIIB</div>
@@ -984,8 +977,8 @@ aligned = stage.reindex(expr_df["patient_id"])
       <div class="hebmu-pd-idx">LC004</div><div class="hebmu-pd-cell">IIIA</div>
     </div>
   </div>
-  <div class="rx-col">
-    <div class="hebmu-pd-tag rx-tag">expr 的 ID 顺序</div>
+  <div class="rx-stack">
+    <div class="hebmu-pd-tag">expr 的 ID 顺序</div>
     <div class="hebmu-pd-frame is-ids" aria-label="expr patient_id order">
       <div class="hebmu-pd-head">patient_id</div>
       <div class="hebmu-pd-cell">LC002</div>
@@ -993,9 +986,9 @@ aligned = stage.reindex(expr_df["patient_id"])
       <div class="hebmu-pd-cell">LC004</div>
     </div>
   </div>
-  <div class="hebmu-pd-arrow rx-arrow" aria-hidden="true">→</div>
-  <div class="rx-col">
-    <div class="hebmu-pd-tag rx-tag">aligned（跟 expr 同行序）</div>
+  <div class="hebmu-pd-arrow" aria-hidden="true">→</div>
+  <div class="rx-stack">
+    <div class="hebmu-pd-tag">aligned（跟 expr 同行序）</div>
     <div class="hebmu-pd-frame is-2col" aria-label="aligned">
       <div class="hebmu-pd-head">index</div><div class="hebmu-pd-head">stage</div>
       <div class="hebmu-pd-idx">LC002</div><div class="hebmu-pd-cell">II</div>
@@ -1013,7 +1006,7 @@ aligned = stage.reindex(expr_df["patient_id"])
 
 <div class="hebmu-callout hebmu-callout-key mt-2">
 
-课后想一想：`trap = lung["stage"].reindex(expr_df["patient_id"])` —— 忘了 `set_index`，会怎样？
+课后想一想：`trap = lung["stage"].reindex(expr_df["patient_id"])`：忘了 `set_index`，会怎样？
 
 </div>
 
@@ -1035,6 +1028,8 @@ density: compact
 # groupby + agg：拆分-应用-合并
 
 <style scoped>
+/* Theme hebmu-pd roles carry the brick paint; this block holds the 1.5x
+   SAC layout (flow grid, five columns) and its enlarged cell metrics. */
 .gb-flow {
   display: grid;
   grid-template-columns: auto auto auto auto auto;
@@ -1045,36 +1040,11 @@ density: compact
   row-gap: 0.225rem;
   margin: 0.3rem 0 0.375rem;
 }
-.gb-tag {
-  font-size: 20px;
-  line-height: 1.2;
-}
-.gb-arrow {
-  font-size: 2.25rem;
-  text-align: center;
-}
-.hebmu-pd-frame {
-  gap: 0.27rem 0.3rem;
-  font-size: 18px;
-  line-height: 1.1;
-}
-.hebmu-pd-frame.is-2col { grid-template-columns: minmax(4.8rem, 1fr) minmax(6.3rem, 1fr); }
-.hebmu-pd-frame.is-surv { grid-template-columns: minmax(5.4rem, 1fr); }
 .gb-groups {
   display: flex;
   flex-direction: row;
   align-items: flex-start;
   gap: 0.525rem;
-}
-.gb-group-label {
-  font-size: 17px;
-  margin-bottom: 0.075rem;
-}
-.hebmu-pd-head, .hebmu-pd-cell {
-  border-radius: 6px;
-  min-height: 2.175rem;
-  min-width: 0;
-  padding: 0 0.3rem;
 }
 .gb-code {
   margin: 0.1rem 0 0.3rem;
@@ -1084,15 +1054,30 @@ density: compact
   margin: 0;
   font-size: 13px;
 }
+.slidev-layout .hebmu-pd-frame {
+  gap: 0.27rem 0.3rem;
+  font-size: 18px;
+}
+.slidev-layout .hebmu-pd-frame.is-2col { grid-template-columns: minmax(4.8rem, 1fr) minmax(6.3rem, 1fr); }
+.slidev-layout .hebmu-pd-frame.is-surv { grid-template-columns: minmax(5.4rem, 1fr); }
+.slidev-layout .hebmu-pd-head,
+.slidev-layout .hebmu-pd-cell {
+  border-radius: 6px;
+  min-height: 2.175rem;
+  padding: 0 0.3rem;
+}
+.slidev-layout .hebmu-pd-tag { font-size: 20px; }
+.slidev-layout .hebmu-pd-arrow { font-size: 2.25rem; }
+.slidev-layout .hebmu-pd-group-label { font-size: 17px; margin-bottom: 0.075rem; }
 </style>
 
 <div class="gb-flow">
 
-<div class="hebmu-pd-tag gb-tag">① 原表</div>
+<div class="hebmu-pd-tag">① 原表</div>
 <div></div>
-<div class="hebmu-pd-tag gb-tag">② 切组</div>
+<div class="hebmu-pd-tag">② 切组</div>
 <div></div>
-<div class="hebmu-pd-tag gb-tag">③ 每组 median → 小表</div>
+<div class="hebmu-pd-tag">③ 每组 median → 小表</div>
 
 <div class="hebmu-pd-frame is-2col" aria-label="input df">
   <div class="hebmu-pd-head">stage</div><div class="hebmu-pd-head">survival</div>
@@ -1104,11 +1089,11 @@ density: compact
   <div class="hebmu-pd-cell">IV</div><div class="hebmu-pd-cell">4.2</div>
 </div>
 
-<div class="hebmu-pd-arrow gb-arrow" aria-hidden="true">→</div>
+<div class="hebmu-pd-arrow" aria-hidden="true">→</div>
 
 <div class="gb-groups">
   <div>
-    <div class="hebmu-pd-group-label gb-group-label">stage=II</div>
+    <div class="hebmu-pd-group-label">stage=II</div>
     <div class="hebmu-pd-frame is-surv" aria-label="group II">
       <div class="hebmu-pd-head">survival</div>
       <div class="hebmu-pd-cell">41.2</div>
@@ -1116,7 +1101,7 @@ density: compact
     </div>
   </div>
   <div>
-    <div class="hebmu-pd-group-label gb-group-label">stage=IIIB</div>
+    <div class="hebmu-pd-group-label">stage=IIIB</div>
     <div class="hebmu-pd-frame is-surv" aria-label="group IIIB">
       <div class="hebmu-pd-head">survival</div>
       <div class="hebmu-pd-cell">18.3</div>
@@ -1124,7 +1109,7 @@ density: compact
     </div>
   </div>
   <div>
-    <div class="hebmu-pd-group-label gb-group-label">stage=IV</div>
+    <div class="hebmu-pd-group-label">stage=IV</div>
     <div class="hebmu-pd-frame is-surv" aria-label="group IV">
       <div class="hebmu-pd-head">survival</div>
       <div class="hebmu-pd-cell">7.6</div>
@@ -1133,7 +1118,7 @@ density: compact
   </div>
 </div>
 
-<div class="hebmu-pd-arrow gb-arrow" aria-hidden="true">→</div>
+<div class="hebmu-pd-arrow" aria-hidden="true">→</div>
 
 <div class="hebmu-pd-frame is-2col" aria-label="result">
   <div class="hebmu-pd-head">stage</div><div class="hebmu-pd-head">median</div>
@@ -1205,11 +1190,11 @@ Output（`summary`）：
 
 <div class="hebmu-callout hebmu-callout-procedure mt-2">
 
-数据可揭示：IV期吸烟中位生存5.9个月 vs I期不吸烟58.6个月。⚠️ IIIA/yes组只有1人——样本量小，不下结论
+数据可揭示：IV期吸烟中位生存5.9个月 vs I期不吸烟58.6个月。⚠️ IIIA/yes组只有1人：样本量小，不下结论
 
 </div>
 
-<!-- notes: 现场用Jupyter跑出这张表（notebook Slide 22-23）。as_index=False 出平表——下一页专门讲。median自动忽略缺失值（survival_months有1个NaN）。IIIB 的 med_expr 实测约 7.555，表中四舍五入为 7.56。这张表第12讲 catplot/heatmap 还会用到。-->
+<!-- notes: 现场用Jupyter跑出这张表（notebook Slide 22-23）。as_index=False 出平表：下一页专门讲。median自动忽略缺失值（survival_months有1个NaN）。IIIB 的 med_expr 实测约 7.555，表中四舍五入为 7.56。这张表第12讲 catplot/heatmap 还会用到。-->
 
 ---
 layout: default
@@ -1220,43 +1205,37 @@ density: compact
 # MultiIndex太碍事？as_index=False
 
 <style scoped>
-.ai-pair {
+/* Theme hebmu-pd roles carry the brick paint; this block holds the pair
+   layout, the 20px metrics, and the MultiIndex/flat grid templates. */
+.hebmu-pd {
   display: flex;
   align-items: flex-start;
   justify-content: center;
   gap: 2.4rem;
   margin: 0.45rem 0 0.35rem;
 }
-.ai-col {
+.hebmu-pd-col {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.375rem;
 }
-.ai-tag {
-  font-size: 20px;
-  line-height: 1.2;
-}
-.ai-hint {
-  font-size: 18px;
-  color: var(--hebmu-text, #202020);
-  line-height: 1.25;
-  opacity: 0.85;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-.hebmu-pd-frame {
+.slidev-layout .hebmu-pd-frame {
   gap: 0.27rem 0.3rem;
   font-size: 20px;
-  line-height: 1.1;
 }
-.hebmu-pd-frame.is-mi { grid-template-columns: minmax(4.8rem, 1fr) minmax(5.4rem, 1fr) minmax(3.6rem, 1fr); }
-.hebmu-pd-frame.is-flat { grid-template-columns: 2.7rem minmax(4.8rem, 1fr) minmax(5.4rem, 1fr) minmax(3.6rem, 1fr); }
-.hebmu-pd-idx, .hebmu-pd-head, .hebmu-pd-cell {
+.slidev-layout .hebmu-pd-frame.is-mi { grid-template-columns: minmax(4.8rem, 1fr) minmax(5.4rem, 1fr) minmax(3.6rem, 1fr); }
+.slidev-layout .hebmu-pd-frame.is-flat { grid-template-columns: 2.7rem minmax(4.8rem, 1fr) minmax(5.4rem, 1fr) minmax(3.6rem, 1fr); }
+.slidev-layout .hebmu-pd-idx,
+.slidev-layout .hebmu-pd-head,
+.slidev-layout .hebmu-pd-cell {
   border-radius: 5px;
   min-height: 2.3rem;
-  min-width: 0;
   padding: 0 0.375rem;
 }
+.slidev-layout .hebmu-pd-idx { min-width: 0; }
+.slidev-layout .hebmu-pd-tag { font-size: 20px; }
+.slidev-layout .hebmu-pd-hint { font-size: 18px; }
 </style>
 
 ```python
@@ -1264,28 +1243,28 @@ df.groupby(["stage", "smoking"]).agg(n=("patient_id", "count"))  # 默认：Mult
 df.groupby(["stage", "smoking"], as_index=False).agg(...)        # 结果是普通平表，直接可 to_csv
 ```
 
-<div class="ai-pair">
+<div class="hebmu-pd">
 
-<div class="ai-col">
-  <div class="hebmu-pd-tag ai-tag">默认 · MultiIndex 行索引</div>
+<div class="hebmu-pd-col">
+  <div class="hebmu-pd-tag">默认 · MultiIndex 行索引</div>
   <div class="hebmu-pd-frame is-mi" aria-label="default MultiIndex result">
     <div class="hebmu-pd-head">stage</div><div class="hebmu-pd-head">smoking</div><div class="hebmu-pd-head">n</div>
     <div class="hebmu-pd-idx">II</div><div class="hebmu-pd-idx">no</div><div class="hebmu-pd-cell">5</div>
     <div class="hebmu-pd-idx">II</div><div class="hebmu-pd-idx">yes</div><div class="hebmu-pd-cell">3</div>
     <div class="hebmu-pd-idx">IIIA</div><div class="hebmu-pd-idx">yes</div><div class="hebmu-pd-cell">1</div>
   </div>
-  <div class="hebmu-pd-hint ai-hint">取值要元组 · df.loc[("II","yes")]</div>
+  <div class="hebmu-pd-hint">取值要元组 · df.loc[("II","yes")]</div>
 </div>
 
-<div class="ai-col">
-  <div class="hebmu-pd-tag ai-tag">as_index=False · 普通平表</div>
+<div class="hebmu-pd-col">
+  <div class="hebmu-pd-tag">as_index=False · 普通平表</div>
   <div class="hebmu-pd-frame is-flat" aria-label="as_index=False flat result">
     <div></div><div class="hebmu-pd-head">stage</div><div class="hebmu-pd-head">smoking</div><div class="hebmu-pd-head">n</div>
     <div class="hebmu-pd-idx">0</div><div class="hebmu-pd-cell">II</div><div class="hebmu-pd-cell">no</div><div class="hebmu-pd-cell">5</div>
     <div class="hebmu-pd-idx">1</div><div class="hebmu-pd-cell">II</div><div class="hebmu-pd-cell">yes</div><div class="hebmu-pd-cell">3</div>
     <div class="hebmu-pd-idx">2</div><div class="hebmu-pd-cell">IIIA</div><div class="hebmu-pd-cell">yes</div><div class="hebmu-pd-cell">1</div>
   </div>
-  <div class="hebmu-pd-hint ai-hint">直接 to_csv · df["n"]</div>
+  <div class="hebmu-pd-hint">直接 to_csv · df["n"]</div>
 </div>
 
 </div>
@@ -1296,7 +1275,7 @@ df.groupby(["stage", "smoking"], as_index=False).agg(...)        # 结果是普�
 
 </div>
 
-<!-- notes: 左：默认 MultiIndex，stage/smoking 是行索引（紫格），取值要元组键；右：as_index=False 平表，stage/smoking 是普通列。示意3组只看 n。unstack()只口头提一句，不要求。McKinney ch10 §10.2「Returning Aggregated Data Without Row Indexes」原话：as_index=False "avoids some unnecessary computations"——书站我们这边。-->
+<!-- notes: 左：默认 MultiIndex，stage/smoking 是行索引（紫格），取值要元组键；右：as_index=False 平表，stage/smoking 是普通列。示意3组只看 n。unstack()只口头提一句，不要求。McKinney ch10 §10.2「Returning Aggregated Data Without Row Indexes」原话：as_index=False "avoids some unnecessary computations"：书站我们这边。-->
 
 ---
 layout: section
@@ -1314,23 +1293,26 @@ density: compact
 # 长宽转换：melt 融化 = 宽变长
 
 <style scoped>
-.ml-pair { gap: 1rem; margin: 0.3rem 0 0.25rem; }
-.ml-col { gap: 0.25rem; }
-.ml-tag { font-size: 16px; }
-.ml-hint { font-size: 14px; }
-.ml-arrow { font-size: 1.8rem; padding-top: 0; }
-.hebmu-pd-frame {
-  gap: 0.18rem 0.2rem;
-  font-size: 14px;
+/* 1.3x melt overrides on the theme's hebmu-pd defaults
+   (pivot keeps the theme's 1.0x baseline) */
+.hebmu-pd { gap: 1.43rem; margin: 0.455rem 0 0.39rem; }
+.hebmu-pd-col { gap: 0.325rem; }
+.slidev-layout .hebmu-pd-frame {
+  gap: 0.21rem 0.23rem;
+  font-size: 17px;
 }
-.hebmu-pd-idx, .hebmu-pd-head, .hebmu-pd-cell {
-  border-radius: 4px;
-  min-height: 1.5rem;
-  min-width: 0;
-  padding: 0 0.22rem;
+.slidev-layout .hebmu-pd-idx,
+.slidev-layout .hebmu-pd-head,
+.slidev-layout .hebmu-pd-cell {
+  border-radius: 5px;
+  min-height: 1.885rem;
+  padding: 0 0.286rem;
 }
-.hebmu-pd-frame.is-wide { grid-template-columns: 1.8rem repeat(4, minmax(3.6rem, 1fr)); }
-.hebmu-pd-frame.is-long { grid-template-columns: 1.8rem minmax(4.4rem, 1fr) minmax(3.4rem, 1fr) minmax(3.8rem, 1fr); }
+.slidev-layout .hebmu-pd-frame.is-wide { grid-template-columns: 2.08rem repeat(4, minmax(4.42rem, 1fr)); }
+.slidev-layout .hebmu-pd-frame.is-long { grid-template-columns: 2.08rem minmax(5.46rem, 1fr) minmax(4.16rem, 1fr) minmax(4.68rem, 1fr); }
+.slidev-layout .hebmu-pd-tag { font-size: 20px; }
+.slidev-layout .hebmu-pd-hint { font-size: 17px; }
+.slidev-layout .hebmu-pd-arrow { font-size: 2.34rem; padding-top: 1.82rem; }
 </style>
 
 ```python
@@ -1340,10 +1322,10 @@ long = mini.melt(id_vars="patient_id",
                  var_name="gene", value_name="tpm")
 ```
 
-<div class="hebmu-pd ml-pair">
+<div class="hebmu-pd">
 
-<div class="hebmu-pd-col ml-col">
-  <div class="hebmu-pd-tag ml-tag">宽表 · 2样本×3基因</div>
+<div class="hebmu-pd-col">
+  <div class="hebmu-pd-tag">宽表 · 2样本×3基因</div>
   <div class="hebmu-pd-frame is-wide" aria-label="wide mini">
     <div></div><div class="hebmu-pd-head">patient_id</div><div class="hebmu-pd-head">EGFR</div><div class="hebmu-pd-head">KRAS</div><div class="hebmu-pd-head">TP53</div>
     <div class="hebmu-pd-idx">0</div><div class="hebmu-pd-cell">LC001</div><div class="hebmu-pd-cell">117.93</div><div class="hebmu-pd-cell">4.84</div><div class="hebmu-pd-cell">16.09</div>
@@ -1351,10 +1333,10 @@ long = mini.melt(id_vars="patient_id",
   </div>
 </div>
 
-<div class="hebmu-pd-arrow ml-arrow" aria-hidden="true">→</div>
+<div class="hebmu-pd-arrow" aria-hidden="true">→</div>
 
-<div class="hebmu-pd-col ml-col">
-  <div class="hebmu-pd-tag ml-tag">长表 · 6行 = 2×3</div>
+<div class="hebmu-pd-col">
+  <div class="hebmu-pd-tag">长表 · 6行 = 2×3</div>
   <div class="hebmu-pd-frame is-long" aria-label="long after melt">
     <div></div><div class="hebmu-pd-head">patient_id</div><div class="hebmu-pd-head">gene</div><div class="hebmu-pd-head">tpm</div>
     <div class="hebmu-pd-idx">0</div><div class="hebmu-pd-cell">LC001</div><div class="hebmu-pd-cell">EGFR</div><div class="hebmu-pd-cell">117.93</div>
@@ -1364,18 +1346,18 @@ long = mini.melt(id_vars="patient_id",
     <div class="hebmu-pd-idx">4</div><div class="hebmu-pd-cell">LC001</div><div class="hebmu-pd-cell">TP53</div><div class="hebmu-pd-cell">16.09</div>
     <div class="hebmu-pd-idx">5</div><div class="hebmu-pd-cell">LC002</div><div class="hebmu-pd-cell">TP53</div><div class="hebmu-pd-cell">46.02</div>
   </div>
-  <div class="hebmu-pd-hint ml-hint">6行 = 2样本 × 3基因</div>
+  <div class="hebmu-pd-hint">6行 = 2样本 × 3基因</div>
 </div>
 
 </div>
 
 <div class="hebmu-callout hebmu-callout-key mt-2">
 
-**melt 融化 = 宽变长**：R 第5讲 reshape2 的 `melt()` 同名同义（tidyverse: `pivot_longer()`）—— pandas 连函数名都没换
+**melt 融化 = 宽变长**：R 第5讲 reshape2 的 `melt()` 同名同义（tidyverse: `pivot_longer()`），pandas 连函数名都没换
 
 </div>
 
-<!-- notes: 唤醒第5讲reshape2记忆。课件并排 pd-diagram：左宽表2×4、右长表6×3，EGFR/KRAS/TP53 全部入堆可见。快问快答：画3个基因在3个样本的表达对比，用宽表还是长表？（长表）。口头可补：ggplot/Seaborn 都以长数据为输入。第12讲把整张28×20矩阵melt成560行喂给seaborn——本页的2样本小演习就是那次大动作的缩小版。-->
+<!-- notes: 唤醒第5讲reshape2记忆。课件并排 pd-diagram：左宽表2×4、右长表6×3，EGFR/KRAS/TP53 全部入堆可见。快问快答：画3个基因在3个样本的表达对比，用宽表还是长表？（长表）。口头可补：ggplot/Seaborn 都以长数据为输入。第12讲把整张28×20矩阵melt成560行喂给seaborn，本页的2样本小演习就是那次大动作的缩小版。-->
 
 ---
 layout: default
@@ -1386,38 +1368,41 @@ density: compact
 # pivot / pivot_table：长转宽
 
 <style scoped>
-.pv-pair { gap: 1rem; margin: 0.3rem 0 0.25rem; }
-.pv-col { gap: 0.25rem; }
-.pv-tag { font-size: 16px; }
-.pv-hint { font-size: 14px; }
-.pv-arrow { font-size: 1.8rem; padding-top: 0; }
-.hebmu-pd-frame {
-  gap: 0.18rem 0.2rem;
-  font-size: 14px;
+/* 1.3x pivot overrides on the theme's hebmu-pd defaults (mirrors melt);
+   wide-table row labels use the hebmu-pd-idx role. */
+.hebmu-pd { gap: 1.43rem; margin: 0.455rem 0 0.39rem; }
+.hebmu-pd-col { gap: 0.325rem; }
+.slidev-layout .hebmu-pd-frame {
+  gap: 0.21rem 0.23rem;
+  font-size: 17px;
 }
-.hebmu-pd-idx, .hebmu-pd-head, .hebmu-pd-cell {
-  border-radius: 4px;
-  min-height: 1.5rem;
-  min-width: 0;
-  padding: 0 0.22rem;
+.slidev-layout .hebmu-pd-idx,
+.slidev-layout .hebmu-pd-head,
+.slidev-layout .hebmu-pd-cell {
+  border-radius: 5px;
+  min-height: 1.885rem;
+  padding: 0 0.286rem;
 }
-.hebmu-pd-frame.is-long { grid-template-columns: 1.8rem minmax(4.4rem, 1fr) minmax(3.4rem, 1fr) minmax(3.8rem, 1fr); }
-.hebmu-pd-frame.is-wide { grid-template-columns: minmax(4.4rem, 1fr) repeat(3, minmax(3.6rem, 1fr)); }
+.slidev-layout .hebmu-pd-frame.is-long { grid-template-columns: 2.08rem minmax(5.46rem, 1fr) minmax(4.16rem, 1fr) minmax(4.68rem, 1fr); }
+.slidev-layout .hebmu-pd-frame.is-wide { grid-template-columns: minmax(5.46rem, 1fr) repeat(3, minmax(4.42rem, 1fr)); }
+.slidev-layout .hebmu-pd-tag { font-size: 20px; }
+.slidev-layout .hebmu-pd-hint { font-size: 17px; }
+.slidev-layout .hebmu-pd-arrow { font-size: 2.34rem; padding-top: 1.82rem; }
 </style>
 
 ```python
 wide = long.pivot(index="patient_id", columns="gene", values="tpm")
-# 长转宽 —— R 第5讲: reshape2::dcast()（tidyverse: pivot_wider()）
+# 长转宽：R 第5讲: reshape2::dcast()（tidyverse: pivot_wider()）
 
-# 带聚合的长转宽 —— R: dcast(..., fun.aggregate=mean)
+# 带聚合的长转宽：R: dcast(..., fun.aggregate=mean)
 pt = long.pivot_table(index="patient_id", columns="gene",
                       values="tpm", aggfunc="mean")
 ```
 
-<div class="hebmu-pd pv-pair">
+<div class="hebmu-pd">
 
-<div class="hebmu-pd-col pv-col">
-  <div class="hebmu-pd-tag pv-tag">长表 long · 6行</div>
+<div class="hebmu-pd-col">
+  <div class="hebmu-pd-tag">长表 long · 6行</div>
   <div class="hebmu-pd-frame is-long" aria-label="long before pivot">
     <div></div><div class="hebmu-pd-head">patient_id</div><div class="hebmu-pd-head">gene</div><div class="hebmu-pd-head">tpm</div>
     <div class="hebmu-pd-idx">0</div><div class="hebmu-pd-cell">LC001</div><div class="hebmu-pd-cell">EGFR</div><div class="hebmu-pd-cell">117.93</div>
@@ -1429,23 +1414,23 @@ pt = long.pivot_table(index="patient_id", columns="gene",
   </div>
 </div>
 
-<div class="hebmu-pd-arrow pv-arrow" aria-hidden="true">→</div>
+<div class="hebmu-pd-arrow" aria-hidden="true">→</div>
 
-<div class="hebmu-pd-col pv-col">
-  <div class="hebmu-pd-tag pv-tag">宽表 wide · 2×3</div>
+<div class="hebmu-pd-col">
+  <div class="hebmu-pd-tag">宽表 wide · 2×3</div>
   <div class="hebmu-pd-frame is-wide" aria-label="wide after pivot">
     <div class="hebmu-pd-head">patient_id</div><div class="hebmu-pd-head">EGFR</div><div class="hebmu-pd-head">KRAS</div><div class="hebmu-pd-head">TP53</div>
     <div class="hebmu-pd-idx">LC001</div><div class="hebmu-pd-cell">117.93</div><div class="hebmu-pd-cell">4.84</div><div class="hebmu-pd-cell">16.09</div>
     <div class="hebmu-pd-idx">LC002</div><div class="hebmu-pd-cell">22.89</div><div class="hebmu-pd-cell">15.81</div><div class="hebmu-pd-cell">46.02</div>
   </div>
-  <div class="hebmu-pd-hint pv-hint">gene 回到列名 · 与 melt 前一致</div>
+  <div class="hebmu-pd-hint">gene 回到列名 · 与 melt 前一致</div>
 </div>
 
 </div>
 
 <v-clicks>
 
-- `pivot` 遇重复值**报错**，`pivot_table` 自动聚合 —— `aggfunc` 就是上一模块的 `agg`：**groupby + pivot 的组合**
+- `pivot` 遇重复值**报错**，`pivot_table` 自动聚合：`aggfunc` 就是上一模块的 `agg`：**groupby + pivot 的组合**
 
 </v-clicks>
 
@@ -1455,7 +1440,7 @@ pt = long.pivot_table(index="patient_id", columns="gene",
 
 </div>
 
-<!-- notes: 课件并排 pd-diagram：左长表6×3、右宽表2×3（patient_id 为行索引），与上一页 melt 示意小表同一套数。无重复值时 pivot 与 pivot_table 数值一致。现场讨论：要触发报错得先制造重复键——pd.concat([long, long.head(1)]) 再 pivot → ValueError；pivot_table 则按 aggfunc 聚合。口头可补：本页放在 groupby 之后，aggfunc 不再是黑箱；书ch10 §10.5 也把 pivot_table 放在聚合章（pivot_table = groupby聚合 + 层级索引变形）。-->
+<!-- notes: 课件并排 pd-diagram：左长表6×3、右宽表2×3（patient_id 为行索引），与上一页 melt 示意小表同一套数。无重复值时 pivot 与 pivot_table 数值一致。现场讨论：要触发报错得先制造重复键：pd.concat([long, long.head(1)]) 再 pivot → ValueError；pivot_table 则按 aggfunc 聚合。口头可补：本页放在 groupby 之后，aggfunc 不再是黑箱；书ch10 §10.5 也把 pivot_table 放在聚合章（pivot_table = groupby聚合 + 层级索引变形）。-->
 
 ---
 layout: default
@@ -1490,7 +1475,7 @@ summary.to_csv("summary.csv", index=False)     # ⑤ 存 (to_csv)
 
 </div>
 
-<!-- notes: 本章收官：五步流程串起全部方法，方法链版写在notebook Slide 28。口头可补：前8讲第3/5讲五步每步都见过；五步顺序=本讲下半节回放（合→组→pivot）；每次 merge、每次 dropna 后都数行数（② 注释已写「数行数」）。④ pivot 输出里有3个NaN（I/yes、IIIB/no、IV/no无样本）——第12讲heatmap"空白格子"页与第13讲"clustermap不接受NaN"页都以它为引子。强调作业和实验课都按这个骨架写。-->
+<!-- notes: 本章收官：五步流程串起全部方法，方法链版写在notebook Slide 28。口头可补：前8讲第3/5讲五步每步都见过；五步顺序=本讲下半节回放（合→组→pivot）；每次 merge、每次 dropna 后都数行数（② 注释已写「数行数」）。④ pivot 输出里有3个NaN（I/yes、IIIB/no、IV/no无样本）：第12讲heatmap"空白格子"页与第13讲"clustermap不接受NaN"页都以它为引子。强调作业和实验课都按这个骨架写。-->
 
 ---
 layout: section
@@ -1532,13 +1517,13 @@ hideFrame: true
 <div class="hebmu-callout hebmu-callout-check mt-4 quiz-ans" v-click>
 
 <p>答案：</p>
-<p>① <strong>27行</strong>（inner=交集；先数行数再下结论——本讲真数据是 expr 28/临床 30，inner=28，同一原理）；保留全部用 <code>how="left"</code></p>
-<p>② <code>2 ** 3</code>；<code>^</code> 是按位异或（XOR）——第9讲讲过，检验留存率</p>
+<p>① <strong>27行</strong>（inner=交集；先数行数再下结论：本讲真数据是 expr 28/临床 30，inner=28，同一原理）；保留全部用 <code>how="left"</code></p>
+<p>② <code>2 ** 3</code>；<code>^</code> 是按位异或（XOR）：第9讲讲过，检验留存率</p>
 <p>③ <code>df.groupby("stage")["survival_months"].median()</code> ←→ 前8讲写法 <code>aggregate(lung$survival_months, by=list(lung$stage), FUN=median)</code>（tidyverse：<code>group_by(stage) %&gt;% summarise(median(survival_months))</code>）</p>
 
 </div>
 
-<!-- notes: 第1题请1名学生口答并追问"为什么"；题干是假想计数场景（30/27），与课堂实测数据（28/30）区分。第2题观察第9讲内容的留存率；第3题上黑板写。三题全部落在本讲核心三件方法内——课后自学内容不进小测。-->
+<!-- notes: 第1题请1名学生口答并追问"为什么"；题干是假想计数场景（30/27），与课堂实测数据（28/30）区分。第2题观察第9讲内容的留存率；第3题上黑板写。三题全部落在本讲核心三件方法内：课后自学内容不进小测。-->
 
 ---
 layout: default
@@ -1585,7 +1570,7 @@ density: compact
 
 </div>
 
-<!-- notes: 课后发PDF版——和第9讲速查表贴在一起。10行速查表：分组汇总/分组变换/合并×2/拼接/长宽×2/map/向量化/存表。transform行保留（查表用），但课上没讲——课后自学页有去处。速查表与课后自学页一起发，正好一张管查阅、一张管进阶。-->
+<!-- notes: 和第9讲速查表配套。10行速查表：分组汇总/分组变换/合并×2/拼接/长宽×2/map/向量化/存表。transform行保留（查表用），但课上没讲：课后自学页有去处。速查表与课后自学页配合使用，正好一张管查阅、一张管进阶。-->
 
 ---
 layout: default
@@ -1602,16 +1587,16 @@ hideFrame: true
 
 <v-clicks>
 
-1. **NumPy 向量化** —— 整列一起算，不写 for；Z-score 矩阵已备好
-2. **merge** 合并 —— 先数行数，再下结论
-3. **groupby** 分组 —— `as_index=False` 出平表，`aggfunc` 与透视合用
-4. **melt/pivot** 变形 —— 长宽随需，ggplot 以长数据为输入
+1. **NumPy 向量化**：整列一起算，不写 for；Z-score 矩阵已备好
+2. **merge** 合并，先数行数，再下结论
+3. **groupby** 分组：`as_index=False` 出平表，`aggfunc` 与透视合用
+4. **melt/pivot** 变形：长宽随需，ggplot 以长数据为输入
 
 </v-clicks>
 
 <div class="mt-4" v-click>
 
-流程骨架：`读 → 合(数行数!) → 组 → 透视 → 存` —— 作业与实验课都按它写
+流程骨架：`读 → 合(数行数!) → 组 → 透视 → 存`：作业与实验课都按它写
 
 </div>
 
@@ -1635,7 +1620,7 @@ density: compact
 | 内容 | 一句话定位 | 去处 |
 |------|-----------|------|
 | 数组创建与属性 | `np.array / arange / linspace / zeros / ones / random.rand`；`shape / dtype / ndim / size` | McKinney 书 ch4 §4.1–4.2；notebook"自学"单元格 |
-| 显式广播 `[:, None]` | NumPy 手动把列统计"立起来"对齐——DataFrame 会自动对齐，本讲用不上 | 书 ch4 → 附录A（书原话：深究广播非必需）；ch5 §5.2「Arithmetic and Data Alignment」 |
+| 显式广播 `[:, None]` | NumPy 手动把列统计"立起来"对齐，DataFrame 会自动对齐，本讲用不上 | 书 ch4 → 附录A（书原话：深究广播非必需）；ch5 §5.2「Arithmetic and Data Alignment」 |
 | `transform` 组内回填 | 给**每行**加一列"本组统计量"，行数不变 | 书 ch10 §10.4；notebook"自学"单元格 |
 | CoW 与 loc 赋值 | 视图/副本的来龙去脉、`df.loc[cond, col]` 细节 | 书 ch5 "Pitfalls with chained indexing" |
 | concat 进阶 | `keys=` 给批次打标签、`ignore_index=True` | 书 ch8 §8.2.3 |
@@ -1643,7 +1628,7 @@ density: compact
 
 </div>
 
-<!-- notes: 大纲完成度说明（教案有专节）：第十章大纲的NumPy创建/属性、显式广播、transform在课上压缩为"指地图"，自学页给出书章节定位——覆盖方式从"课堂讲授"改为"课堂导览+课后自学"，教案与大纲的对账写进教案第五节。口头可补：课上抓核心、课后给地图；下次课前钉钉群发本页截图+速查表PDF，对照书读一遍即可，不进小测。作业4/实验课可能用到map与loc赋值。本地镜像：resource/pydata_book_3e/site/。-->
+<!-- notes: 大纲完成度说明（教案有专节）：第十章大纲的NumPy创建/属性、显式广播、transform在课上压缩为"指地图"，自学页给出书章节定位：覆盖方式从"课堂讲授"改为"课堂导览+课后自学"，教案与大纲的对账写进教案第五节。口头可补：课上抓核心、课后给地图；下次课前发送本页截图，对照书读一遍即可，不进小测。作业4/实验课可能用到map与loc赋值。本地镜像：resource/pydata_book_3e/site/。-->
 
 ---
 layout: default
@@ -1655,7 +1640,7 @@ density: compact
 
 <div class="text-sm">
 
-1. **多表合并**：5人注释表与 `lung_clinical.csv` 分别做 inner 和 left 合并 —— **各几行？LC099去哪了？left后谁的 hospital 是 NaN？**
+1. **多表合并**：5人注释表与 `lung_clinical.csv` 分别做 inner 和 left 合并，**各几行？LC099去哪了？left后谁的 hospital 是 NaN？**
 
 | patient_id | hospital | batch |
 |------|------|------|
@@ -1666,9 +1651,9 @@ density: compact
 
 2. **分组汇总**：按 `stage`×`smoking` 分组，输出各组的 n、中位生存、中位 `egfr_expr`（`as_index=False`），`to_csv` 提交
 
-3. **长宽转换**：自建 `stage`×`age_group` 频数表——`pd.cut` 分箱（第9讲见过）+ `groupby` 计数（本讲），再 `melt` 转长、`pivot_table` 转回宽，验证一致
+3. **长宽转换**：自建 `stage`×`age_group` 频数表，`pd.cut` 分箱（第9讲见过）+ `groupby` 计数（本讲），再 `melt` 转长、`pivot_table` 转回宽，验证一致
 
-4. **R→Python翻译**（读法提示：`filter` 筛选行、`group_by+summarise` 分组汇总——与第5讲 `subset`+`aggregate` 同任务；dplyr 写法前8讲未讲，钉钉群有逐词释义）：
+4. **R→Python翻译**（读法提示：`filter` 筛选行、`group_by+summarise` 分组汇总，与第5讲 `subset`+`aggregate` 同任务；dplyr 写法前8讲未讲，有逐词释义）：
 
 </div>
 
@@ -1704,7 +1689,7 @@ flowchart LR
 
 </div>
 
-<!-- notes: 预习与前测设计沿用第11讲课件开场。课后自学没完成的同学：优先补数组创建（第11讲绘图数据准备会用np.array造y值）。思考题答案：图层≈ax（Axes对象）——ggplot的geom+aes叠在ax上。-->
+<!-- notes: 预习与前测设计沿用第11讲课件开场。课后自学没完成的同学：优先补数组创建（第11讲绘图数据准备会用np.array造y值）。思考题答案：图层≈ax（Axes对象）：ggplot的geom+aes叠在ax上。-->
 
 ---
 layout: end

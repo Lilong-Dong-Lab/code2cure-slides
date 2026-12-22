@@ -851,7 +851,7 @@ layout: default
 | 序列标识图 | `ggseqlogo()` | `logomaker.Logo()` |
 | 曼哈顿图 | `qqman::manhattan()` | 手工 matplotlib（本讲） |
 
-<div class="mt-2 text-sm">课后发放 PDF：七张速查表汇总：R↔Python、R↔Pandas、ggplot2↔matplotlib、三方表、pheatmap 对照、全系列表、序列版</div>
+<div class="mt-2 text-sm">七张速查表汇总：R↔Python、R↔Pandas、ggplot2↔matplotlib、三方表、pheatmap 对照、全系列表、序列版</div>
 
 <!-- notes: 第七张覆盖序列维度。GC 一行的教学点：R 与 Python 均依赖自定义函数："库未提供时自行实现"（第9讲函数课的意义）。qqman 与手工实现对照呼应上一页。至此速查表系列全部完成，供第16讲总结使用。-->
 
@@ -894,15 +894,15 @@ layout: default
 
 1. **碱基组成 + GC 曲线**：EGFR mRNA → 组成条形图 + GC 滑窗曲线（w=100、step=25，`axvspan` 标注 UTR/CDS）→ PNG。核对：整体 GC≈**47.78%**、5'UTR≈**77.78%**
 
-2. **EcoRI 位点**：在 EGFR mRNA 中查找限制酶 EcoRI 识别序列 `GAATTC`（正则或 `count` 均可）。先估计再核对，实测 **8** 处（其中 3'UTR 内 3 处）
+2. **EcoRI 位点**：在 EGFR mRNA 中查找限制酶 EcoRI 识别序列 `GAATTC`（正则或 `count` 均可）。先估计再核对，实测 **8** 处（其中 3'UTR 内 5 处）
 
 3. **序列标识图**：8 条直系同源序列的 **HRDLAARN** ±10 窗口 → logo PNG；写出（或标出）最保守的列
 
 </div>
 
-选做（不计分）：Think Python ch8 / ch12 习题各两道，对照 `soln/` 自查（答案仓库链接见课程主页）。
+选做（不计分）：Think Python ch8 / ch12 习题各两道。
 
-<!-- notes: 作业核对数字均经 2026-11-15 实测（verify_sequence_data.py 可复现）：GC 47.78%、5'UTR 77.78%、EcoRI 8 处（554/2392/3160/4532/5175/9246/9405/9767）。作业2"先估计再核对"训练数量直觉。作业3 与课堂 VAIK 流程平行（更换 motif 重做），检验迁移。选做回指书习题与 soln 对照（地图 row 15）。-->
+<!-- notes: 作业核对数字均经 2026-11-15 实测（verify_sequence_data.py 可复现）：GC 47.78%、5'UTR 77.78%、EcoRI 8 处（554/2392/3160/4532/5175/9246/9405/9767）。作业2"先估计再核对"训练数量直觉。作业3 与课堂 VAIK 流程平行（更换 motif 重做），检验迁移。选做回指书习题（地图 row 15）。-->
 
 ---
 layout: default
